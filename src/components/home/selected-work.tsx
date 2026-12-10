@@ -19,7 +19,7 @@ export function SelectedWork() {
       </div>
       <div className={styles.grid}>
         {selectedProjects.map((project) => (
-          <article className={styles.project} key={project.name}>
+          <article className={styles.project} id={project.id} key={project.id}>
             <a
               href={project.href}
               target="_blank"

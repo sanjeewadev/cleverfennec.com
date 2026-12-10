@@ -1,6 +1,7 @@
 // Self-initiated concepts, not commissioned client work.
 export const selectedProjects = [
   {
+    id: "terrain-outdoor-co",
     name: "Terrain Outdoor Co.",
     category: "Landscaping & outdoor services",
     description:
@@ -12,6 +13,7 @@ export const selectedProjects = [
     tone: "outdoor",
   },
   {
+    id: "forma-dental-studio",
     name: "Forma Dental Studio",
     category: "Healthcare & dentistry",
     description:
@@ -42,5 +44,47 @@ export const services = [
     description:
       "Keep your website useful and up to date after launch. Get practical support for content changes, maintenance and small improvements as your business evolves.",
     scope: ["Content updates", "Maintenance", "Ongoing support"],
+  },
+] as const;
+
+export const industries = [
+  {
+    name: "Landscaping & outdoor services",
+    description:
+      "For teams whose best work happens outdoors. Give completed projects the space they deserve, explain services clearly and make estimate enquiries straightforward.",
+    focus: ["Project galleries", "Service pages", "Estimate enquiries"],
+    project: "terrain-outdoor-co",
+    example: "Explore the Terrain concept",
+  },
+  {
+    name: "Dental & healthcare practices",
+    description:
+      "For independent practices that want to make information easier to find. Introduce the practice, organise treatment information and offer clear routes to contact.",
+    focus: ["Treatment information", "Practice introduction", "Appointment enquiries"],
+    project: "forma-dental-studio",
+    example: "Explore the Forma concept",
+  },
+] as const;
+
+export const approach = [
+  {
+    title: "Understand",
+    description:
+      "We start by getting to know your business, your audience and the problem your website needs to solve.",
+  },
+  {
+    title: "Plan & design",
+    description:
+      "We agree on scope, content and direction, then shape the layout and visual experience around your goals.",
+  },
+  {
+    title: "Build & refine",
+    description:
+      "We develop a responsive website, share it for review and refine the details together before it goes live.",
+  },
+  {
+    title: "Launch & care",
+    description:
+      "We prepare the site for launch, explain how it works and can provide ongoing support when you need it.",
   },
 ] as const;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Header } from "@/components/layout/header";
+import { Footer } from "@/components/layout/footer";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -32,12 +33,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${manrope.variable} ${dmSans.variable}`}>
-      <body>
+      <body id="top">
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
         <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );

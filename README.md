@@ -26,10 +26,11 @@ The studio uses warm ivory, vivid orange, charcoal and stone neutrals, with Manr
 for display typography and DM Sans for reading. CSS Modules handle component styles;
 global CSS defines colors, type, spacing and accessible defaults.
 
-The signature homepage hero is implemented. Remaining homepage sections are
-previews; their working anchors will be retained or expanded as the site is built. The wordmark and favicon
-are temporary, and search engine indexing is disabled until launch. Confirm
-contact details and remove the development copy and indexing restriction before launch.
+The complete homepage includes a signature hero, selected work, services,
+industries, studio introduction, process, enquiry section and footer. The wordmark
+and favicon are temporary, and search engine indexing is disabled until launch.
+Confirm the contact destination, photo permissions and final brand identity, then
+remove the indexing restriction before public launch.
 
 ## Hero artwork
 
@@ -56,3 +57,13 @@ resolve their hosts. No project page design or content was fabricated.
 Review source photo licensing/permissions before public launch. Neither concept
 is represented as a commissioned client project. Project and service content is
 centralized in `src/lib/home-content.ts`.
+
+## Project enquiries
+
+The initial email destination is the founder's existing public professional
+address, `hello@sanjeewa.dev`. The enquiry link opens the visitor's email
+application with a short project briefing template; it does not submit data or
+claim to send a message. To use a verified studio inbox, set `CONTACT_EMAIL` in
+`.env.local` or the hosting environment and rebuild. Since the homepage is
+prerendered, address changes require a new build. No database or email service
+is required.

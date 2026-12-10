@@ -1,0 +1,91 @@
+.section {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+  padding-block: clamp(2rem, 4vw, 3.5rem) var(--section-space);
+}
+
+.label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #48443f;
+}
+
+.label > span {
+  color: var(--color-stone);
+  font-size: 0.8125rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  padding-top: clamp(2.5rem, 6vw, 6rem);
+}
+
+.layout h2 {
+  font-size: clamp(2.75rem, 5.4vw, 5.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.058em;
+}
+
+.period {
+  color: var(--color-orange);
+}
+
+.copy {
+  max-width: 50ch;
+  color: var(--color-stone);
+  display: grid;
+  gap: 1.2rem;
+}
+
+.lead {
+  color: var(--color-white);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+}
+
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 3rem;
+  height: 3rem;
+  background: var(--color-orange);
+  color: var(--color-ink);
+  font: 800 1.25rem/1 var(--font-display);
+  letter-spacing: -0.08em;
+}
+
+.signature strong,
+.signature div > span {
+  display: block;
+}
+
+.signature strong {
+  color: var(--color-white);
+  font-size: 0.9375rem;
+}
+
+.signature div > span {
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
