@@ -8,7 +8,7 @@ if (configuredEmail && !/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(configuredEma
 
 export const contactEmail = configuredEmail || "hello@sanjeewa.dev";
 
-const recipient = encodeURIComponent(contactEmail).replace("%40", "@");
+export const contactHref = `mailto:${encodeURIComponent(contactEmail).replace("%40", "@")}`;
 const subject = encodeURIComponent("Project enquiry — Clever Fennec Studio");
 const body = encodeURIComponent(
   "Hi Clever Fennec Studio,\r\n\r\n" +
@@ -18,4 +18,4 @@ const body = encodeURIComponent(
   "A little more about the project:\r\n"
 );
 
-export const enquiryHref = `mailto:${recipient}?subject=${subject}&body=${body}`;
+export const enquiryHref = `${contactHref}?subject=${subject}&body=${body}`;

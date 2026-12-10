@@ -44,15 +44,12 @@
 }
 
 .project {
+  position: relative;
   min-width: 0;
 }
 
 .project:nth-child(2) {
   margin-top: clamp(1.5rem, 3vw, 3rem);
-}
-
-.projectLink {
-  display: block;
 }
 
 .preview {
@@ -122,38 +119,58 @@
   font-size: 1rem;
 }
 
-.linkLabel {
-  display: inline-block;
-  margin-top: 0.85rem;
+.projectLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 0.35rem;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.25em;
-  text-decoration-color: var(--color-border);
+  text-decoration-color: var(--color-control-border);
 }
 
 
+/* Maintain the full-card click target with a concise, independently named link. */
+.projectLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.project:has(.projectLink:focus-visible) {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+.projectLink:focus-visible {
+  outline: none;
+}
+
 @media (hover: hover) {
-  .projectLink:hover .image {
+  .project:has(.projectLink:hover) .image {
     transform: scale(1.025);
   }
-  .projectLink:hover .arrow {
+  .project:has(.projectLink:hover) .arrow {
     background: var(--color-orange);
     border-color: var(--color-orange);
   }
-  .projectLink:hover .linkLabel {
+  .projectLink:hover {
     text-decoration-color: var(--color-orange);
   }
 }
 
-@media (max-width: 760px) {
-  .intro,
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
+@media (max-width: 900px) {
   .intro {
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .grid {

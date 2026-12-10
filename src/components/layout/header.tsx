@@ -54,7 +54,7 @@ export function Header() {
           <ul className={styles.links}>
             {site.navigation.map(({ label, href }) => (
               <li key={href}>
-                <Link href={href} onClick={closeMenu}>{label}</Link>
+                <a href={href} onClick={closeMenu}>{label}</a>
               </li>
             ))}
           </ul>

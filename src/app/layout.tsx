@@ -26,6 +26,17 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    title: site.name + " — Independent digital studio",
+    description: site.description,
+  },
+  twitter: {
+    card: "summary",
+    title: site.name + " — Independent digital studio",
+    description: site.description,
+  },
   // Remove before the public launch, once content and contact details are ready.
   robots: { index: false, follow: false },
 };
@@ -33,7 +44,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${manrope.variable} ${dmSans.variable}`}>
-      <body id="top">
+      <body id="top" tabIndex={-1}>
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>

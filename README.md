@@ -67,3 +67,41 @@ claim to send a message. To use a verified studio inbox, set `CONTACT_EMAIL` in
 `.env.local` or the hosting environment and rebuild. Since the homepage is
 prerendered, address changes require a new build. No database or email service
 is required.
+
+## Homepage quality review
+
+The homepage remains statically prerendered, with self-hosted fonts and local
+responsive images. The hero prioritizes its first image; project images use
+native lazy loading through Next Image. No animation, analytics, form or CMS
+dependency is needed for the homepage.
+
+Before changing the design, check the following against the production build
+(`npm run lint`, `npm run build`, then `npm start`):
+
+- At 320px, typical phone widths, 700–900px tablets and wide desktop widths,
+  check the headline, artwork, project cards, navigation and footer for overflow.
+- Use Tab and Enter to follow the skip link and section links; the section
+  should receive focus. On mobile, Escape closes the menu and returns focus
+  to its button. Selecting a section closes the menu and focuses the destination.
+- Check enlarged text, reduced-motion preference, link contrast and focus
+  indicators. Automated accessibility tests supplement, not replace, manual review.
+- Follow both industry concept links, then verify that the live Terrain demo
+  and the Forma source link have the expected destinations. Test enquiry
+  links without sending a message.
+- Confirm the optimized image responses, metadata and absence of browser
+  runtime errors. Measure real-world performance again on the deployed host.
+
+## Launch checklist
+
+This development version is intentionally not a public-launch configuration.
+
+- Replace the temporary wordmark and favicon with the approved visual identity.
+- Verify rights to the source photographs in both project previews.
+- Confirm the final live domain and studio email destination; configure
+  `CONTACT_EMAIL` if needed.
+- Replace Forma's source link with its approved public demo URL when available.
+- Add final canonical URL, social sharing image and sitemap for the verified
+  domain. Remove the `robots: { index: false, follow: false }` setting from
+  `src/app/layout.tsx` only when the public site is ready to be indexed.
+- Check deployment over HTTPS, link destinations and real enquiry delivery
+  before merging to the production branch.

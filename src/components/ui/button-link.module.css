@@ -11,8 +11,13 @@
   font-weight: 600;
   font-size: 0.9375rem;
   line-height: 1.2;
-  white-space: nowrap;
+  white-space: normal;
+  max-width: 100%;
   transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.button svg {
+  flex-shrink: 0;
 }
 
 .primary {
@@ -21,7 +26,7 @@
 }
 
 .secondary {
-  border-color: var(--color-border);
+  border-color: var(--color-control-border);
   background: transparent;
   color: var(--color-ink);
 }

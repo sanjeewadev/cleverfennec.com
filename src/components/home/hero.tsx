@@ -19,8 +19,8 @@ export function Hero() {
           show up well online. Thoughtfully made, with room to grow.
         </p>
         <div className={styles.actions}>
-          <ButtonLink href="/#contact">Start a project</ButtonLink>
-          <ButtonLink href="/#work" variant="secondary">
+          <ButtonLink href="#contact">Start a project</ButtonLink>
+          <ButtonLink href="#work" variant="secondary">
             Explore our work
           </ButtonLink>
         </div>
@@ -33,7 +33,7 @@ export function Hero() {
             alt="An orange sculptural fennec fox with oversized pointed ears, against a warm ivory backdrop."
             width={1122}
             height={1402}
-            sizes="(max-width: 900px) calc(100vw - 2.5rem), (max-width: 1440px) 38vw, 540px"
+            sizes="(max-width: 699px) min(480px, calc(100vw - 2.5rem)), (max-width: 900px) 42vw, (max-width: 1440px) 38vw, 540px"
             loading="eager"
             fetchPriority="high"
             className={styles.image}

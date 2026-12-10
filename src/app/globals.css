@@ -10,6 +10,7 @@
   --color-peach: #ffb478;
   --color-muted: #55534f;
   --color-border: #d8d2c8;
+  --color-control-border: #8c857b;
   --color-accent-hover: #ff8850;
 
   /* Typography */
@@ -48,6 +49,7 @@ body {
   color: var(--color-ink);
   font: 400 var(--text-body)/1.65 var(--font-body);
   -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
 }
 
 h1, h2, h3, p, figure {
@@ -82,6 +84,11 @@ img, svg {
 :focus-visible {
   outline: 2px solid var(--color-ink);
   outline-offset: 4px;
+}
+
+/* Programmatic anchor targets receive focus without outlining whole sections. */
+:where(main, section, article, body)[tabindex="-1"]:focus {
+  outline: none;
 }
 
 ::selection {

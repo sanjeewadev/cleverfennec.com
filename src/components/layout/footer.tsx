@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { Arrow } from "@/components/ui/arrow";
 import { site } from "@/lib/site";
-import { contactEmail } from "@/lib/contact";
+import { contactEmail, contactHref } from "@/lib/contact";
 import styles from "./footer.module.css";
 
 export function Footer() {
@@ -19,20 +20,20 @@ export function Footer() {
             <p className="eyebrow">Explore</p>
             <ul>
               {site.navigation.map(({ label, href }) => (
-                <li key={href}><Link href={href}>{label}</Link></li>
+                <li key={href}><a href={href}>{label}</a></li>
               ))}
-              <li><Link href={site.contact.href}>Contact</Link></li>
+              <li><a href={site.contact.href}>Contact</a></li>
             </ul>
           </nav>
           <div className={styles.contact}>
             <p className="eyebrow">Get in touch</p>
-            <a href={`mailto:${encodeURIComponent(contactEmail).replace("%40", "@")}`}>{contactEmail}</a>
+            <a href={contactHref}>{contactEmail}</a>
             <p>Project enquiries &amp; collaborations.</p>
           </div>
         </div>
         <div className={styles.bottom}>
           <small>© Clever Fennec Studio</small>
-          <a className={styles.top} href="#top">Back to top <span aria-hidden="true">↑</span></a>
+          <a className={styles.top} href="#top">Back to top <Arrow /></a>
         </div>
       </div>
     </footer>

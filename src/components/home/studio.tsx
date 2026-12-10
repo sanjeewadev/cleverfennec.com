@@ -2,7 +2,7 @@ import styles from "./studio.module.css";
 
 export function Studio() {
   return (
-    <section id="about" className={styles.section} aria-labelledby="studio-heading">
+    <section id="about" tabIndex={-1} className={styles.section} aria-labelledby="studio-heading">
       <div className="container">
         <div className={styles.label}>
           <p className="eyebrow">04 / The studio</p>

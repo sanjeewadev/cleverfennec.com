@@ -105,12 +105,13 @@
   align-items: center;
   gap: 0.65rem;
   margin-top: auto;
-  padding-block: 0.35rem;
+  padding-block: 0.5rem;
+  min-height: 44px;
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.25em;
-  text-decoration-color: var(--color-border);
+  text-decoration-color: var(--color-control-border);
 }
 
 .example svg {
@@ -142,14 +143,16 @@
   }
 }
 
-@media (max-width: 760px) {
-  .intro,
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
+@media (max-width: 900px) {
   .intro {
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .industry:first-child {

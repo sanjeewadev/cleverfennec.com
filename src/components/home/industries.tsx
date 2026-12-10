@@ -1,11 +1,10 @@
-import Link from "next/link";
 import { Arrow } from "@/components/ui/arrow";
 import { industries } from "@/lib/home-content";
 import styles from "./industries.module.css";
 
 export function Industries() {
   return (
-    <section id="industries" className={styles.section} aria-labelledby="industries-heading">
+    <section id="industries" tabIndex={-1} className={styles.section} aria-labelledby="industries-heading">
       <p className="eyebrow">03 / Who we design for</p>
       <div className={styles.intro}>
         <h2 id="industries-heading">Designed for the way your business works.</h2>
@@ -25,14 +24,14 @@ export function Industries() {
             <ul className={styles.focus} aria-label="Website features">
               {industry.focus.map((item) => <li key={item}>{item}</li>)}
             </ul>
-            <Link className={styles.example} href={`/#${industry.project}`}>
+            <a className={styles.example} href={`#${industry.project}`}>
               {industry.example}<Arrow />
-            </Link>
+            </a>
           </article>
         ))}
       </div>
       <p className={styles.other}>
-        In a different industry? <Link href="/#contact">Let&apos;s talk about your business.</Link>
+        In a different industry? <a href="#contact">Let&apos;s talk about your business.</a>
       </p>
     </section>
   );

@@ -4,7 +4,7 @@ import styles from "./services.module.css";
 
 export function Services() {
   return (
-    <section id="services" className={styles.section} aria-labelledby="services-heading">
+    <section id="services" tabIndex={-1} className={styles.section} aria-labelledby="services-heading">
       <p className="eyebrow">02 / What we do</p>
       <div className={styles.layout}>
         <div className={styles.intro}>
@@ -13,7 +13,7 @@ export function Services() {
             Whether you need a new website or a better version of what you
             already have, we focus on the work that makes it more useful.
           </p>
-          <ButtonLink href="/#contact">Discuss your website</ButtonLink>
+          <ButtonLink href="#contact">Discuss your website</ButtonLink>
         </div>
         <div className={styles.services}>
           {services.map((service, index) => (
