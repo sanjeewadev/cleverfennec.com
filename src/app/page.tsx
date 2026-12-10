@@ -1,8 +1,8 @@
-import { ButtonLink } from "@/components/ui/button-link";
+import { Hero } from "@/components/home/hero";
 import styles from "./page.module.css";
 
-// Temporary homepage copy and section targets for the foundation review.
-// Chat 2–4 will replace this preview with the finished editorial homepage.
+// Temporary section targets for the homepage under development.
+// Chat 3–4 will replace these with the remaining homepage sections.
 const sections = [
   {
     id: "work",
@@ -34,26 +34,7 @@ const sections = [
 export default function Home() {
   return (
     <main id="main-content" tabIndex={-1} className="container">
-      <section className={styles.intro} aria-labelledby="intro-heading">
-        <div className={styles.kicker}>
-          <span className="eyebrow">Independent digital studio</span>
-          <span className={styles.note}>Homepage in development</span>
-        </div>
-        <div className={styles.editorial}>
-          <h1 id="intro-heading">
-            Good ideas.<br />Better digital<span className={styles.accent}>.</span>
-          </h1>
-          <div className={styles.introCopy}>
-            <p>
-              Thoughtful websites and practical digital experiences for
-              businesses ready to move forward.
-            </p>
-            <ButtonLink href="/#services" variant="secondary">
-              Explore our approach
-            </ButtonLink>
-          </div>
-        </div>
-      </section>
+      <Hero />
       <div className={styles.index}>
         <p className="eyebrow">Studio overview</p>
         {sections.map((section, index) => (

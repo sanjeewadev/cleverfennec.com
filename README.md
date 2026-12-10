@@ -15,6 +15,8 @@ Open http://localhost:3000. Check changes with `npm run lint` and `npm run build
 
 - `src/app/`: route layouts, homepage and global design tokens
 - `src/components/layout/`: shared responsive navigation
+- `src/components/home/`: homepage sections, including the signature hero
+- `public/images/`: locally hosted visual assets
 - `src/components/ui/`: reusable link buttons and arrow
 - `src/lib/site.ts`: centralized brand and navigation settings
 - `src/app/fonts/`: self-hosted Latin variable fonts (SIL Open Font License;
@@ -24,7 +26,15 @@ The studio uses warm ivory, vivid orange, charcoal and stone neutrals, with Manr
 for display typography and DM Sans for reading. CSS Modules handle component styles;
 global CSS defines colors, type, spacing and accessible defaults.
 
-The homepage is a development preview. Its working section anchors will be
-replaced or expanded as the actual homepage is built. The wordmark and favicon
+The signature homepage hero is implemented. Remaining homepage sections are
+previews; their working anchors will be retained or expanded as the site is built. The wordmark and favicon
 are temporary, and search engine indexing is disabled until launch. Confirm
 contact details and remove the development copy and indexing restriction before launch.
+
+## Hero artwork
+
+`public/images/fennec-study-01.webp` is an original generated studio concept:
+abstract orange ceramic fennec sculpture, seamless warm ivory backdrop, soft
+side light, restrained editorial art direction. It is decorative brand artwork,
+not the final logo or a photograph of a real studio object. The WebP is optimized
+for web delivery and displayed with Next Image and responsive source sizes.
