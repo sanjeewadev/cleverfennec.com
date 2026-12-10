@@ -38,3 +38,21 @@ abstract orange ceramic fennec sculpture, seamless warm ivory backdrop, soft
 side light, restrained editorial art direction. It is decorative brand artwork,
 not the final logo or a photograph of a real studio object. The WebP is optimized
 for web delivery and displayed with Next Image and responsive source sizes.
+
+## Selected work and services
+
+The homepage showcases two existing, self-initiated website concepts: Terrain
+Outdoor Co. (outdoor services) and Forma Dental Studio (dentistry). The preview
+WebPs are actual 1440 × 900 browser captures of the project source, resized to
+1200 × 750 for display. The exact original hero photos were restored in the
+capture environment because the local Next.js remote-image optimizer could not
+resolve their hosts. No project page design or content was fabricated.
+
+- Terrain: https://github.com/templates-sanjeewa-dev/template.Landscaping-Hardscaping---Pool-Maintenance001
+  (live demo from the existing portfolio data; HTTP 200 at capture).
+- Forma: https://github.com/templates-sanjeewa-dev/template-dental-forma-dental-studio/tree/dev
+  (source link until an approved live demo URL is available).
+
+Review source photo licensing/permissions before public launch. Neither concept
+is represented as a commissioned client project. Project and service content is
+centralized in `src/lib/home-content.ts`.

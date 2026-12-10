@@ -1,19 +1,11 @@
 import { Hero } from "@/components/home/hero";
+import { SelectedWork } from "@/components/home/selected-work";
+import { Services } from "@/components/home/services";
 import styles from "./page.module.css";
 
 // Temporary section targets for the homepage under development.
-// Chat 3–4 will replace these with the remaining homepage sections.
+// Chat 4 will replace these with the remaining homepage sections.
 const sections = [
-  {
-    id: "work",
-    title: "Selected work",
-    description: "Design concepts and practical digital projects.",
-  },
-  {
-    id: "services",
-    title: "What we do",
-    description: "Website design, development, improvements and ongoing care.",
-  },
   {
     id: "industries",
     title: "Who we work with",
@@ -35,6 +27,8 @@ export default function Home() {
   return (
     <main id="main-content" tabIndex={-1} className="container">
       <Hero />
+      <SelectedWork />
+      <Services />
       <div className={styles.index}>
         <p className="eyebrow">Studio overview</p>
         {sections.map((section, index) => (
@@ -45,7 +39,7 @@ export default function Home() {
             aria-labelledby={section.id + "-heading"}
           >
             <span className={styles.number} aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
+              {String(index + 3).padStart(2, "0")}
             </span>
             <h2 id={section.id + "-heading"}>{section.title}</h2>
             <p>{section.description}</p>
