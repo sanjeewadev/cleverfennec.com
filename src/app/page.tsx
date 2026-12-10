@@ -1,69 +1,76 @@
-import Image from "next/image";
+import { ButtonLink } from "@/components/ui/button-link";
 import styles from "./page.module.css";
+
+// Temporary homepage copy and section targets for the foundation review.
+// Chat 2–4 will replace this preview with the finished editorial homepage.
+const sections = [
+  {
+    id: "work",
+    title: "Selected work",
+    description: "Design concepts and practical digital projects.",
+  },
+  {
+    id: "services",
+    title: "What we do",
+    description: "Website design, development, improvements and ongoing care.",
+  },
+  {
+    id: "industries",
+    title: "Who we work with",
+    description: "Independent businesses looking to improve their online presence.",
+  },
+  {
+    id: "about",
+    title: "The studio",
+    description: "An independent approach to thoughtful digital work.",
+  },
+  {
+    id: "contact",
+    title: "Start a conversation",
+    description: "Contact details will be added before the website launches.",
+  },
+] as const;
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
+    <main id="main-content" tabIndex={-1} className="container">
+      <section className={styles.intro} aria-labelledby="intro-heading">
+        <div className={styles.kicker}>
+          <span className="eyebrow">Independent digital studio</span>
+          <span className={styles.note}>Homepage in development</span>
+        </div>
+        <div className={styles.editorial}>
+          <h1 id="intro-heading">
+            Good ideas.<br />Better digital<span className={styles.accent}>.</span>
           </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+          <div className={styles.introCopy}>
+            <p>
+              Thoughtful websites and practical digital experiences for
+              businesses ready to move forward.
+            </p>
+            <ButtonLink href="/#services" variant="secondary">
+              Explore our approach
+            </ButtonLink>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </section>
+      <div className={styles.index}>
+        <p className="eyebrow">Studio overview</p>
+        {sections.map((section, index) => (
+          <section
+            className={styles.section}
+            id={section.id}
+            key={section.id}
+            aria-labelledby={section.id + "-heading"}
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <span className={styles.number} aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h2 id={section.id + "-heading"}>{section.title}</h2>
+            <p>{section.description}</p>
+          </section>
+        ))}
+      </div>
+    </main>
   );
 }
