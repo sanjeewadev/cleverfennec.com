@@ -1,0 +1,56 @@
+.focus { min-width: 0; }
+.focusHeader, .principlesHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+.focusHeader h2, .principles h2, .contact h2 {
+  font-size: clamp(2.1rem, 4vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.focusHeader h2, .principlesHeader h2 { margin-top: 0.85rem; }
+.focusHeader h2 span { color: var(--color-orange); }
+.focusHeader > p { color: var(--color-muted); max-width: 53ch; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.5rem); }
+.note { margin-top: 1.2rem; color: var(--color-muted); font-size: 0.875rem; }
+
+.principles {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+.principles h2 span { color: var(--color-orange); }
+.principlesHeader > p { color: var(--color-stone); max-width: 48ch; }
+.questions {
+  margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid #4c4844;
+}
+.questions li { min-width: 0; padding: 1.5rem clamp(1rem, 2.5vw, 2rem); }
+.questions li + li { border-left: 1px solid #4c4844; }
+.questions li:first-child { padding-left: 0; }
+.questions li:last-child { padding-right: 0; }
+.questionNumber { display: block; color: var(--color-peach); font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem; }
+.questions h3 { font-size: clamp(1.35rem, 2vw, 1.9rem); line-height: 1.2; margin-bottom: 0.75rem; }
+.questions p { color: var(--color-stone); font-size: 0.95rem; }
+.lightLink { display: inline-flex; gap: 0.7rem; align-items: center; min-height: 44px; font-size: var(--text-control); font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; margin-top: 1rem; }
+.lightLink svg { flex-shrink: 0; }
+.lightLink:focus-visible { outline-color: var(--color-canvas); }
+@media (hover:hover) { .lightLink:hover { color: var(--color-peach); } }
+
+.contact { background: var(--color-stone); padding: clamp(1.5rem, 4vw, 3.5rem); }
+.contactLabel { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.65rem 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--color-border); }
+.contactLabel > span { color: var(--color-muted); font-size: 0.875rem; }
+.contactBody { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 2rem; padding-top: clamp(1.75rem, 4vw, 3rem); }
+.contactBody p { color: var(--color-muted); max-width: 55ch; margin-top: 0.9rem; }
+
+@media (max-width: 800px) {
+  .grid, .focusHeader, .principlesHeader, .questions { grid-template-columns: minmax(0, 1fr); }
+  .questions li:nth-child(n) { padding-inline: 0; border-left: 0; }
+  .questions li + li { border-top: 1px solid #4c4844; }
+  .contactBody { align-items: start; }
+}

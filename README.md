@@ -69,8 +69,8 @@ All routes use the existing root layout, brand tokens, header and footer.
 
 The five main pages and four detail pages started as usable starter content.
 The Services page was expanded in chat 2, the Work gallery in chat 3 and the
-two project case studies in chat 4. Later stages will design and expand the
-remaining pages individually. Route names are centralized in
+two project case studies in chat 4. The Industries overview was expanded in
+chat 5. Later stages will design and expand the remaining pages individually. Route names are centralized in
 `src/lib/site.ts`. Project and industry pages share data-driven components, with
 explicit static route entries for the approved concepts. Unknown paths use the
 Next.js default 404. Internal links use Next Link for route transitions; the
@@ -120,6 +120,17 @@ to the interaction. Only generated Next development indicators were hidden
 for capture. There is no simulated or generated project artwork. The original
 homepage previews are unchanged. Existing links are retained: Terrain live
 demo and Forma project source, pending an approved Forma live demo.
+
+## Industries overview (full site / chat 5)
+
+`/industries` explains the studio's initial market focus and links each
+industry to its detail page and relevant independent concept case study.
+The reusable overview card renders data from `src/lib/home-content.ts` and
+typed industry-specific copy in `src/lib/industry-details.ts`. Both industry
+entries show audience examples and three website needs. The overview makes
+clear that the focus is not exclusive; other businesses can enquire.
+The two individual industry detail pages remain starter content until chat 6.
+No additional industry, client claim, asset or dependency was introduced.
 
 ## Brand artwork
 
