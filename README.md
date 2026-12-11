@@ -68,8 +68,9 @@ All routes use the existing root layout, brand tokens, header and footer.
 | `/contact` | Email-based project enquiries |
 
 The five main pages and four detail pages started as usable starter content.
-The Services page was expanded in chat 2 and the Work gallery in chat 3;
-later stages will design and expand the remaining pages individually. Route names are centralized in
+The Services page was expanded in chat 2, the Work gallery in chat 3 and the
+two project case studies in chat 4. Later stages will design and expand the
+remaining pages individually. Route names are centralized in
 `src/lib/site.ts`. Project and industry pages share data-driven components, with
 explicit static route entries for the approved concepts. Unknown paths use the
 Next.js default 404. Internal links use Next Link for route transitions; the
@@ -98,8 +99,27 @@ its industry, concept status, design focus, detail-page link and distinct
 live-demo or source link. The list and count are data-driven from
 `src/lib/home-content.ts`; the homepage retains its smaller project grid.
 The entries are independent studio concepts, not commissioned client work.
-The detail pages remain starter content until chat 4. No new external
-assets, filtering scripts or dependencies were introduced.
+The detail pages were expanded in chat 4. No new external assets, filtering
+scripts or dependencies were introduced for the gallery.
+
+## Project case studies (full site / chat 4)
+
+Both project detail routes share `src/components/pages/project-page.tsx` and
+typed project-specific content in `src/lib/project-details.ts`. The cases
+explain the design brief, intended audience, scope, design decisions and
+enquiry or visit-planning experience. They identify these as independent
+concepts and distinguish prototypes from live services, without claiming
+client outcomes or measured performance.
+
+The four new WebP images are browser viewport captures from the original,
+locally run concept source repositories (Terrain contact page at
+`8b5faf2`; Forma appointment page at `dfd8b72`). They show the actual empty
+interfaces without entering personal information. Desktop captures are
+1440 × 1100 resized to 1200 × 917; mobile excerpts are 390 × 844, scrolled
+to the interaction. Only generated Next development indicators were hidden
+for capture. There is no simulated or generated project artwork. The original
+homepage previews are unchanged. Existing links are retained: Terrain live
+demo and Forma project source, pending an approved Forma live demo.
 
 ## Brand artwork
 
