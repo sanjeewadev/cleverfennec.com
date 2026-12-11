@@ -70,7 +70,7 @@ All routes use the existing root layout, brand tokens, header and footer.
 The five main pages and four detail pages started as usable starter content.
 The Services page was expanded in chat 2, the Work gallery in chat 3 and the
 two project case studies in chat 4. The Industries overview was expanded in
-chat 5. Later stages will design and expand the remaining pages individually. Route names are centralized in
+chat 5, and the individual industry pages in chat 6. Later stages will design and expand the remaining pages individually. Route names are centralized in
 `src/lib/site.ts`. Project and industry pages share data-driven components, with
 explicit static route entries for the approved concepts. Unknown paths use the
 Next.js default 404. Internal links use Next Link for route transitions; the
@@ -129,8 +129,21 @@ The reusable overview card renders data from `src/lib/home-content.ts` and
 typed industry-specific copy in `src/lib/industry-details.ts`. Both industry
 entries show audience examples and three website needs. The overview makes
 clear that the focus is not exclusive; other businesses can enquire.
-The two individual industry detail pages remain starter content until chat 6.
+The individual industry detail pages were expanded in chat 6.
 No additional industry, client claim, asset or dependency was introduced.
+
+## Individual industry landing pages (full site / chat 6)
+
+The landscaping and dental landing pages share a responsive component in
+`src/components/pages/industry-page.tsx` and industry-specific copy in
+`src/lib/industry-landing.ts`. Each includes a targeted introduction, audience
+examples, an independent concept preview, possible website features, a visitor
+journey, new-site and redesign starting points, native FAQ disclosures, and
+a contact CTA. Titles and descriptions are unique to each industry. Existing
+concept images and case-study links are reused; no additional assets or
+dependencies are needed. Scope is agreed per project. The dental page does not
+offer medical advice, clinical data collection, or live booking; any integration
+must be assessed and approved by the practice. Indexing remains disabled.
 
 ## Brand artwork
 
