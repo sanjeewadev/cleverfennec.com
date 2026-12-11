@@ -21,52 +21,76 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+  gap: clamp(2rem, 4.8vw, 4.5rem);
   align-items: start;
-  padding-top: clamp(2.5rem, 6vw, 6rem);
+  padding-top: clamp(2.5rem, 5.5vw, 5rem);
 }
 
-.layout h2 {
-  font-size: clamp(2.75rem, 5.4vw, 5.5rem);
+.statement {
+  min-width: 0;
+}
+
+.statement h2 {
+  font-size: clamp(2.5rem, 5.25vw, 5.25rem);
   line-height: 1.08;
-  letter-spacing: -0.058em;
+  letter-spacing: -0.05em;
 }
 
 .period {
   color: var(--color-orange);
 }
 
+.detail {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin-top: clamp(1.5rem, 3.3vw, 3rem);
+  color: var(--color-stone);
+  font-size: 0.875rem;
+}
+
+.detail span {
+  flex-shrink: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--color-orange);
+}
+
 .copy {
-  max-width: 50ch;
+  min-width: 0;
+  max-width: 52ch;
   color: var(--color-stone);
   display: grid;
-  gap: 1.2rem;
+  gap: 1.15rem;
 }
 
 .lead {
   color: var(--color-white);
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
   font-weight: 500;
-  line-height: 1.45;
-  letter-spacing: -0.025em;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
 }
 
 .signature {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 1rem;
   margin-top: 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #48443f;
 }
 
 .mark {
   display: grid;
   place-items: center;
-  flex: 0 0 3rem;
-  height: 3rem;
-  background: var(--color-canvas);
-  border-radius: var(--radius-small);
-  padding: 0.5rem;
+  flex: 0 0 3.5rem;
+  height: 3.5rem;
+  background: #242424;
+  border: 1px solid #48443f;
+  padding: 0.6rem;
 }
 
 .signature strong,
@@ -76,15 +100,20 @@
 
 .signature strong {
   color: var(--color-white);
-  font-size: 0.9375rem;
+  font-size: 1rem;
 }
 
 .signature div > span {
-  font-size: 0.8125rem;
+  color: var(--color-stone);
+  font-size: 0.875rem;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 850px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .statement h2 {
+    font-size: clamp(2.3rem, 8vw, 4.5rem);
   }
 }

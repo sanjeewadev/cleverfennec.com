@@ -14,7 +14,7 @@ export function Footer() {
             <Link href="/" className={styles.wordmark} aria-label={site.name + " — Home"}>
               <BrandLogo />
             </Link>
-            <p>Independent digital studio.<br />Based in Sri Lanka, with a global outlook.</p>
+            <p>Independent digital studio for businesses that want a better website.</p>
           </div>
           <nav aria-label="Footer navigation" className={styles.navigation}>
             <p className="eyebrow">Explore</p>
@@ -22,18 +22,19 @@ export function Footer() {
               {site.navigation.map(({ label, href }) => (
                 <li key={href}><a href={href}>{label}</a></li>
               ))}
+              <li><a href={site.process.href}>{site.process.label}</a></li>
               <li><a href={site.contact.href}>Contact</a></li>
             </ul>
           </nav>
           <div className={styles.contact}>
             <p className="eyebrow">Get in touch</p>
             <a href={contactHref}>{contactEmail}</a>
-            <p>Project enquiries &amp; collaborations.</p>
+            <p>Based in Sri Lanka.<br />Working internationally.</p>
           </div>
         </div>
         <div className={styles.bottom}>
           <small>© Clever Fennec Studio</small>
-          <a className={styles.top} href="#top">Back to top <Arrow /></a>
+          <a className={styles.top} href="#top">Back to top <span><Arrow /></span></a>
         </div>
       </div>
     </footer>

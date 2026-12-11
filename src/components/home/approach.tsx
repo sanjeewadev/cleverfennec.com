@@ -3,21 +3,24 @@ import styles from "./approach.module.css";
 
 export function Approach() {
   return (
-    <section className={styles.section} aria-labelledby="approach-heading">
+    <section id="process" tabIndex={-1} className={styles.section} aria-labelledby="approach-heading">
       <p className="eyebrow">05 / How we work</p>
       <div className={styles.intro}>
-        <h2 id="approach-heading">A clear path from idea to launch.</h2>
+        <h2 id="approach-heading">A clear path from<br className={styles.break} /> idea to launch<span className={styles.period}>.</span></h2>
         <p>
-          A straightforward process, with scope, costs and timelines agreed
-          before work begins. You know where things stand at every stage.
+          We agree on the scope, costs and timeline before work begins.
+          You know what is happening, what comes next and where your input matters.
         </p>
       </div>
       <ol className={styles.steps}>
         {approach.map((step, index) => (
           <li className={styles.step} key={step.title}>
-            <span aria-hidden="true" className={styles.number}>
-              0{index + 1}
-            </span>
+            <div className={styles.stepLabel}>
+              <span className={styles.number} aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className={styles.line} aria-hidden="true" />
+            </div>
             <h3>{step.title}</h3>
             <p>{step.description}</p>
           </li>

@@ -7,24 +7,29 @@ export function Studio() {
       <div className="container">
         <div className={styles.label}>
           <p className="eyebrow">04 / The studio</p>
-          <span>Independent by choice.</span>
+          <span>Founder-led / Sri Lanka</span>
         </div>
         <div className={styles.layout}>
-          <h2 id="studio-heading">
-            Small studio.<br />Thoughtful work<span className={styles.period}>.</span>
-          </h2>
+          <div className={styles.statement}>
+            <h2 id="studio-heading">
+              Independent studio.<br />Personal approach<span className={styles.period}>.</span>
+            </h2>
+            <p className={styles.detail}>
+              <span aria-hidden="true" /> Based in Sri Lanka, working internationally.
+            </p>
+          </div>
           <div className={styles.copy}>
             <p className={styles.lead}>
-              Good digital work begins with understanding the business behind it.
+              Work directly with the person designing and building your website.
             </p>
             <p>
-              Clever Fennec Studio is a founder-led digital studio based in Sri Lanka,
-              working with an international outlook. We bring design and development
-              together with a practical, straightforward approach.
+              I&apos;m Sanjeewa, the founder of Clever Fennec Studio. I bring design
+              and software development together to create websites that fit
+              the business behind them.
             </p>
             <p>
-              Our aim is to make websites that are clear, useful and easy to grow with,
-              rather than adding complexity for its own sake.
+              My approach is straightforward: understand what you need, agree
+              on the work, and build something clear, useful and easy to maintain.
             </p>
             <div className={styles.signature}>
               <span className={styles.mark} aria-hidden="true"><BrandMark /></span>

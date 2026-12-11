@@ -8,5 +8,6 @@ export const site = {
     { label: "Industries", href: "/#industries" },
     { label: "About", href: "/#about" },
   ],
+  process: { label: "Process", href: "/#process" },
   contact: { label: "Let's talk", href: "/#contact" },
 } as const;
