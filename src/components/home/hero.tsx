@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Arrow } from "@/components/ui/arrow";
 import { ButtonLink } from "@/components/ui/button-link";
 import styles from "./hero.module.css";
 
@@ -11,39 +11,41 @@ export function Hero() {
           Independent digital studio
         </p>
         <h1 id="hero-heading" className={styles.heading}>
-          <span>Better websites.</span>
-          <span>Smarter business<span className={styles.period}>.</span></span>
+          <span>Websites built</span>
+          <span>for your business<span className={styles.period}>.</span></span>
         </h1>
         <p className={styles.description}>
-          We design, build and care for websites that help businesses
-          show up well online. Thoughtfully made, with room to grow.
+          We design, build and improve websites that make your business
+          easier to find, understand and get in touch with.
         </p>
         <div className={styles.actions}>
           <ButtonLink href="#contact">Start a project</ButtonLink>
-          <ButtonLink href="#work" variant="secondary">
-            Explore our work
-          </ButtonLink>
+          <a className={styles.workLink} href="#work">
+            View our work <Arrow />
+          </a>
         </div>
       </div>
 
-      <figure className={styles.artwork}>
-        <div className={styles.imageFrame}>
-          <Image
-            src="/images/fennec-study-01.webp"
-            alt="An orange sculptural fennec fox with oversized pointed ears, against a warm ivory backdrop."
-            width={1122}
-            height={1402}
-            sizes="(max-width: 699px) min(480px, calc(100vw - 2.5rem)), (max-width: 900px) 42vw, (max-width: 1440px) 38vw, 540px"
-            loading="eager"
-            fetchPriority="high"
-            className={styles.image}
-          />
+      {/* A decorative brand poster using the approved vector mark, not a stock image. */}
+      <div className={styles.artwork} aria-hidden="true">
+        <div className={styles.artHeader}>
+          <span>Clever Fennec Studio</span>
+          <span>CF / 01</span>
         </div>
-        <figcaption className={styles.caption}>
-          <span>Fennec study</span>
-          <span>Studio concept / 01</span>
-        </figcaption>
-      </figure>
+        <div className={styles.emblem}>
+          <div className={styles.orbit} />
+          <div className={styles.mark} />
+        </div>
+        <div className={styles.artFooter}>
+          <span>Clever by nature.</span>
+          <span className={styles.artIndex}>Independent<br />by design.</span>
+        </div>
+      </div>
+
+      <div className={styles.detail}>
+        <p>Design <span aria-hidden="true">/</span> Development <span aria-hidden="true">/</span> Website care</p>
+        <p>Based in Sri Lanka <span aria-hidden="true">·</span> Working internationally</p>
+      </div>
     </section>
   );
 }

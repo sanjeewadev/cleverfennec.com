@@ -44,11 +44,13 @@ uses the same OFL fonts documented above.
 
 ## Hero artwork
 
-`public/images/fennec-study-01.webp` is an original generated studio concept:
-abstract orange ceramic fennec sculpture, seamless warm ivory backdrop, soft
-side light, restrained editorial art direction. It is decorative brand artwork,
-not the final logo or a photograph of a real studio object. The WebP is optimized
-for web delivery and displayed with Next Image and responsive source sizes.
+The V2 homepage hero uses a high-contrast editorial brand poster composed in CSS.
+Its ivory fennec silhouette uses the canonical `public/brand/fennec-mark.svg` as
+a mask, keeping the artwork synchronized with the approved logo. The poster is
+decorative; the headline, service positioning and calls to action are normal
+accessible HTML. No new image, font, animation dependency or external request
+was introduced. The V1 ceramic study remains available in
+`public/images/fennec-study-01.webp` but is no longer requested by the homepage.
 
 ## Selected work and services
 
@@ -81,7 +83,7 @@ is required.
 ## Homepage quality review
 
 The homepage remains statically prerendered, with self-hosted fonts and local
-responsive images. The hero prioritizes its first image; project images use
+responsive images. The hero uses the locally hosted vector mark; project images use
 native lazy loading through Next Image. No animation, analytics, form or CMS
 dependency is needed for the homepage.
 
