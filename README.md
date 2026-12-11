@@ -11,6 +11,20 @@ npm run dev
 
 Open http://localhost:3000. Check changes with `npm run lint` and `npm run build`.
 
+### Recover from inconsistent development styles after pulling changes
+
+Stop the running dev server with Ctrl+C, pull the latest branch, and run
+`npm run dev:clean`. This removes only the generated `.next/dev` directory and
+starts Next.js again. Hard-refresh the browser (Ctrl+F5 on Windows) or open a new
+private window. If necessary, stop the server and remove the whole generated
+`.next` directory, then start it again. No source files or dependencies need
+to be deleted.
+
+Turbopack's persistent filesystem cache is disabled for development only as a
+precaution during iterative redesigns. Production build caching is unchanged.
+A clean Linux dev run and a sequential pre-V2 to V2 Git checkout rendered
+correctly; the exact reported Windows stale-styles condition was not reproduced.
+
 ## Foundation
 
 - `src/app/`: route layouts, homepage and global design tokens
