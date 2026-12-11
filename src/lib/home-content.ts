@@ -11,6 +11,8 @@ export const selectedProjects = [
     href: "https://landscaping-hardscaping-pool-maintena.netlify.app/",
     linkLabel: "View live demo",
     tone: "outdoor",
+    kind: "Independent concept",
+    focus: ["Project-led storytelling", "Clear service information", "Estimate enquiry journey"],
   },
   {
     id: "forma-dental-studio",
@@ -23,6 +25,8 @@ export const selectedProjects = [
     href: "https://github.com/templates-sanjeewa-dev/template-dental-forma-dental-studio/tree/dev",
     linkLabel: "View project source",
     tone: "dental",
+    kind: "Independent concept",
+    focus: ["Clear treatment information", "Practice introduction", "Appointment enquiry journey"],
   },
 ] as const;
 

@@ -68,8 +68,8 @@ All routes use the existing root layout, brand tokens, header and footer.
 | `/contact` | Email-based project enquiries |
 
 The five main pages and four detail pages started as usable starter content.
-The Services page was expanded in chat 2; later stages will design and expand
-the remaining pages individually. Route names are centralized in
+The Services page was expanded in chat 2 and the Work gallery in chat 3;
+later stages will design and expand the remaining pages individually. Route names are centralized in
 `src/lib/site.ts`. Project and industry pages share data-driven components, with
 explicit static route entries for the approved concepts. Unknown paths use the
 Next.js default 404. Internal links use Next Link for route transitions; the
@@ -89,6 +89,17 @@ the service IDs in `src/lib/home-content.ts`. Pricing, timelines, hosting,
 content management and support are agreed project by project; the page makes
 no fixed-price or ranking guarantees. No client-side scripting, external asset
 or new dependency is needed for the service index or FAQs.
+
+## Work gallery (full site / chat 3)
+
+The dedicated `/work` page displays reusable editorial portfolio projects
+using the existing, locally hosted homepage captures. Each project includes
+its industry, concept status, design focus, detail-page link and distinct
+live-demo or source link. The list and count are data-driven from
+`src/lib/home-content.ts`; the homepage retains its smaller project grid.
+The entries are independent studio concepts, not commissioned client work.
+The detail pages remain starter content until chat 4. No new external
+assets, filtering scripts or dependencies were introduced.
 
 ## Brand artwork
 

@@ -1,0 +1,81 @@
+.gallery { min-width: 0; }
+
+.galleryHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-bottom: 1.5rem;
+}
+
+.galleryHeader > div { display: flex; align-items: baseline; gap: 0.7rem; }
+.galleryHeader h2 { font-family: var(--font-body); line-height: 1.4; letter-spacing: var(--tracking-label); }
+.galleryHeader > span { color: var(--color-muted); font-size: 0.875rem; }
+.count { color: var(--color-muted); font-size: 0.8rem; font-weight: 600; }
+
+.projects { display: grid; gap: clamp(2rem, 4vw, 4rem); }
+.note { color: var(--color-muted); font-size: 0.875rem; margin-top: 1.2rem; max-width: 80ch; }
+
+.context {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  background: var(--color-stone);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.context h2,
+.contact h2 {
+  font-size: clamp(2.1rem, 4.2vw, 4.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.context h2 { margin-top: 1.1rem; }
+.period { color: var(--color-orange); }
+
+.contextCopy { display: grid; gap: 0.75rem; justify-items: start; }
+.contextCopy p { color: var(--color-muted); max-width: 52ch; margin-bottom: 0.75rem; }
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  font-size: var(--text-control);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-control-border);
+  text-underline-offset: 0.3em;
+}
+.textLink svg { flex-shrink: 0; }
+@media (hover: hover) { .textLink:hover { text-decoration-color: var(--color-orange); } }
+
+.contact {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.contactLabel {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #4c4844;
+}
+
+.contactLabel > span { font-size: 0.875rem; color: var(--color-stone); }
+.contactBody { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 2rem; padding-top: clamp(1.75rem, 4vw, 3.5rem); }
+.contactBody h2 { max-width: 18ch; }
+.contactBody p { margin-top: 1rem; color: var(--color-stone); max-width: 50ch; }
+.contactBody a:focus-visible { outline-color: var(--color-canvas); }
+
+@media (max-width: 800px) {
+  .context { grid-template-columns: minmax(0, 1fr); }
+  .contactBody { align-items: start; }
+}
