@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/ui/brand-logo";
 import styles from "./studio.module.css";
 
 export function Studio() {
@@ -26,7 +27,7 @@ export function Studio() {
               rather than adding complexity for its own sake.
             </p>
             <div className={styles.signature}>
-              <span className={styles.mark} aria-hidden="true">cf.</span>
+              <span className={styles.mark} aria-hidden="true"><BrandMark /></span>
               <div>
                 <strong>Sanjeewa Vipula Kumara</strong>
                 <span>Founder &amp; developer</span>

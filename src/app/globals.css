@@ -17,6 +17,9 @@
   --font-display: var(--font-manrope), "Arial", sans-serif;
   --font-body: var(--font-dm-sans), "Arial", sans-serif;
   --text-label: 0.78rem;
+  --text-control: 0.9375rem;
+  --tracking-display: -0.045em;
+  --tracking-label: 0.11em;
   --text-body: clamp(1rem, 0.96rem + 0.16vw, 1.125rem);
   --text-heading: clamp(2rem, 1.5rem + 2.2vw, 3.75rem);
   --text-display: clamp(3rem, 1.7rem + 5.5vw, 7rem);
@@ -25,7 +28,8 @@
   --container-max: 1440px;
   --gutter: clamp(1.25rem, 4.5vw, 5rem);
   --section-space: clamp(4rem, 8vw, 8rem);
-  --header-height: 5.5rem;
+  --header-height: 5.75rem;
+  --control-height: 3rem;
   --radius-small: 0.25rem;
   --transition-fast: 160ms ease;
 }
@@ -60,7 +64,13 @@ h1, h2, h3 {
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1.12;
-  letter-spacing: -0.045em;
+  letter-spacing: var(--tracking-display);
+}
+
+.brand-logo,
+.brand-mark {
+  width: 100%;
+  height: auto;
 }
 
 a {
@@ -107,7 +117,7 @@ img, svg {
   font-size: var(--text-label);
   font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.11em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
@@ -126,7 +136,7 @@ img, svg {
   transform: translateY(0);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   :root {
     --header-height: 4.75rem;
   }

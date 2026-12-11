@@ -1,4 +1,5 @@
 .header {
+  background: var(--color-canvas);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -7,26 +8,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(2rem, 5vw, 5rem);
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  padding-block: 0.8rem;
 }
 
 .wordmark {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  font: 800 1.5rem/1 var(--font-display);
-  letter-spacing: -0.075em;
-  max-width: 100%;
-}
-
-.dot {
-  color: var(--color-orange);
-}
-
-.studio {
-  margin-top: 0.44rem;
-  font: 700 0.58rem/1 var(--font-body);
-  letter-spacing: 0.29em;
+  display: block;
+  flex: 0 1 14.5rem;
+  width: 14.5rem;
+  min-width: 0;
 }
 
 .navigation {
@@ -34,7 +24,7 @@
   flex: 1;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: clamp(1rem, 2.3vw, 2.5rem);
 }
 
 .links {
@@ -42,53 +32,61 @@
   align-items: center;
   justify-content: center;
   flex: 1;
-  gap: clamp(1.25rem, 3vw, 3rem);
+  gap: clamp(1rem, 2.2vw, 2.5rem);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
 .links a {
-  display: block;
-  padding-block: 0.6rem;
+  display: flex;
+  align-items: center;
   min-height: 44px;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  transition: color var(--transition-fast);
+  padding-block: 0.6rem;
+  font-size: var(--text-control);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  transition: text-decoration-color var(--transition-fast);
 }
 
-.links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
-  text-decoration-color: var(--color-orange);
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .links a:hover {
+    text-decoration-color: var(--color-orange);
+  }
 }
 
 .menuButton {
   display: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .inner {
     flex-wrap: wrap;
-    gap: 0;
+    gap: 0.75rem 1rem;
     align-content: center;
   }
 
   .wordmark {
-    font-size: 1.35rem;
+    flex: 0 1 13rem;
+    width: 13rem;
   }
 
   .menuButton {
     display: inline-flex;
     align-items: center;
-    gap: 0.8rem;
+    justify-content: center;
+    gap: 0.65rem;
     background: transparent;
-    border: 0;
-    padding: 0.65rem 0;
+    border: 1px solid var(--color-control-border);
+    border-radius: var(--radius-small);
+    padding: 0.65rem 0.8rem;
     min-height: 44px;
     min-width: 44px;
-    font-size: 0.9375rem;
+    margin-left: auto;
+    font-size: var(--text-control);
     font-weight: 600;
     cursor: pointer;
   }
@@ -96,8 +94,9 @@
   .menuIcon {
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
     justify-content: center;
-    width: 20px;
+    width: 18px;
     gap: 5px;
   }
 
@@ -118,7 +117,8 @@
   .navigation {
     display: none;
     flex: 0 0 100%;
-    padding-block: 0.75rem 1.5rem;
+    min-width: 0;
+    padding-block: 0.4rem 0.8rem;
     border-top: 1px solid var(--color-border);
   }
 
@@ -126,7 +126,7 @@
     display: flex;
     align-items: stretch;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1rem;
   }
 
   .links {
@@ -136,7 +136,15 @@
   }
 
   .links a {
-    font-size: 1.15rem;
+    font-size: 1.125rem;
     padding-block: 0.85rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+}
+
+@media (max-width: 360px) {
+  .wordmark {
+    flex-basis: 10.5rem;
+    width: 10.5rem;
   }
 }

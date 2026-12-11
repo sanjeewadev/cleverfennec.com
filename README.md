@@ -17,7 +17,8 @@ Open http://localhost:3000. Check changes with `npm run lint` and `npm run build
 - `src/components/layout/`: shared responsive navigation
 - `src/components/home/`: homepage sections, including the signature hero
 - `public/images/`: locally hosted visual assets
-- `src/components/ui/`: reusable link buttons and arrow
+- `src/components/ui/`: reusable brand assets, link buttons and arrow
+- `public/brand/`: approved fennec mark and outlined studio lockup (SVG)
 - `src/lib/site.ts`: centralized brand and navigation settings
 - `src/app/fonts/`: self-hosted Latin variable fonts (SIL Open Font License;
   sourced from Fontsource packages for Manrope and DM Sans)
@@ -27,10 +28,19 @@ for display typography and DM Sans for reading. CSS Modules handle component sty
 global CSS defines colors, type, spacing and accessible defaults.
 
 The complete homepage includes a signature hero, selected work, services,
-industries, studio introduction, process, enquiry section and footer. The wordmark
-and favicon are temporary, and search engine indexing is disabled until launch.
-Confirm the contact destination, photo permissions and final brand identity, then
+industries, studio introduction, process, enquiry section and footer. The approved fennec identity now appears in the header, footer and studio signature.
+Search engine indexing remains disabled until launch.
+Confirm the contact destination, photo permissions and brand clearance, then
 remove the indexing restriction before public launch.
+
+## Brand artwork
+
+The two-path fennec silhouette is a clean vector reconstruction of the approved
+right-facing concept. The horizontal lockup uses outlined Manrope and DM Sans
+letterforms, so it does not depend on installed fonts. The mark, lockup and
+`src/app/icon.svg` share the same path coordinates and brand orange. Keep these
+three SVGs synchronized when changing the brand assets. The outlined wordmark
+uses the same OFL fonts documented above.
 
 ## Hero artwork
 
@@ -95,7 +105,7 @@ Before changing the design, check the following against the production build
 
 This development version is intentionally not a public-launch configuration.
 
-- Replace the temporary wordmark and favicon with the approved visual identity.
+- Confirm the approved logo and brand name are cleared for commercial use.
 - Verify rights to the source photographs in both project previews.
 - Confirm the final live domain and studio email destination; configure
   `CONTACT_EMAIL` if needed.

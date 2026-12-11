@@ -16,22 +16,9 @@
 }
 
 .wordmark {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  font: 800 1.8rem/1 var(--font-display);
-  letter-spacing: -0.075em;
+  display: inline-block;
+  width: 16rem;
   max-width: 100%;
-}
-
-.dot {
-  color: var(--color-orange);
-}
-
-.studio {
-  margin-top: 0.55rem;
-  font: 700 0.65rem/1 var(--font-body);
-  letter-spacing: 0.29em;
 }
 
 .brand p,

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { Arrow } from "@/components/ui/arrow";
 import { site } from "@/lib/site";
 import { contactEmail, contactHref } from "@/lib/contact";
@@ -11,8 +12,7 @@ export function Footer() {
         <div className={styles.main}>
           <div className={styles.brand}>
             <Link href="/" className={styles.wordmark} aria-label={site.name + " — Home"}>
-              <span>clever fennec<span className={styles.dot}>.</span></span>
-              <span className={styles.studio}>STUDIO</span>
+              <BrandLogo />
             </Link>
             <p>Independent digital studio.<br />Based in Sri Lanka, with a global outlook.</p>
           </div>

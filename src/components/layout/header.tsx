@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { site } from "@/lib/site";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { ButtonLink } from "@/components/ui/button-link";
 import styles from "./header.module.css";
 
@@ -28,8 +29,7 @@ export function Header() {
           aria-label={site.name + " — Home"}
           onClick={closeMenu}
         >
-          <span>clever fennec<span className={styles.dot}>.</span></span>
-          <span className={styles.studio}>STUDIO</span>
+          <BrandLogo />
         </Link>
         <button
           type="button"
