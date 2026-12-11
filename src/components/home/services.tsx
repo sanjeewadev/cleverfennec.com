@@ -6,31 +6,29 @@ export function Services() {
   return (
     <section id="services" tabIndex={-1} className={styles.section} aria-labelledby="services-heading">
       <p className="eyebrow">02 / What we do</p>
-      <div className={styles.layout}>
-        <div className={styles.intro}>
-          <h2 id="services-heading">Good websites.<br />Built to last.</h2>
+      <div className={styles.intro}>
+        <h2 id="services-heading">Good work, from<br className={styles.break} /> start to finish<span className={styles.period}>.</span></h2>
+        <div className={styles.lead}>
           <p>
-            Whether you need a new website or a better version of what you
-            already have, we focus on the work that makes it more useful.
+            A new site, a better existing one, or help keeping it up to date.
+            We focus on the work that makes your website more useful.
           </p>
           <ButtonLink href="#contact">Discuss your website</ButtonLink>
         </div>
-        <div className={styles.services}>
-          {services.map((service, index) => (
-            <article className={styles.service} key={service.title}>
-              <span className={styles.number} aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <ul className={styles.scope} aria-label="Service examples">
-                  {service.scope.map((item) => <li key={item}>{item}</li>)}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
+      </div>
+      <div className={styles.services}>
+        {services.map((service, index) => (
+          <article className={styles.service} key={service.title}>
+            <span className={styles.number} aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3>{service.title}</h3>
+            <p className={styles.description}>{service.description}</p>
+            <ul className={styles.scope} aria-label="Service examples">
+              {service.scope.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </article>
+        ))}
       </div>
     </section>
   );

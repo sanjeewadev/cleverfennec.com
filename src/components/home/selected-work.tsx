@@ -8,49 +8,51 @@ export function SelectedWork() {
     <section id="work" tabIndex={-1} className={styles.section} aria-labelledby="work-heading">
       <div className={styles.sectionLabel}>
         <p className="eyebrow">01 / Selected work</p>
-        <span>Independent concepts</span>
+        <span>Studio portfolio</span>
       </div>
       <div className={styles.intro}>
-        <h2 id="work-heading">Different businesses.<br />Different websites.</h2>
+        <h2 id="work-heading">Ideas made real<span className={styles.period}>.</span></h2>
         <p>
-          A selection of self-initiated website concepts, exploring how design
-          and development can respond to different business needs.
+          Two independent website concepts for different kinds of businesses.
+          A look at how we turn practical needs into digital experiences.
         </p>
       </div>
       <div className={styles.grid}>
-        {selectedProjects.map((project) => (
+        {selectedProjects.map((project, index) => (
           <article className={styles.project} id={project.id} tabIndex={-1} key={project.id}>
             <div className={`${styles.preview} ${styles[project.tone]}`}>
+              <div className={styles.previewLabel}>
+                <span>Concept {String(index + 1).padStart(2, "0")}</span>
+                <span>Website design &amp; development</span>
+              </div>
               <Image
                 src={project.image}
                 alt={project.imageAlt}
                 width={1200}
                 height={750}
-                sizes="(max-width: 760px) 83vw, (max-width: 1440px) 41vw, 585px"
+                sizes="(max-width: 760px) 85vw, (max-width: 1440px) 40vw, 560px"
                 className={styles.image}
               />
             </div>
-            <div className={styles.meta}>
-              <p className="eyebrow">{project.category}</p>
-              <span>Website concept</span>
-            </div>
-            <div className={styles.projectHeading}>
+            <div className={styles.projectBody}>
+              <p className={styles.category}>{project.category}</p>
               <h3>{project.name}</h3>
-              <span className={styles.arrow}><Arrow diagonal /></span>
+              <p className={styles.description}>{project.description}</p>
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.projectLink}
+                aria-label={project.linkLabel + ": " + project.name + " (opens in a new tab)"}
+              >
+                {project.linkLabel}
+                <span className={styles.arrow}><Arrow diagonal /></span>
+              </a>
             </div>
-            <p className={styles.description}>{project.description}</p>
-            <a
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.projectLink}
-              aria-label={project.linkLabel + ": " + project.name + " (opens in a new tab)"}
-            >
-              {project.linkLabel}
-            </a>
           </article>
         ))}
       </div>
+      <p className={styles.note}>Self-initiated studio concepts, not commissioned client projects.</p>
     </section>
   );
 }

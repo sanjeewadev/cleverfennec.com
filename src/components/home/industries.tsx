@@ -5,34 +5,38 @@ import styles from "./industries.module.css";
 export function Industries() {
   return (
     <section id="industries" tabIndex={-1} className={styles.section} aria-labelledby="industries-heading">
-      <p className="eyebrow">03 / Who we design for</p>
-      <div className={styles.intro}>
-        <h2 id="industries-heading">Designed for the way your business works.</h2>
-        <p>
-          Every business has different needs. These are two areas our current
-          concepts explore, with room to work across other industries too.
-        </p>
+      <div className={styles.panel}>
+        <p className="eyebrow">03 / Who we design for</p>
+        <div className={styles.intro}>
+          <h2 id="industries-heading">Different needs.<br />Considered solutions.</h2>
+          <p>
+            Good design starts with understanding the business. Our current
+            concepts explore these two industries, with room to work across others.
+          </p>
+        </div>
+        <div className={styles.grid}>
+          {industries.map((industry, index) => (
+            <article className={styles.industry} key={industry.name}>
+              <div className={styles.index}>
+                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <span>Industry focus</span>
+              </div>
+              <h3>{industry.name}</h3>
+              <p>{industry.description}</p>
+              <ul className={styles.focus} aria-label="Website features">
+                {industry.focus.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+              <a className={styles.example} href={`#${industry.project}`}>
+                {industry.example}<Arrow />
+              </a>
+            </article>
+          ))}
+        </div>
+        <div className={styles.other}>
+          <p>Working in a different industry?</p>
+          <a href="#contact">Let&apos;s talk about your business <Arrow diagonal /></a>
+        </div>
       </div>
-      <div className={styles.grid}>
-        {industries.map((industry, index) => (
-          <article className={styles.industry} key={industry.name}>
-            <span className={styles.number} aria-hidden="true">
-              0{index + 1}
-            </span>
-            <h3>{industry.name}</h3>
-            <p>{industry.description}</p>
-            <ul className={styles.focus} aria-label="Website features">
-              {industry.focus.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-            <a className={styles.example} href={`#${industry.project}`}>
-              {industry.example}<Arrow />
-            </a>
-          </article>
-        ))}
-      </div>
-      <p className={styles.other}>
-        In a different industry? <a href="#contact">Let&apos;s talk about your business.</a>
-      </p>
     </section>
   );
 }
