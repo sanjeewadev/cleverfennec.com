@@ -11,12 +11,14 @@ export function PageShell({
   title,
   description,
   parents = [],
+  introActions,
   children,
 }: {
   label: string;
   title: string;
   description: string;
   parents?: readonly Crumb[];
+  introActions?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -38,7 +40,14 @@ export function PageShell({
             <p className={`eyebrow ${styles.eyebrow}`}>{label}</p>
             <h1>{title.replace(/\.$/, "")}<span className={styles.period}>.</span></h1>
           </div>
-          <p className={styles.description}>{description}</p>
+          {introActions ? (
+            <div className={styles.introAside}>
+              <p className={styles.description}>{description}</p>
+              {introActions}
+            </div>
+          ) : (
+            <p className={styles.description}>{description}</p>
+          )}
         </header>
         <div className={styles.content}>{children}</div>
       </div>

@@ -28,18 +28,21 @@ export const selectedProjects = [
 
 export const services = [
   {
+    id: "design-development",
     title: "Website design & development",
     description:
       "Plan, design and build a website around your business, your customers and what you want visitors to do next.",
     scope: ["Website planning", "Responsive design", "Development"],
   },
   {
+    id: "redesign",
     title: "Redesign & improvements",
     description:
       "Improve the website you already have with clearer content, better usability and a fresh visual direction where it matters.",
     scope: ["Design refresh", "Mobile usability", "Performance & SEO foundations"],
   },
   {
+    id: "website-care",
     title: "Website care",
     description:
       "Keep your website useful after launch with content updates, maintenance and small improvements as your business evolves.",

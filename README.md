@@ -67,8 +67,9 @@ All routes use the existing root layout, brand tokens, header and footer.
 | `/about` | Founder and working approach |
 | `/contact` | Email-based project enquiries |
 
-The five main pages and four detail pages are usable starter content; later
-stages will design and expand them individually. Route names are centralized in
+The five main pages and four detail pages started as usable starter content.
+The Services page was expanded in chat 2; later stages will design and expand
+the remaining pages individually. Route names are centralized in
 `src/lib/site.ts`. Project and industry pages share data-driven components, with
 explicit static route entries for the approved concepts. Unknown paths use the
 Next.js default 404. Internal links use Next Link for route transitions; the
@@ -77,6 +78,17 @@ The header indicates the current section, including nested detail routes.
 All dedicated pages have a unique title, description and breadcrumbs. The
 existing noindex setting stays enabled. The contact page has no submission
 backend yet.
+
+## Services page (full site / chat 2)
+
+`/services` uses the shared page shell and the three existing service offerings,
+with an in-page service index, audience fit, example deliverables, aims,
+portfolio link, project process, native FAQ disclosures and a contact CTA.
+Service-specific content lives in `src/lib/service-details.ts` and is keyed by
+the service IDs in `src/lib/home-content.ts`. Pricing, timelines, hosting,
+content management and support are agreed project by project; the page makes
+no fixed-price or ranking guarantees. No client-side scripting, external asset
+or new dependency is needed for the service index or FAQs.
 
 ## Brand artwork
 
