@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { routes } from "@/lib/site";
 import { Arrow } from "@/components/ui/arrow";
 import { ButtonLink } from "@/components/ui/button-link";
 import styles from "./hero.module.css";
@@ -19,10 +21,10 @@ export function Hero() {
           easier to find, understand and get in touch with.
         </p>
         <div className={styles.actions}>
-          <ButtonLink href="#contact">Start a project</ButtonLink>
-          <a className={styles.workLink} href="#work">
+          <ButtonLink href={routes.contact}>Start a project</ButtonLink>
+          <Link className={styles.workLink} href={routes.work}>
             View our work <Arrow />
-          </a>
+          </Link>
         </div>
       </div>
 

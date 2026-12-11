@@ -1,3 +1,4 @@
+import { routes } from "@/lib/site";
 import { ButtonLink } from "@/components/ui/button-link";
 import { services } from "@/lib/home-content";
 import styles from "./services.module.css";
@@ -13,7 +14,7 @@ export function Services() {
             A new site, a better existing one, or help keeping it up to date.
             We focus on the work that makes your website more useful.
           </p>
-          <ButtonLink href="#contact">Discuss your website</ButtonLink>
+          <ButtonLink href={routes.services}>Explore services</ButtonLink>
         </div>
       </div>
       <div className={styles.services}>

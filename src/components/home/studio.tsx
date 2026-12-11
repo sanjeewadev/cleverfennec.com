@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { routes } from "@/lib/site";
+import { Arrow } from "@/components/ui/arrow";
 import { BrandMark } from "@/components/ui/brand-logo";
 import styles from "./studio.module.css";
 
@@ -31,6 +34,7 @@ export function Studio() {
               My approach is straightforward: understand what you need, agree
               on the work, and build something clear, useful and easy to maintain.
             </p>
+            <Link className={styles.studioLink} href={routes.about}>Meet the studio <Arrow /></Link>
             <div className={styles.signature}>
               <span className={styles.mark} aria-hidden="true"><BrandMark /></span>
               <div>

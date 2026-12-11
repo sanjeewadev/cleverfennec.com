@@ -20,10 +20,10 @@ export function Footer() {
             <p className="eyebrow">Explore</p>
             <ul>
               {site.navigation.map(({ label, href }) => (
-                <li key={href}><a href={href}>{label}</a></li>
+                <li key={href}><Link href={href}>{label}</Link></li>
               ))}
               <li><a href={site.process.href}>{site.process.label}</a></li>
-              <li><a href={site.contact.href}>Contact</a></li>
+              <li><Link href={site.contact.href}>Contact</Link></li>
             </ul>
           </nav>
           <div className={styles.contact}>

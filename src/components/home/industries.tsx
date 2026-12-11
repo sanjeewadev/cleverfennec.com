@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { industryPath, routes } from "@/lib/site";
 import { Arrow } from "@/components/ui/arrow";
 import { industries } from "@/lib/home-content";
 import styles from "./industries.module.css";
@@ -26,15 +28,15 @@ export function Industries() {
               <ul className={styles.focus} aria-label="Website features">
                 {industry.focus.map((item) => <li key={item}>{item}</li>)}
               </ul>
-              <a className={styles.example} href={`#${industry.project}`}>
-                {industry.example}<Arrow />
-              </a>
+              <Link className={styles.example} href={industryPath(industry.slug)} aria-label={"Explore " + industry.name}>
+                Explore this industry <Arrow />
+              </Link>
             </article>
           ))}
         </div>
         <div className={styles.other}>
           <p>Working in a different industry?</p>
-          <a href="#contact">Let&apos;s talk about your business <Arrow diagonal /></a>
+          <Link href={routes.contact}>Let&apos;s talk about your business <Arrow diagonal /></Link>
         </div>
       </div>
     </section>

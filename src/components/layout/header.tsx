@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { BrandLogo } from "@/components/ui/brand-logo";
@@ -8,6 +9,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import styles from "./header.module.css";
 
 export function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const closeMenu = () => setOpen(false);
@@ -62,11 +64,18 @@ export function Header() {
           <ul className={styles.links}>
             {site.navigation.map(({ label, href }) => (
               <li key={href}>
-                <a href={href} onClick={closeMenu}>{label}</a>
+                <Link
+                  href={href}
+                  onClick={closeMenu}
+                  aria-current={pathname === href ? "page" : undefined}
+                  data-active={pathname === href || pathname.startsWith(href + "/")}
+                >
+                  {label}
+                </Link>
               </li>
             ))}
           </ul>
-          <ButtonLink href={site.contact.href} onClick={closeMenu}>
+          <ButtonLink href={site.contact.href} onClick={closeMenu} ariaCurrent={pathname === site.contact.href ? "page" : undefined}>
             {site.contact.label}
           </ButtonLink>
         </nav>

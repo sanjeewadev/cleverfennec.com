@@ -52,6 +52,10 @@
   transition: text-decoration-color var(--transition-fast);
 }
 
+.links a[data-active="true"] {
+  text-decoration-color: var(--color-orange);
+}
+
 @media (hover: hover) {
   .links a:hover {
     text-decoration-color: var(--color-orange);

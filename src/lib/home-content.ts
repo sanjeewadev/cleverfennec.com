@@ -49,6 +49,7 @@ export const services = [
 
 export const industries = [
   {
+    slug: "landscaping",
     name: "Landscaping & outdoor services",
     description:
       "For teams whose best work happens outdoors. Give completed projects the space they deserve, explain services clearly and make estimate enquiries straightforward.",
@@ -57,6 +58,7 @@ export const industries = [
     example: "Explore the Terrain concept",
   },
   {
+    slug: "dental",
     name: "Dental & healthcare practices",
     description:
       "For independent practices that want to make information easier to find. Introduce the practice, organise treatment information and offer clear routes to contact.",
@@ -88,3 +90,18 @@ export const approach = [
       "We prepare the site for launch, explain how it works and can provide ongoing support when you need it.",
   },
 ] as const;
+
+export type Project = (typeof selectedProjects)[number];
+export type Industry = (typeof industries)[number];
+
+export function getProject(id: Project["id"]): Project {
+  const project = selectedProjects.find((item) => item.id === id);
+  if (!project) throw new Error(`Unknown project: ${id}`);
+  return project;
+}
+
+export function getIndustry(slug: Industry["slug"]): Industry {
+  const industry = industries.find((item) => item.slug === slug);
+  if (!industry) throw new Error(`Unknown industry: ${slug}`);
+  return industry;
+}

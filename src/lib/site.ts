@@ -1,13 +1,26 @@
+export const routes = {
+  home: "/",
+  work: "/work",
+  services: "/services",
+  industries: "/industries",
+  about: "/about",
+  contact: "/contact",
+  process: "/#process",
+} as const;
+
+export const projectPath = (id: string) => `${routes.work}/${id}`;
+export const industryPath = (slug: string) => `${routes.industries}/${slug}`;
+
 export const site = {
   name: "Clever Fennec Studio",
   description:
     "Clever Fennec Studio is an independent digital studio in Sri Lanka, offering website design, development, redesign and ongoing website care for businesses.",
   navigation: [
-    { label: "Work", href: "/#work" },
-    { label: "Services", href: "/#services" },
-    { label: "Industries", href: "/#industries" },
-    { label: "About", href: "/#about" },
+    { label: "Work", href: routes.work },
+    { label: "Services", href: routes.services },
+    { label: "Industries", href: routes.industries },
+    { label: "About", href: routes.about },
   ],
-  process: { label: "Process", href: "/#process" },
-  contact: { label: "Let's talk", href: "/#contact" },
+  process: { label: "Process", href: routes.process },
+  contact: { label: "Let's talk", href: routes.contact },
 } as const;

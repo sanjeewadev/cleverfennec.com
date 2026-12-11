@@ -27,7 +27,9 @@ correctly; the exact reported Windows stale-styles condition was not reproduced.
 
 ## Foundation
 
-- `src/app/`: route layouts, homepage and global design tokens
+- `src/app/`: route layouts, homepage, dedicated pages and global design tokens
+- `src/components/pages/`: shared page shell, breadcrumbs, enquiry callout and starter detail layouts
+- `src/components/work/`: shared project grid for homepage and work page
 - `src/components/layout/`: shared responsive navigation
 - `src/components/home/`: homepage sections, including the signature hero
 - `public/images/`: locally hosted visual assets
@@ -47,6 +49,34 @@ approved fennec identity appears in the header, footer and studio signature.
 Search engine indexing remains disabled until launch.
 Confirm the contact destination, photo permissions and brand clearance, then
 remove the indexing restriction before public launch.
+
+## Multi-page architecture (full site / chat 1)
+
+All routes use the existing root layout, brand tokens, header and footer.
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Homepage |
+| `/services` | Service overview |
+| `/work` | Studio concept gallery |
+| `/work/terrain-outdoor-co` | Terrain concept |
+| `/work/forma-dental-studio` | Forma concept |
+| `/industries` | Industry overview |
+| `/industries/landscaping` | Landscaping & outdoor services |
+| `/industries/dental` | Dental & healthcare practices |
+| `/about` | Founder and working approach |
+| `/contact` | Email-based project enquiries |
+
+The five main pages and four detail pages are usable starter content; later
+stages will design and expand them individually. Route names are centralized in
+`src/lib/site.ts`. Project and industry pages share data-driven components, with
+explicit static route entries for the approved concepts. Unknown paths use the
+Next.js default 404. Internal links use Next Link for route transitions; the
+skip link, process anchor, back-to-top and mailto links remain normal anchors.
+The header indicates the current section, including nested detail routes.
+All dedicated pages have a unique title, description and breadcrumbs. The
+existing noindex setting stays enabled. The contact page has no submission
+backend yet.
 
 ## Brand artwork
 
@@ -111,10 +141,10 @@ Before changing the design, check the following against the production build
   check the headline, artwork, project cards, navigation and footer for overflow.
 - Use Tab and Enter to follow the skip link and section links; the section
   should receive focus. On mobile, Escape closes the menu and returns focus
-  to its button. Selecting a section closes the menu and focuses the destination.
+  to its button. Selecting a page closes the menu and navigates to the destination.
 - Check enlarged text, reduced-motion preference, link contrast and focus
   indicators. Automated accessibility tests supplement, not replace, manual review.
-- Follow both industry concept links, then verify that the live Terrain demo
+- Follow the industry and project detail links, then verify that the live Terrain demo
   and the Forma source link have the expected destinations. Test enquiry
   links without sending a message.
 - Confirm the optimized image responses, metadata and absence of browser
