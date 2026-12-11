@@ -22,6 +22,14 @@ export function Header() {
         }
       }}
     >
+      <noscript>
+        <style>{`
+          @media (max-width: 1024px) {
+            header button[aria-controls="site-navigation"] { display: none; }
+            #site-navigation { display: flex; flex-direction: column; align-items: stretch; gap: 1.25rem; }
+          }
+        `}</style>
+      </noscript>
       <div className={`container ${styles.inner}`}>
         <Link
           href="/"
@@ -29,7 +37,7 @@ export function Header() {
           aria-label={site.name + " — Home"}
           onClick={closeMenu}
         >
-          <BrandLogo />
+          <BrandLogo eager />
         </Link>
         <button
           type="button"

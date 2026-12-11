@@ -28,7 +28,8 @@ for display typography and DM Sans for reading. CSS Modules handle component sty
 global CSS defines colors, type, spacing and accessible defaults.
 
 The complete homepage includes a signature hero, selected work, services,
-industries, studio introduction, process, enquiry section and footer. The approved fennec identity now appears in the header, footer and studio signature.
+industries, studio introduction, process, enquiry section and footer. The
+approved fennec identity appears in the header, footer and studio signature.
 Search engine indexing remains disabled until launch.
 Confirm the contact destination, photo permissions and brand clearance, then
 remove the indexing restriction before public launch.
@@ -84,7 +85,9 @@ is required.
 
 The homepage remains statically prerendered, with self-hosted fonts and local
 responsive images. The hero uses the locally hosted vector mark; project images use
-native lazy loading through Next Image. No animation, analytics, form or CMS
+native lazy loading through Next Image. The header logo loads eagerly, and
+mobile navigation remains available with JavaScript disabled. No animation,
+analytics, form or CMS
 dependency is needed for the homepage.
 
 Before changing the design, check the following against the production build
@@ -102,6 +105,24 @@ Before changing the design, check the following against the production build
   links without sending a message.
 - Confirm the optimized image responses, metadata and absence of browser
   runtime errors. Measure real-world performance again on the deployed host.
+
+### V2 final verification
+
+The December 11, 2026 production-build review included 20 viewport widths from
+320 to 1920 CSS pixels, text enlarged to 200% at five representative widths,
+keyboard/anchor navigation, reduced motion, the no-JavaScript mobile menu, and
+axe WCAG 2.0/2.1 A/AA automated checks at 390 and 1440 pixels (including an open
+mobile menu). No horizontal overflow, automated violations, browser runtime
+errors or failed local resource requests were observed. The enquiry URL and draft
+were checked without sending an email. The Terrain live demo returned HTTP 200;
+the Forma source repository's dev branch was confirmed to exist.
+
+A three-run cold-cache Chromium mobile test against the local production server
+(390 × 844, 4× CPU slowdown, 150 ms latency, 1.6 Mbps download, 0.75 Mbps upload)
+produced median FCP/LCP of 1.084 s and observed CLS of 0 during the initial load.
+Total transfer was about 281 KB, with no third-party resource requests. These are
+synthetic development measurements, not Lighthouse scores or real-user metrics.
+Repeat performance and accessibility checks on the final deployed host.
 
 ## Launch checklist
 

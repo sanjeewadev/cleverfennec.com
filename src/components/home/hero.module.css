@@ -3,7 +3,7 @@
   grid-template-columns: minmax(0, 1.33fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(2rem, 4.3vw, 4rem);
-  padding-block: clamp(2.5rem, 4.7vw, 4.5rem) clamp(2.75rem, 5vw, 5.5rem);
+  padding-block: clamp(2.5rem, 4.7vw, 4.5rem) clamp(2.25rem, 4.5vw, 4.5rem);
 }
 
 .content {
@@ -229,7 +229,7 @@
 
 @media (max-width: 480px) {
   .hero {
-    gap: 1.75rem;
+    gap: 1.5rem;
   }
 
   .heading {

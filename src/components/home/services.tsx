@@ -7,7 +7,7 @@ export function Services() {
     <section id="services" tabIndex={-1} className={styles.section} aria-labelledby="services-heading">
       <p className="eyebrow">02 / What we do</p>
       <div className={styles.intro}>
-        <h2 id="services-heading">Good work, from<br className={styles.break} /> start to finish<span className={styles.period}>.</span></h2>
+        <h2 id="services-heading">Websites, from<br className={styles.break} /> start to finish<span className={styles.period}>.</span></h2>
         <div className={styles.lead}>
           <p>
             A new site, a better existing one, or help keeping it up to date.

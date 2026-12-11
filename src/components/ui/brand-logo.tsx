@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 /** The parent link supplies the accessible studio name. */
-export function BrandLogo() {
+export function BrandLogo({ eager = false }: { eager?: boolean }) {
   return (
     <Image
       src="/brand/clever-fennec-studio.svg"
@@ -9,6 +9,7 @@ export function BrandLogo() {
       width={363}
       height={104}
       unoptimized
+      loading={eager ? "eager" : "lazy"}
       className="brand-logo"
     />
   );

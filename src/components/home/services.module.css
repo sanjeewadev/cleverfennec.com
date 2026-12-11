@@ -138,3 +138,14 @@
     grid-column: 1;
   }
 }
+
+
+@media (max-width: 480px) {
+  .intro {
+    margin-block: 1.75rem 2rem;
+  }
+
+  .service {
+    padding-block: 1.4rem;
+  }
+}
