@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { Arrow } from "@/components/ui/arrow";
-import { contactEmail, contactHref, enquiryHref } from "@/lib/contact";
+import { contactEmail, contactHref } from "@/lib/contact";
+import { routes } from "@/lib/site";
 import styles from "./contact.module.css";
 
 export function Contact() {
@@ -25,10 +27,10 @@ export function Contact() {
               <li>What you need help with</li>
               <li>When you&apos;d like to get started</li>
             </ul>
-            <a className={styles.button} href={enquiryHref}>
-              Email the studio <Arrow diagonal />
-            </a>
-            <p className={styles.hint}>Opens a draft in your email app.</p>
+            <Link className={styles.button} href={routes.contact}>
+              Prepare an enquiry <Arrow diagonal />
+            </Link>
+            <p className={styles.hint}>Share your project details and prepare an email.</p>
             <div className={styles.address}>
               <span>Or email directly</span>
               <a href={contactHref}>{contactEmail}</a>

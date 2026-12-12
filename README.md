@@ -70,15 +70,14 @@ All routes use the existing root layout, brand tokens, header and footer.
 The five main pages and four detail pages started as usable starter content.
 The Services page was expanded in chat 2, the Work gallery in chat 3 and the
 two project case studies in chat 4. The Industries overview was expanded in
-chat 5, the individual industry pages in chat 6 and the About page in chat 7. Later stages will design and expand the remaining pages individually. Route names are centralized in
+chat 5, the individual industry pages in chat 6, the About page in chat 7 and the Contact page in chat 8. Later stages will complete launch preparation. Route names are centralized in
 `src/lib/site.ts`. Project and industry pages share data-driven components, with
 explicit static route entries for the approved concepts. Unknown paths use the
 Next.js default 404. Internal links use Next Link for route transitions; the
 skip link, process anchor, back-to-top and mailto links remain normal anchors.
 The header indicates the current section, including nested detail routes.
 All dedicated pages have a unique title, description and breadcrumbs. The
-existing noindex setting stays enabled. The contact page has no submission
-backend yet.
+existing noindex setting stays enabled. The contact page prepares email drafts locally; it has no submission backend.
 
 ## Services page (full site / chat 2)
 
@@ -194,15 +193,26 @@ Review source photo licensing/permissions before public launch. Neither concept
 is represented as a commissioned client project. Project and service content is
 centralized in `src/lib/home-content.ts`.
 
-## Project enquiries
+## Project enquiries (full site / chat 8)
 
 The initial email destination is the founder's existing public professional
-address, `hello@sanjeewa.dev`. The enquiry link opens the visitor's email
-application with a short project briefing template; it does not submit data or
-claim to send a message. To use a verified studio inbox, set `CONTACT_EMAIL` in
-`.env.local` or the hosting environment and rebuild. Since the homepage is
-prerendered, address changes require a new build. No database or email service
-is required.
+address, `hello@sanjeewa.dev`. To use a verified studio inbox, set
+`CONTACT_EMAIL` in `.env.local` or the hosting environment and rebuild.
+The configured public address is passed from the server to the contact form
+and remains consistent across the homepage, footer and contact page.
+
+The Contact page has a responsive project brief form with name, email, optional
+business/current website, service, optional timeline and a project description.
+Native validation and trimmed-text checks protect against incomplete drafts.
+The browser prepares an encoded email draft with a fixed subject. Visitors can
+review the details, open their email app or copy the message into webmail. The
+homepage contact CTA links to this page; direct email links remain available.
+The draft builder has a no-JavaScript email fallback. It does not submit or store
+form contents, use an API, or claim a message has been sent. Sending happens
+in the visitor's email application. No real email delivery is tested without
+authorisation. A server-backed form and spam protection may be added after
+a mail provider/hosting platform is chosen; no database, paid API or new
+dependency is required for this version.
 
 ## Homepage quality review
 

@@ -1,0 +1,155 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { Arrow } from "@/components/ui/arrow";
+import { buildEnquiryDraft, enquiryServices, enquiryTimelines, type EnquiryDraft } from "@/lib/project-enquiry";
+import styles from "./project-enquiry-form.module.css";
+
+const subscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
+export function ProjectEnquiryForm({ email, contactHref, fallbackHref }: {
+  email: string;
+  contactHref: string;
+  fallbackHref: string;
+}) {
+  // Prevent native submission before hydration, including when JS is disabled.
+  const ready = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
+  const [draft, setDraft] = useState<EnquiryDraft | null>(null);
+  const [copyStatus, setCopyStatus] = useState("");
+  const previewHeading = useRef<HTMLHeadingElement>(null);
+  const previewText = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (draft) previewHeading.current?.focus();
+  }, [draft]);
+
+  function prepare(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    const read = (key: string) => String(values.get(key) ?? "").trim();
+
+    const name = form.elements.namedItem("name") as HTMLInputElement;
+    const message = form.elements.namedItem("message") as HTMLTextAreaElement;
+    name.setCustomValidity(read("name") ? "" : "Please enter your name.");
+    message.setCustomValidity(read("message").length >= 15 ? "" : "Please add at least 15 characters about your project.");
+    if (!form.reportValidity()) return;
+
+    // Values originate from labelled controls; no draft data is submitted to a server.
+    setCopyStatus("");
+    setDraft(buildEnquiryDraft(contactHref, {
+      name: read("name"), email: read("email"), business: read("business"),
+      website: read("website"), service: read("service"), timeline: read("timeline"),
+      message: read("message"),
+    }));
+  }
+
+  function edit(event: FormEvent<HTMLFormElement>) {
+    if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLSelectElement) {
+      event.target.setCustomValidity("");
+    }
+    if (draft) setDraft(null);
+    if (copyStatus) setCopyStatus("");
+  }
+
+  async function copyDraft() {
+    if (!draft) return;
+    try {
+      await navigator.clipboard.writeText(draft.body);
+      setCopyStatus("Draft copied. Paste it into a new email with the recipient and subject above.");
+    } catch {
+      previewText.current?.focus();
+      previewText.current?.select();
+      setCopyStatus("Clipboard unavailable. The draft text is selected; copy it manually.");
+    }
+  }
+
+  return (
+    <div className={styles.wrapper}>
+      <noscript>
+        <style>{"#project-enquiry-form{display:none}"}</style>
+        <div className={styles.fallback}>
+          <p>The draft builder needs JavaScript. You can still tell us about your project by email.</p>
+          <a className={styles.primary} href={fallbackHref}>Open a project email <Arrow diagonal /></a>
+        </div>
+      </noscript>
+
+      <form id="project-enquiry-form" method="post" onSubmit={prepare} onInput={edit} aria-describedby="enquiry-note">
+        <fieldset disabled={!ready} className={styles.fields}>
+          <legend className={styles.legend}>Your details</legend>
+          <div className={styles.grid}>
+            <div className={styles.field}>
+              <label htmlFor="enquiry-name">Your name <span>(required)</span></label>
+              <input id="enquiry-name" name="name" autoComplete="name" placeholder="Full name" required maxLength={80} />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="enquiry-email">Email address <span>(required)</span></label>
+              <input id="enquiry-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="enquiry-business">Business or organisation <span>(optional)</span></label>
+              <input id="enquiry-business" name="business" autoComplete="organization" placeholder="Business name" maxLength={100} />
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="enquiry-website">Current website <span>(optional)</span></label>
+              <input id="enquiry-website" name="website" type="url" autoComplete="url" placeholder="https://example.com" maxLength={200} />
+            </div>
+          </div>
+          <div className={styles.divider} aria-hidden="true" />
+          <p className={styles.subheading}>About your project</p>
+          <div className={styles.grid}>
+            <div className={styles.field}>
+              <label htmlFor="enquiry-service">What do you need? <span>(required)</span></label>
+              <select id="enquiry-service" name="service" defaultValue="" required>
+                <option value="" disabled>Select a service</option>
+                {enquiryServices.map((service) => <option key={service}>{service}</option>)}
+              </select>
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="enquiry-timeline">Preferred timeline <span>(optional)</span></label>
+              <select id="enquiry-timeline" name="timeline" defaultValue="">
+                <option value="">Select a timeframe</option>
+                {enquiryTimelines.map((timeline) => <option key={timeline}>{timeline}</option>)}
+              </select>
+            </div>
+          </div>
+          <div className={styles.field}>
+            <label htmlFor="enquiry-message">Tell us about your project <span>(required)</span></label>
+            <textarea id="enquiry-message" name="message" rows={6} required minLength={15} maxLength={1000}
+              placeholder="What does your business do? What would you like your website to help with?"
+              aria-describedby="enquiry-message-note" />
+            <p id="enquiry-message-note" className={styles.hint}>15–1,000 characters. Please do not include passwords, payment details or confidential information.</p>
+          </div>
+          <div className={styles.prepare}>
+            <button className={styles.primary} type="submit">Prepare enquiry <Arrow diagonal /></button>
+            <p id="enquiry-note" className={styles.hint}>This prepares a draft on your device. Nothing is sent or stored by the form. You can review and send it using your email app.</p>
+          </div>
+        </fieldset>
+      </form>
+
+      {draft && (
+        <section className={styles.preview} aria-labelledby="enquiry-preview-title">
+          <p className="eyebrow">Review your enquiry</p>
+          <h3 id="enquiry-preview-title" ref={previewHeading} tabIndex={-1}>Your draft is ready.</h3>
+          <p>Review the details, then open your email application and send it when you&apos;re ready. No message has been sent yet.</p>
+          <dl className={styles.draftDetails}>
+            <div><dt>To</dt><dd>{email}</dd></div>
+            <div><dt>Subject</dt><dd>{draft.subject}</dd></div>
+          </dl>
+          <div className={styles.field}>
+            <label htmlFor="enquiry-draft">Message</label>
+            <textarea id="enquiry-draft" ref={previewText} value={draft.body.replace(/\r\n/g, "\n")} readOnly rows={10} />
+          </div>
+          <div className={styles.actions}>
+            <a className={styles.primary} href={draft.href}>Open email draft <Arrow diagonal /></a>
+            <button className={styles.secondary} type="button" onClick={copyDraft}>Copy message</button>
+          </div>
+          <p className={styles.hint}>No email app? Copy the message into your usual webmail. Edit the fields above to prepare another draft.</p>
+          <p className={styles.status} role="status">{copyStatus}</p>
+        </section>
+      )}
+    </div>
+  );
+}
