@@ -1,0 +1,97 @@
+.period { color: var(--color-orange); }
+.founder {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.founderCopy { display: grid; gap: 1.25rem; min-width: 0; }
+.founderCopy h2 { font-size: clamp(2.4rem, 4.2vw, 4.5rem); line-height: 1.06; }
+.lead { font-size: clamp(1.2rem, 1.8vw, 1.6rem); line-height: 1.5; max-width: 37ch; font-weight: 500; }
+.story { display: grid; gap: 1rem; color: var(--color-muted); max-width: 62ch; }
+.signature { display: flex; min-width: 0; gap: 1rem; align-items: center; border-top: 1px solid var(--color-border); padding-top: 1.5rem; margin-top: 0.5rem; }
+.signatureMark { flex: 0 0 3.2rem; width: 3.2rem; padding: 0.55rem; background: var(--color-ink); display: grid; place-items: center; }
+.signature strong, .signature div > span { display: block; font-size: 0.95rem; line-height: 1.5; }
+.signature div > span { font-size: 0.875rem; color: var(--color-muted); }
+
+.identity {
+  min-width: 0;
+  background: var(--color-ink);
+  color: var(--color-canvas);
+  padding: clamp(1.35rem, 3vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.2rem, 3vw, 2.5rem);
+  aspect-ratio: 0.92;
+}
+.identityTop, .identityBottom { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 1rem; }
+.identityTop { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.1em; font-weight: 600; padding-bottom: 1rem; border-bottom: 1px solid #54504b; }
+.emblem { position: relative; flex: 1; display: grid; place-items: center; min-height: clamp(7rem, 15vw, 14rem); isolation: isolate; }
+.orbit { position: absolute; width: 90%; height: auto; aspect-ratio: 1; max-height: 100%; max-width: 100%; border: 1px solid #54504b; border-radius: 50%; }
+.mark { position: relative; width: 62%; max-width: 15rem; display: grid; place-items: center; }
+.identityBottom { border-top: 1px solid #54504b; padding-top: 1rem; align-items: end; }
+.identityBottom > span { color: var(--color-canvas); font-family: var(--font-display); font-size: clamp(1.5rem, 2.9vw, 2.6rem); font-weight: 700; letter-spacing: var(--tracking-display); line-height: 1.1; }
+.identityBottom small { color: var(--color-stone); font-size: 0.75rem; line-height: 1.35; text-align: right; }
+
+.principles, .process { border-top: 1px solid var(--color-border); padding-top: clamp(1.5rem, 3vw, 3rem); }
+.sectionHeading { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr); gap: 1rem clamp(1.5rem, 5vw, 4.5rem); align-items: end; margin-bottom: clamp(1.5rem, 3.5vw, 3rem); }
+.sectionHeading h2, .relationship h2, .workBand h2 { font-size: var(--text-heading); margin-top: 0.9rem; }
+.sectionHeading > p { color: var(--color-muted); max-width: 46ch; }
+.principleList, .steps { display: grid; margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--color-border); }
+.principleList { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.principleList li, .steps li { min-width: 0; padding: clamp(1.35rem, 2.7vw, 2.4rem) clamp(1rem, 2.6vw, 2.3rem); }
+.principleList li + li, .steps li + li { border-left: 1px solid var(--color-border); }
+.principleList li:first-child, .steps li:first-child { padding-left: 0; }
+.principleList li:last-child, .steps li:last-child { padding-right: 0; }
+.number { display: grid; place-items: center; width: 2.4rem; min-height: 2.4rem; flex-shrink: 0; background: var(--color-orange); font-size: 0.85rem; font-weight: 700; }
+.principleList h3, .steps h3 { font-size: clamp(1.4rem, 2.1vw, 2rem); margin-block: 1.25rem 0.8rem; }
+.principleList p, .steps p { color: var(--color-muted); font-size: 1rem; }
+.stepLabel { display: flex; align-items: center; gap: 0.75rem; }
+.stepLabel > span:last-child { flex: 1; height: 1px; background: var(--color-border); }
+
+.relationship { background: var(--color-stone); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 4.5rem); align-items: start; padding: clamp(1.5rem, 4vw, 3.5rem); }
+.relationshipIntro > p:last-child { margin-top: 1.25rem; color: var(--color-muted); max-width: 50ch; }
+.expectations { list-style: none; padding: 0; margin: 0; border-top: 1px solid #c4bdb2; }
+.expectations > li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0.75rem; padding-block: 1.2rem; border-bottom: 1px solid #c4bdb2; }
+.expectationNumber { font-size: 0.85rem; font-weight: 600; color: var(--color-muted); padding-top: 0.15rem; }
+.expectations h3 { font-family: var(--font-body); letter-spacing: 0; line-height: 1.4; font-weight: 700; font-size: clamp(1.1rem, 1.6vw, 1.3rem); margin-bottom: 0.4rem; }
+.expectations p { color: var(--color-muted); margin: 0; font-size: 1rem; }
+
+.workBand { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.5rem clamp(1.5rem, 5vw, 4rem); padding: clamp(1.5rem, 3.5vw, 3rem); border: 1px solid var(--color-border); }
+.workBand h2 { font-size: clamp(1.75rem, 3vw, 2.6rem); }
+.workBand p:last-child { color: var(--color-muted); margin-top: 0.85rem; max-width: 62ch; }
+.workActions { display: flex; flex-wrap: wrap; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.textLink { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 44px; font-size: var(--text-control); font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
+.textLink svg { flex-shrink: 0; }
+@media (hover: hover) { .textLink:hover { text-decoration-color: var(--color-orange); } }
+
+.contact { background: var(--color-orange); padding: clamp(1.5rem, 4vw, 3.5rem); }
+.contactLabel { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; align-items: baseline; padding-bottom: 1.25rem; border-bottom: 1px solid rgb(23 23 23 / 35%); }
+.contactLabel span { font-size: 0.85rem; font-weight: 500; }
+.contactBody { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr); align-items: end; gap: clamp(1.5rem, 4vw, 4rem); padding-top: clamp(1.5rem, 4vw, 3.25rem); }
+.contactBody h2 { font-size: clamp(2.4rem, 4.5vw, 4.5rem); line-height: 1.08; max-width: 16ch; }
+.contactBody p { max-width: 44ch; }
+.contactButton { display: inline-flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--control-height); padding: 0.75rem 1.15rem; margin-top: 1.4rem; background: var(--color-ink); color: var(--color-canvas); font-size: var(--text-control); font-weight: 600; border-radius: var(--radius-small); }
+.contactButton svg { flex-shrink: 0; }
+@media (hover: hover) { .contactButton:hover { background: #3b342f; } }
+
+@media (max-width: 900px) {
+  .founder, .sectionHeading, .relationship, .contactBody { grid-template-columns: minmax(0, 1fr); }
+  .identity { max-width: 35rem; width: 100%; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .steps li:nth-child(even) { padding-right: 0; }
+  .steps li:nth-child(n+3) { border-top: 1px solid var(--color-border); }
+}
+@media (max-width: 650px) {
+  .principleList, .steps, .workBand { grid-template-columns: minmax(0, 1fr); }
+  .principleList li:nth-child(n), .steps li:nth-child(n) { padding-inline: 0; border-left: 0; }
+  .principleList li + li, .steps li + li { border-top: 1px solid var(--color-border); }
+  .identity { aspect-ratio: auto; }
+  .identityBottom small { text-align: left; }
+  .emblem { min-height: 12rem; }
+  .mark { width: 57%; }
+  .signature { align-items: flex-start; }
+}

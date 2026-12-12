@@ -70,7 +70,7 @@ All routes use the existing root layout, brand tokens, header and footer.
 The five main pages and four detail pages started as usable starter content.
 The Services page was expanded in chat 2, the Work gallery in chat 3 and the
 two project case studies in chat 4. The Industries overview was expanded in
-chat 5, and the individual industry pages in chat 6. Later stages will design and expand the remaining pages individually. Route names are centralized in
+chat 5, the individual industry pages in chat 6 and the About page in chat 7. Later stages will design and expand the remaining pages individually. Route names are centralized in
 `src/lib/site.ts`. Project and industry pages share data-driven components, with
 explicit static route entries for the approved concepts. Unknown paths use the
 Next.js default 404. Internal links use Next Link for route transitions; the
@@ -144,6 +144,18 @@ concept images and case-study links are reused; no additional assets or
 dependencies are needed. Scope is agreed per project. The dental page does not
 offer medical advice, clinical data collection, or live booking; any integration
 must be assessed and approved by the practice. Indexing remains disabled.
+
+## About page (full site / chat 7)
+
+The About page presents the studio as an independent, founder-led business with
+a personal introduction from Sanjeewa Vipula Kumara, the current website-service
+focus, design principles, collaboration expectations, the existing four-stage
+process, links to the concept portfolio and services, and a project enquiry CTA.
+The editorial identity panel uses the approved fennec mark and CSS, not an
+invented founder portrait or office photograph. No client counts, testimonials,
+team-size claims, credentials or additional services were introduced. The
+portfolio is described as self-initiated concept work. No new assets, scripting
+or dependencies are needed, and the global navigation and homepage are unchanged.
 
 ## Brand artwork
 
