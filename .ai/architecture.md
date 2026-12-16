@@ -1,0 +1,70 @@
+# Technical Architecture
+
+## Runtime and framework
+
+- Next.js `16.5.1`
+- React/React DOM `19.3.1`
+- TypeScript `^5`
+- App Router
+- ESLint `^10`
+- CSS Modules
+- no Tailwind
+
+Scripts: `dev`, `dev:clean`, `build`, `start`, `lint`.
+
+`dev:clean` removes `.next/dev` before starting Next.js because a prior Windows session showed stale/inconsistent styles after pulling changes.
+
+## Key structure
+
+- `src/app/` — routes, metadata, page modules, global CSS, local fonts.
+- `src/components/layout/` — header/footer/navigation.
+- `src/components/home/` — homepage sections.
+- `src/components/pages/` — shared inner-page/case-study/industry structures.
+- `src/components/work/` — reusable project presentation.
+- `src/components/contact/` — project enquiry UI.
+- `src/components/ui/` — brand/UI primitives.
+- `src/lib/` — site configuration and structured content.
+- `public/brand/` — approved vector identity.
+- `public/images/` — local visual assets.
+
+## Routes
+
+`/`, `/services`, `/work`, `/work/terrain-outdoor-co`, `/work/forma-dental-studio`, `/industries`, `/industries/landscaping`, `/industries/dental`, `/about`, `/contact`.
+
+Unknown routes currently use the default Next.js 404.
+
+## Data/content
+
+`src/lib/site.ts` holds routes/navigation. `src/lib/home-content.ts` holds projects/services/industries/process. Dedicated `src/lib/` modules hold service/project/industry details. Prefer changing structured sources over duplicating content.
+
+## Assets/rendering
+
+Static marketing pages are prerendered where practical. Fonts are self-hosted Manrope and DM Sans. Project imagery is local and uses Next Image where appropriate. The homepage hero uses CSS plus the canonical local fennec vector.
+
+## Metadata/indexing
+
+Root metadata is in `src/app/layout.tsx`. Current robots directive is intentionally `index: false, follow: false` until launch.
+
+## Contact flow
+
+Client-side project brief prepares an encoded email draft with validation, mailto handoff and clipboard support. There is no server submission endpoint, database or mail API. `CONTACT_EMAIL` configures the destination with `hello@sanjeewa.dev` fallback.
+
+## Deployment state
+
+Production deployment is not complete. Do not infer a hosting provider, analytics platform, CMS, database or mail API unless later added and documented.
+## AI memory tooling
+
+Repository-owned AI memory is implemented with plain Markdown/YAML plus dependency-free Node scripts in `scripts/ai-memory/`.
+
+Commands:
+- `npm run ai:status` — read-only state summary.
+- `npm run ai:check` — required-file, state, source-fact, route and baseline validation.
+- `npm run ai:snapshot` — creates `.ai/baseline.json` after semantic review; refuses `main` by default.
+- `npm run ai:session -- "Title"` — creates an optional dated session template.
+
+`.ai/baseline.json` fingerprints selected source, memory and memory-tooling files using Git blob SHA-1 and records the App Router page inventory. Its purpose is drift detection, not security.
+
+`.github/workflows/ai-memory.yml` runs the validator on relevant pull requests and pushes to `dev`. The workflow needs no `npm ci` because the memory validator uses only Node built-ins.
+
+Semantic business/architecture decisions are never inferred and rewritten automatically from a diff. Scripts detect drift; an owner/AI review decides meaning.
+

@@ -1,0 +1,77 @@
+schema_version: 1
+last_updated: "2026-12-16"
+
+project:
+  name: "Clever Fennec Studio"
+  domain: "cleverfennec.com"
+  founder: "Sanjeewa Vipula Kumara"
+  type: "founder-led independent digital and technology studio"
+  location: "Sri Lanka"
+  market_scope: "international"
+
+repository:
+  full_name: "sanjeewadev/cleverfennec.com"
+  production_branch: "main"
+  development_branch: "dev"
+
+technology:
+  framework: "Next.js"
+  framework_version: "16.5.1"
+  react_version: "19.3.1"
+  language: "TypeScript"
+  routing: "App Router"
+  styling: "CSS Modules"
+  tailwind: false
+
+business:
+  stage: "validation"
+  model: "founder-led services studio"
+  current_focus: "website services"
+  model_validated: false
+  public_services:
+    - "website design and development"
+    - "website redesign and improvements"
+    - "website care"
+  initial_industries:
+    - "landscaping and outdoor services"
+    - "dental and healthcare practices"
+  future_experiments_are_public_services: false
+
+portfolio:
+  - id: "terrain-outdoor-co"
+    status: "independent concept"
+    live_demo: true
+  - id: "forma-dental-studio"
+    status: "independent concept"
+    live_demo: false
+
+website:
+  development_status: "paused"
+  completed_phases: 8
+  planned_phases: 10
+  indexing_enabled: false
+  contact_backend: false
+  database: false
+  current_contact_email: "hello@sanjeewa.dev"
+  preferred_future_contact_email: "hello@cleverfennec.com"
+
+ai_memory:
+  enabled: true
+  system_version: 1
+  phase: 2
+  total_phases: 3
+  status: "maintenance and validation established"
+  entry_file: "AGENTS.md"
+  directory: ".ai"
+  next_phase: "fresh-session test and hardening"
+
+current_priority:
+  type: "ai_memory"
+  summary: "Run the fresh-session test and harden the repository-owned AI memory system before resuming website launch work."
+
+guardrails:
+  modify_main_without_explicit_approval: false
+  fabricate_clients_or_results: false
+  treat_concepts_as_client_work: false
+  add_future_services_without_decision: false
+  store_secrets_in_ai_memory: false

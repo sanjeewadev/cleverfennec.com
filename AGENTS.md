@@ -1,3 +1,80 @@
+# Clever Fennec Studio — AI Working Agreement
+
+This repository owns its durable project memory. Chat history and model memory are secondary to the committed repository state.
+
+## Required reading before substantial work
+
+Read in this order:
+
+1. `.ai/state.yaml` — compact current state.
+2. `.ai/project.md` — identity, purpose and boundaries.
+3. `.ai/rules.md` — non-negotiable working, brand and implementation rules.
+4. `.ai/status.md` — current phase, completed work and immediate priority.
+5. Task-relevant memory:
+   - business/positioning: `.ai/business.md`
+   - technical changes: `.ai/architecture.md`
+   - durable choices: `.ai/decisions.md`
+   - planning: `.ai/roadmap.md`
+   - recurring problems/fixes: `.ai/lessons.md`
+
+Use `.ai/README.md` when the memory system itself needs explanation. Read `.ai/maintenance.md` before changing the memory system or closing substantial work.
+
+## Source-of-truth hierarchy
+
+When sources conflict, prefer:
+
+1. Explicit instructions from the project owner in the current task.
+2. Current repository code/configuration.
+3. `.ai/state.yaml` and `.ai/status.md`.
+4. Durable decisions in `.ai/decisions.md`.
+5. Other `.ai/` knowledge files.
+6. README/session history.
+7. Prior chat memory or model assumptions.
+
+Do not silently reverse a durable decision. If the owner intentionally changes one, update the decision record so future agents understand what changed and why.
+
+## Working rules
+
+- Active development happens on `dev`.
+- Treat `main` as stable/production. Do not modify or merge into `main` unless explicitly instructed.
+- Do not invent clients, results, testimonials, staff, credentials, awards, statistics or capabilities.
+- Terrain Outdoor Co. and Forma Dental Studio are independent concepts, not commissioned client work.
+- Keep the brand broader than the current website offer.
+- Avoid unnecessary dependencies and architectural complexity.
+- Preserve the approved brand identity unless explicitly revisited.
+- Never place secrets, tokens, private keys, private customer data or sensitive private information in AI memory.
+
+## Memory maintenance
+
+Follow `.ai/maintenance.md`. At the start of substantial work, `npm run ai:status` is the preferred mechanical status check. Before considering memory-consistent work complete, review semantic changes, refresh the baseline with `npm run ai:snapshot`, then run `npm run ai:check`.
+
+
+After substantial work, update only what actually changed:
+
+- `.ai/status.md` — current progress, blockers, next priority.
+- `.ai/state.yaml` — compact current-state fields.
+- `.ai/decisions.md` — durable decisions or reversals.
+- `.ai/architecture.md` — architecture, integrations, data flow, dependencies.
+- `.ai/business.md` — validated offer, market or business-model changes.
+- `.ai/roadmap.md` — priority/sequencing changes.
+- `.ai/lessons.md` — reusable lessons only.
+- `.ai/sessions/` — only for substantial sessions worth preserving.
+
+Do not log every conversation. Distill durable knowledge.
+
+## Verification
+
+For code changes, normally run:
+
+```sh
+npm run lint
+npm run build
+```
+
+Use browser, responsive and accessibility checks when visible or interactive behavior changes.
+
+---
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
