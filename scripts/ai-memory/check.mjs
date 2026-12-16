@@ -8,6 +8,8 @@ import {
   buildSnapshot,
   compareSnapshot,
   getGitBranch,
+  gitBlobShaBuffer,
+  normalizeTextForFingerprint,
 } from "./core.mjs";
 
 const errors = [];
@@ -22,6 +24,12 @@ function expect(condition, ok, bad) { condition ? pass(ok) : fail(bad); }
 function get(obj, path) {
   return path.split(".").reduce((value, key) => value?.[key], obj);
 }
+
+
+// The fallback fingerprint path must be invariant to checkout-only CRLF/LF changes.
+const lfFingerprint = gitBlobShaBuffer(normalizeTextForFingerprint(Buffer.from("alpha\nbeta\n", "utf8")));
+const crlfFingerprint = gitBlobShaBuffer(normalizeTextForFingerprint(Buffer.from("alpha\r\nbeta\r\n", "utf8")));
+expect(lfFingerprint === crlfFingerprint, "Fingerprint fallback is CRLF/LF invariant", "Fingerprint fallback must normalize CRLF/LF line endings");
 
 for (const rel of requiredMemoryFiles) {
   expect(exists(rel), `Required file exists: ${rel}`, `Missing required AI-memory file: ${rel}`);
@@ -169,10 +177,20 @@ if (exists(".ai/architecture.md")) {
   }
 }
 
+if (state && state.ai_memory?.phase === state.ai_memory?.total_phases) {
+  const status = exists(".ai/status.md") ? read(".ai/status.md") : "";
+  const roadmap = exists(".ai/roadmap.md") ? read(".ai/roadmap.md") : "";
+  const memoryReadme = exists(".ai/README.md") ? read(".ai/README.md") : "";
+  expect(/3 of 3/i.test(status) && /complete/i.test(status), "Status records completed AI-memory phase", "Completed AI-memory state must be reflected in .ai/status.md");
+  expect(/Chat 1.*completed/i.test(roadmap) && /Chat 2.*completed/i.test(roadmap) && /Chat 3.*completed/i.test(roadmap), "Roadmap marks all three memory phases complete", "Roadmap must mark Chat 1, Chat 2 and Chat 3 complete");
+  expect(state.current_priority?.type !== "ai_memory", "Current priority moved beyond AI-memory implementation", "AI-memory is complete but current_priority.type is still ai_memory");
+  expect(memoryReadme.includes("fresh-session-test.md") && memoryReadme.includes("maintenance.md"), "Memory README documents maintenance and fresh-session audit files", "Memory README should document maintenance.md and fresh-session-test.md");
+}
+
 if (exists(".ai/baseline.json")) {
   try {
     const baseline = safeJson(".ai/baseline.json");
-    expect(baseline.fingerprint === "git-blob-sha1", "Baseline uses expected fingerprint format", `Unexpected baseline fingerprint: ${baseline.fingerprint}`);
+    expect(baseline.schema_version === 2 && baseline.fingerprint === "git-clean-blob-sha1", "Baseline uses cross-platform fingerprint format", `Unexpected baseline format: schema=${baseline.schema_version}, fingerprint=${baseline.fingerprint}`);
     const current = buildSnapshot();
     const drift = compareSnapshot(baseline, current);
     if (drift.length) {

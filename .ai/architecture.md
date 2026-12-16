@@ -62,9 +62,13 @@ Commands:
 - `npm run ai:snapshot` — creates `.ai/baseline.json` after semantic review; refuses `main` by default.
 - `npm run ai:session -- "Title"` — creates an optional dated session template.
 
-`.ai/baseline.json` fingerprints selected source, memory and memory-tooling files using Git blob SHA-1 and records the App Router page inventory. Its purpose is drift detection, not security.
+`.ai/baseline.json` fingerprints selected source, memory and memory-tooling files using Git-clean-equivalent blob SHA-1 and records the App Router page inventory. The implementation prefers `git hash-object --path=...` so CRLF/LF checkout differences do not create false drift between Windows and Linux. Its purpose is drift detection, not security.
 
 `.github/workflows/ai-memory.yml` runs the validator on relevant pull requests and pushes to `dev`. The workflow needs no `npm ci` because the memory validator uses only Node built-ins.
 
 Semantic business/architecture decisions are never inferred and rewritten automatically from a diff. Scripts detect drift; an owner/AI review decides meaning.
 
+
+## Fresh-session acceptance
+
+`.ai/fresh-session-test.md` defines the semantic onboarding assertions a zero-context AI should satisfy. It complements mechanical validation; it is not a substitute for `ai:check`.

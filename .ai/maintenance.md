@@ -132,6 +132,14 @@ Never place secrets or sensitive private information in:
 
 The baseline contains hashes and repository-relative paths only; it does not store source-file contents.
 
+Fingerprints use Git clean-filter-aware blob hashing when Git is available. The fallback normalizes CRLF to LF for watched UTF-8 text files. This prevents Windows checkout line endings from appearing as semantic project drift.
+
+## Cross-platform fingerprints
+
+Do not compare raw working-tree bytes for text files. Windows may check out CRLF while Git stores the equivalent LF blob. `core.mjs` therefore fingerprints files through `git hash-object --path=...` when possible and uses LF-normalized text as a non-Git fallback.
+
+This makes the reviewed baseline portable between the owner's Windows environment and Linux CI.
+
 ## Why baseline drift fails the check
 
 A watched source change can be perfectly valid without changing semantic memory. The failure simply forces an explicit review. After confirming the memory is still correct, `npm run ai:snapshot` records that review.

@@ -53,3 +53,19 @@ Store durable AI project context in `AGENTS.md` and `.ai/`. Committed project kn
 **Reason:** Source diffs can reveal that memory may be stale, but they cannot reliably infer business intent, rationale or whether a strategy changed.  
 **Implication:** `ai:check` fails on unreviewed watched-file drift; `ai:snapshot` is run only after the relevant memory has been reviewed/updated.
 
+
+## D-013 — Memory fingerprints are cross-platform Git-content fingerprints
+
+**Status:** active  
+**Date:** 2026-12-16  
+**Decision:** Compare watched text files using Git clean-filter-aware blob hashes rather than raw working-tree bytes.  
+**Reason:** Windows CRLF checkouts and Linux LF checkouts can represent identical repository content; raw-byte hashes created false drift.  
+**Implication:** Baselines are portable between the owner's Windows environment and Linux CI, while real content changes still fail validation.
+
+## D-014 — Fresh-session reconstruction is the semantic acceptance test
+
+**Status:** active  
+**Date:** 2026-12-16  
+**Decision:** Treat `.ai/fresh-session-test.md` as the acceptance contract for major memory-system changes.  
+**Reason:** Schema and hash checks cannot prove that a new AI will form the correct business and project mental model.  
+**Implication:** Re-run the source-restricted reconstruction audit when the memory structure changes materially or onboarding becomes ambiguous.

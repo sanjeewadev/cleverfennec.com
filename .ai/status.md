@@ -7,30 +7,25 @@
 
 Clever Fennec Studio has a developed brand and a launch-near marketing website, but the commercial model is not yet validated.
 
-Website development remains intentionally paused after the contact phase while the repository-owned AI memory system is completed.
+Website development remains intentionally paused after phase 8/10. The repository-owned AI memory system is now complete, so the next priority returns to business strategy rather than automatically adding more website features.
 
 ## AI memory
 
-**Phase:** 2 of 3 — maintenance and validation
+**Phase:** 3 of 3 — complete and hardened
 
 Completed:
 - repository-owned entry protocol in `AGENTS.md`,
 - identity/business/rules/architecture/decision/roadmap/status/lessons layers,
 - machine-readable `state.yaml`,
-- maintenance protocol with explicit update triggers,
-- `npm run ai:status`,
-- `npm run ai:check`,
-- `npm run ai:snapshot`,
-- `npm run ai:session -- "Title"`,
-- reviewed baseline drift detection,
-- GitHub Actions consistency check,
-- no new npm dependencies.
+- maintenance protocol and update triggers,
+- `ai:status`, `ai:check`, `ai:snapshot` and `ai:session`,
+- reviewed baseline drift detection and GitHub Actions check,
+- cross-platform CRLF/LF-safe fingerprinting,
+- reusable fresh-session acceptance test,
+- source-restricted zero-context reconstruction audit,
+- contradiction/redundancy hardening based on that audit.
 
-Next/final memory phase:
-- zero-context/fresh-session test,
-- verify an AI can reconstruct the project correctly,
-- contradiction/redundancy review,
-- harden wording and checks based on failures found.
+Fresh-session audit result: **passed after hardening**. The audit found and fixed two issues: a stale Chat 2 roadmap entry and line-ending-sensitive baseline fingerprints on Windows.
 
 ## Website
 
@@ -79,9 +74,9 @@ Forma Dental Studio:
 
 ## Current priority
 
-Complete Phase 3 of the AI memory system before resuming website launch work.
+Return to the business discussion and choose the next commercially useful step. Do not automatically resume website phases 9–10 or add nonessential functionality merely because the technical roadmap exists.
 
-After the memory system, discuss and choose the first serious customer-validation experiment rather than automatically adding more site functionality.
+The business remains unvalidated; customer evidence matters more than additional speculative development.
 
 ## Known launch dependencies
 

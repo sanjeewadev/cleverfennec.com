@@ -28,3 +28,11 @@ Store durable goals, active rules, current state, architecture, decisions/ration
 
 A validator is good at detecting missing files, changed routes, version drift and stale reviewed baselines. It is not trustworthy enough to decide that a business strategy or architectural rationale changed. Keep semantic memory review-driven.
 
+
+## L-010 — Fingerprint Git meaning, not checkout line endings
+
+Raw working-tree bytes are not a portable baseline for text files. Windows CRLF and Linux LF can represent the same Git content. Drift detection should use Git clean-filter-aware hashes, with normalized-text fallback when Git is unavailable.
+
+## L-011 — A fresh-session audit catches semantic drift that schema checks miss
+
+Mechanical validation can pass while two memory documents disagree about what is current. Periodically test whether a source-restricted, zero-context reconstruction produces one coherent project state.

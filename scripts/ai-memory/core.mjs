@@ -17,6 +17,7 @@ export const requiredMemoryFiles = [
   ".ai/status.md",
   ".ai/lessons.md",
   ".ai/maintenance.md",
+  ".ai/fresh-session-test.md",
   ".ai/state.yaml",
 ];
 
@@ -42,6 +43,7 @@ export const watchedFiles = [
   ".ai/status.md",
   ".ai/lessons.md",
   ".ai/maintenance.md",
+  ".ai/fresh-session-test.md",
   ".ai/state.yaml",
   "scripts/ai-memory/core.mjs",
   "scripts/ai-memory/check.mjs",
@@ -70,9 +72,29 @@ export function gitBlobShaBuffer(buffer) {
   return crypto.createHash("sha1").update(header).update(buffer).digest("hex");
 }
 
+export function normalizeTextForFingerprint(buffer) {
+  // All watched files are UTF-8 text. Normalize checkout-only CRLF differences
+  // so Windows and Linux agree when Git itself is unavailable.
+  return Buffer.from(buffer.toString("utf8").replace(/\r\n/g, "\n"), "utf8");
+}
+
 export function gitBlobShaFile(rel) {
-  const buffer = fs.readFileSync(path.join(repoRoot, rel));
-  return gitBlobShaBuffer(buffer);
+  const absolute = path.join(repoRoot, rel);
+
+  // Prefer Git's own clean-filter-aware object hashing. On Windows this makes a
+  // CRLF working-tree checkout compare equal to the LF blob stored in Git.
+  try {
+    const hash = childProcess.execFileSync(
+      "git",
+      ["hash-object", `--path=${rel.replaceAll(path.sep, "/")}`, rel],
+      { cwd: repoRoot, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
+    ).trim();
+    if (/^[0-9a-f]{40}$/.test(hash)) return hash;
+  } catch {
+    // Fall through for packaged/non-Git contexts.
+  }
+
+  return gitBlobShaBuffer(normalizeTextForFingerprint(fs.readFileSync(absolute)));
 }
 
 export function todayUtc() {
@@ -256,8 +278,8 @@ export function buildSnapshot() {
   }
   const state = loadState();
   return {
-    schema_version: 1,
-    fingerprint: "git-blob-sha1",
+    schema_version: 2,
+    fingerprint: "git-clean-blob-sha1",
     generated_at: new Date().toISOString(),
     reviewed_state_last_updated: state.last_updated ?? null,
     git_head: getGitHead(),

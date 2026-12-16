@@ -58,16 +58,17 @@ website:
 ai_memory:
   enabled: true
   system_version: 1
-  phase: 2
+  phase: 3
   total_phases: 3
-  status: "maintenance and validation established"
+  status: "complete and hardened"
   entry_file: "AGENTS.md"
   directory: ".ai"
-  next_phase: "fresh-session test and hardening"
+  fresh_session_test: "passed"
+  next_phase: null
 
 current_priority:
-  type: "ai_memory"
-  summary: "Run the fresh-session test and harden the repository-owned AI memory system before resuming website launch work."
+  type: "business_strategy"
+  summary: "Return to the business discussion and choose the next commercially useful step; do not automatically resume website development or add nonessential features."
 
 guardrails:
   modify_main_without_explicit_approval: false

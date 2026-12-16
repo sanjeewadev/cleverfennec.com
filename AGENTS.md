@@ -17,7 +17,22 @@ Read in this order:
    - planning: `.ai/roadmap.md`
    - recurring problems/fixes: `.ai/lessons.md`
 
-Use `.ai/README.md` when the memory system itself needs explanation. Read `.ai/maintenance.md` before changing the memory system or closing substantial work.
+Use `.ai/README.md` when the memory system itself needs explanation. Read `.ai/maintenance.md` before changing the memory system or closing substantial work. Use `.ai/fresh-session-test.md` when auditing whether a zero-context AI can reconstruct the project correctly.
+
+## Fresh-session bootstrap behavior
+
+When entering this repository with no reliable prior context, do not immediately start implementation. After the required reading, establish a concise mental model covering:
+
+- what Clever Fennec is and what it is not,
+- the current business stage and public offers,
+- portfolio truth/status,
+- website progress and launch state,
+- the correct Git branch policy,
+- the current priority,
+- important unresolved dependencies,
+- assumptions that must not be invented.
+
+If the repository says work is paused or the current priority is strategic/business work, do not automatically resume an older implementation roadmap.
 
 ## Source-of-truth hierarchy
 
