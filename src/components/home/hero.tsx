@@ -17,8 +17,8 @@ export function Hero() {
           <span>for your business<span className={styles.period}>.</span></span>
         </h1>
         <p className={styles.description}>
-          We design, build and improve websites that make your business
-          easier to find, understand and get in touch with.
+          We design, build and improve thoughtful websites for service businesses —
+          clear, responsive and shaped around what customers need to do next.
         </p>
         <div className={styles.actions}>
           <ButtonLink href={routes.contact}>Start a project</ButtonLink>
@@ -28,7 +28,6 @@ export function Hero() {
         </div>
       </div>
 
-      {/* A decorative brand poster using the approved vector mark, not a stock image. */}
       <div className={styles.artwork} aria-hidden="true">
         <div className={styles.artHeader}>
           <span>Clever Fennec Studio</span>
@@ -45,7 +44,7 @@ export function Hero() {
       </div>
 
       <div className={styles.detail}>
-        <p>Design <span aria-hidden="true">/</span> Development <span aria-hidden="true">/</span> Website care</p>
+        <p>Build <span aria-hidden="true">/</span> Improve <span aria-hidden="true">/</span> Care</p>
         <p>Based in Sri Lanka <span aria-hidden="true">·</span> Working internationally</p>
       </div>
     </section>
