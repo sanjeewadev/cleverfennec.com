@@ -30,7 +30,11 @@ export function IndustryPage({ industry }: { industry: Industry }) {
           <p className="eyebrow">Independent concept / Example</p>
           <h2 id="industry-example">{landing.exampleHeading}</h2>
           <p>{landing.exampleText}</p>
-          <Link className={styles.textLink} href={projectPath(project.id)}>
+          <Link
+            className={styles.textLink}
+            href={projectPath(project.id)}
+            aria-label={`Explore case study: ${project.name}`}
+          >
             Explore the case study <Arrow diagonal />
           </Link>
         </div>

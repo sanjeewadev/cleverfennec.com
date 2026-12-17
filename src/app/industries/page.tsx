@@ -14,7 +14,7 @@ export const metadata = pageMetadata("Industries", description);
 
 const principles = [
   { title: "What do people need to know?", description: "Make the most useful information easy to find, whether that is a service, project, location or what to expect." },
-  { title: "What should visitors do next?", description: "Design the route to an enquiry, call or approved booking service around the way the business actually works." },
+  { title: "What should visitors do next?", description: "Design the route to an enquiry, call or approved booking pathway around the way the business actually works." },
   { title: "What needs to stay current?", description: "Plan the pages and content that will change so the website stays useful after launch." },
 ] as const;
 

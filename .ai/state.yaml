@@ -66,8 +66,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "industries_qa"
-  summary: "Run Chat 4 QA/hardening for the Industries overview plus Landscaping and Dental pages on dev; preserve the two-industry current-focus framing."
+  type: "contact_sitewide_qa"
+  summary: "Industries overview and both industry pages are refined and hardened; next run Chat 5 for Contact plus full-site consistency QA on dev."
 
 guardrails:
   modify_main_without_explicit_approval: false

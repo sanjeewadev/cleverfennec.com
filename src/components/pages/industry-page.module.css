@@ -326,6 +326,16 @@
   display: none;
 }
 
+.questions summary:focus-visible {
+  outline-offset: 6px;
+}
+
+.questions summary,
+.conceptFigure figcaption,
+.examples {
+  overflow-wrap: anywhere;
+}
+
 .questions details p {
   color: var(--color-muted);
   padding: 0 clamp(0rem, 2vw, 1.5rem) 1.5rem 0;
@@ -465,6 +475,10 @@
   .audience ul {
     gap: 0.6rem 1.2rem;
   }
+
+  .conceptFigure {
+    width: min(100%, 48rem);
+  }
 }
 
 @media (max-width: 650px) {
@@ -507,5 +521,17 @@
   .enquiryTop {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .questions summary {
+    align-items: flex-start;
+  }
+
+  .disclosure {
+    margin-top: 0.15rem;
+  }
+
+  .back {
+    margin-top: -0.5rem;
   }
 }

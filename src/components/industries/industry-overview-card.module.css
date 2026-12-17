@@ -97,9 +97,11 @@
 }
 
 .priorities strong {
+  min-width: 0;
   font-size: 1rem;
   line-height: 1.45;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .action {
@@ -189,6 +191,11 @@
   outline-offset: 6px;
 }
 
+.action a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 @media (hover:hover) {
   .projectLink:hover .preview {
     transform: scale(1.02);
@@ -214,8 +221,16 @@
     padding: 1rem;
   }
 
-  .exampleTop {
+  .exampleTop,
+  .projectCaption {
     align-items: flex-start;
+  }
+
+  .exampleTop {
     flex-direction: column;
+  }
+
+  .projectCaption {
+    gap: 1rem;
   }
 }
