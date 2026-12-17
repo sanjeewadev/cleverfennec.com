@@ -2,17 +2,18 @@ import Link from "next/link";
 import { PageShell } from "@/components/pages/page-shell";
 import { Arrow } from "@/components/ui/arrow";
 import { ButtonLink } from "@/components/ui/button-link";
-import { approach, services } from "@/lib/home-content";
+import { approach, selectedProjects, services } from "@/lib/home-content";
 import { pageMetadata } from "@/lib/page-metadata";
 import { serviceDetails, serviceQuestions } from "@/lib/service-details";
-import { routes } from "@/lib/site";
+import { projectPath, routes } from "@/lib/site";
 import styles from "./services.module.css";
 
-const description = "Website design and development, thoughtful redesigns and ongoing website care. Choose the support your business needs, from the first idea to the next improvement.";
+const description = "Website design and development, focused redesigns and ongoing website care. Start where your business is now and choose the support it needs next.";
 
 export const metadata = pageMetadata("Services", description);
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
+const serviceLabels = ["Build", "Improve", "Care"] as const;
 
 export default function ServicesPage() {
   return (
@@ -20,12 +21,12 @@ export default function ServicesPage() {
       label="Services"
       title="Websites, from start to finish"
       description={description}
-      introActions={<ButtonLink href={routes.contact}>Discuss your website</ButtonLink>}
+      introActions={<ButtonLink href={routes.contact}>Discuss your project</ButtonLink>}
     >
       <nav className={styles.pathways} aria-labelledby="pathways-heading">
         <div className={styles.pathwayHeader}>
           <h2 id="pathways-heading">Where are you starting?</h2>
-          <p>Three ways we can help.</p>
+          <p>Build, improve or care for your website.</p>
         </div>
         <ul className={styles.pathwayList}>
           {services.map((service, index) => {
@@ -33,7 +34,7 @@ export default function ServicesPage() {
             return (
               <li key={service.id}>
                 <a className={styles.pathway} href={`#${service.id}`}>
-                  <span className={styles.pathwayIndex} aria-hidden="true">{number(index)} /</span>
+                  <span className={styles.pathwayIndex} aria-hidden="true">{number(index)} / {serviceLabels[index]}</span>
                   <span className={styles.pathwayTitle}>{detail.short}</span>
                   <span className={styles.pathwayDescription}>{detail.situation}</span>
                   <span className={styles.pathwayAction}>Explore service <span aria-hidden="true">↓</span></span>
@@ -51,7 +52,7 @@ export default function ServicesPage() {
             <section key={service.id} id={service.id} tabIndex={-1} className={styles.service} aria-labelledby={`${service.id}-heading`}>
               <div className={styles.serviceHeader}>
                 <div>
-                  <p className={styles.serviceIndex}><span aria-hidden="true">{number(index)}</span> / {detail.short}</p>
+                  <p className={styles.serviceIndex}><span aria-hidden="true">{number(index)}</span> / {serviceLabels[index]}</p>
                   <h2 id={`${service.id}-heading`}>{service.title}<span className={styles.period}>.</span></h2>
                 </div>
                 <div className={styles.fit}>
@@ -85,20 +86,32 @@ export default function ServicesPage() {
         })}
       </div>
 
-      <aside className={styles.workBand} aria-label="Portfolio">
-        <div>
+      <aside className={styles.workBand} aria-labelledby="services-work">
+        <div className={styles.workBandIntro}>
           <p className="eyebrow">In practice / Studio concepts</p>
-          <h2>See the thinking behind the work.</h2>
-          <p>Explore our independent outdoor services and dental website concepts to see how different business needs inform the design.</p>
+          <h2 id="services-work">See the thinking behind the work.</h2>
+          <p>Two independent concepts show how the same process adapts to different businesses, content and customer journeys.</p>
         </div>
-        <ButtonLink href={routes.work} variant="secondary">Explore our work</ButtonLink>
+        <div className={styles.workProjects}>
+          {selectedProjects.map((project, index) => (
+            <Link key={project.id} href={projectPath(project.id)} className={styles.workProject}>
+              <span className={styles.workProjectIndex}>{number(index)} / Independent concept</span>
+              <strong>{project.name}</strong>
+              <span>{project.category}</span>
+              <span className={styles.workProjectArrow} aria-hidden="true"><Arrow /></span>
+            </Link>
+          ))}
+        </div>
+        <div className={styles.workBandAction}>
+          <ButtonLink href={routes.work} variant="secondary">Explore all work</ButtonLink>
+        </div>
       </aside>
 
       <section className={styles.process} aria-labelledby="services-process">
         <p className="eyebrow">How projects work</p>
         <div className={styles.sectionIntro}>
           <h2 id="services-process">A clear path forward<span className={styles.period}>.</span></h2>
-          <p>We agree on what needs doing, the scope and the timeline before work begins. You work directly with the person building your website.</p>
+          <p>We agree on the work, scope and timeline before we begin. You work directly with the person designing and building your website.</p>
         </div>
         <ol className={styles.steps}>
           {approach.map((step, index) => (
@@ -115,7 +128,7 @@ export default function ServicesPage() {
         <div className={styles.faqIntro}>
           <p className="eyebrow">Before we start</p>
           <h2 id="services-faq">Good questions<span className={styles.period}>.</span></h2>
-          <p>A few practical answers before deciding what you need.</p>
+          <p>Practical answers to some of the things worth knowing before a project begins.</p>
         </div>
         <div className={styles.questions}>
           {serviceQuestions.map(({ question, answer }) => (
@@ -135,7 +148,7 @@ export default function ServicesPage() {
         <div className={styles.enquiryBody}>
           <h2 id="services-contact">Not sure where to start?</h2>
           <div>
-            <p>Tell us a little about your business and what you want your website to do. We can work out the right next step together.</p>
+            <p>Tell us about your business, what you want the website to do and where things stand today. We can work out the right next step together.</p>
             <Link className={styles.enquiryButton} href={routes.contact}>Discuss your project <Arrow diagonal /></Link>
           </div>
         </div>

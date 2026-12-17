@@ -12,23 +12,31 @@ The AI-memory build is complete and is maintained as part of normal project work
 
 **Status: completed.**
 
-This was a focused two-chat refinement of the existing homepage, not a redesign.
+The two-chat homepage refinement is finished. Further homepage changes should be evidence-driven.
 
-1. **Chat 1 — completed:** tightened homepage positioning, service organization, founder messaging and presentation while retaining the existing architecture.
-2. **Chat 2 — completed:** reviewed the supplied desktop capture and responsive/accessibility structure, then hardened typography rhythm, wrapping, mobile resilience and final wording.
+## Services premium refinement
 
-Guardrails preserved:
-- no new major homepage sections,
+**Status: active, owner-authorized.**
+
+This is a focused two-chat refinement of the existing Services page, not a redesign or service expansion.
+
+1. **Chat 1 — completed:** clarified Build / Improve / Care, tightened copy, standardized CTA wording, improved reading rhythm and strengthened the bridge to the existing concept work.
+2. **Chat 2 — planned:** responsive/accessibility/anchor/FAQ QA, copy consistency, final hardening and cleanup.
+
+Guardrails:
+- preserve the existing page architecture,
+- keep only the three current website services,
+- no pricing packages without a real pricing decision,
 - no templates/products unless actually adopted as an offer,
 - no public AI/automation/software-service claims,
-- no fabricated social proof,
-- no automatic continuation into phases 9–10.
+- no fabricated proof or metrics,
+- no automatic continuation into website phases 9–10.
 
 ## Website completion
 
-The broader launch roadmap remains **paused after phase 8 of 10**.
+The broader launch roadmap remains **paused after phase 8 of 10**, except for explicitly authorized refinement tasks.
 
-Completed: architecture, services, work, case studies, industries, industry pages, about, contact, and the later homepage premium-refinement pass.
+Completed: architecture, services, work, case studies, industries, industry pages, about, contact, homepage refinement.
 
 Remaining if/when intentionally resumed:
 9. Launch preparation: SEO, privacy, sitemap/robots/social metadata, final site-wide review.
@@ -36,7 +44,7 @@ Remaining if/when intentionally resumed:
 
 ## Commercial next stage
 
-The business is not yet validated. With the homepage refinement complete, return to the next commercially useful decision rather than defaulting to more presentation work.
+The business is not yet validated. After the Services refinement, return to the next commercially useful decision instead of defaulting to more presentation work.
 
 A likely validation loop remains:
 1. Choose one narrow customer segment/problem/offer.

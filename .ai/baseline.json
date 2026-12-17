@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "fingerprint": "git-clean-blob-sha1",
-  "generated_at": "2026-12-17T05:14:42.434Z",
+  "generated_at": "2026-12-17T05:25:00.000Z",
   "reviewed_state_last_updated": "2026-12-17",
-  "git_head": "9a64c46d2661b80a56ea05328ebf952abf4230d2",
+  "git_head": "e1242f810ea5473a8d6641b287864507791d0bc6",
   "files": {
     ".ai/README.md": "18b8b7dc9ddd5e138a318bdbe492f12abab4f84a",
     ".ai/architecture.md": "efa6c8c75d420d7db9519eccbd87953fa80daf88",
@@ -13,10 +13,10 @@
     ".ai/lessons.md": "be2dbe4915df7e3c5030e3f712a2ed408c5f7c2b",
     ".ai/maintenance.md": "212f33912a2c4e703dcb5345e90d10a27e8dd18a",
     ".ai/project.md": "0d8e1b874ba75fa72b6dc9693e86626a95bda79f",
-    ".ai/roadmap.md": "c31a6e893e8faba59602570292421817475a500c",
+    ".ai/roadmap.md": "bf7b5e34e6337762d4d74e2e03dc130585bdf941",
     ".ai/rules.md": "96c3b390ca9c29d61f0b80037a917458b9ffd8b8",
-    ".ai/state.yaml": "7dba3d7d882f85b364abe4891c70bca495990b63",
-    ".ai/status.md": "975eaba4568b134d3d345b69981f7e6385d4691e",
+    ".ai/state.yaml": "d839a43d84b5322b93cc746dfd3067e24d2c2a43",
+    ".ai/status.md": "8fd6184e126b2047ce902eb87648c7498148b545",
     ".github/workflows/ai-memory.yml": "0b932013cadb1ee684ba45359195107f9b820da1",
     "AGENTS.md": "00e45c9c496985cebf1f81b611a41b6ec8519418",
     "next.config.ts": "e683d41476f57b8b9134a6c5f5905b15d0d88828",
@@ -32,7 +32,7 @@
     "src/lib/industry-details.ts": "9c68cdbec939db5e3ec6a4d8d97a05af2ef0cfdb",
     "src/lib/industry-landing.ts": "83381fd09b4a0dda9eb44bb9de73ad0235d370e0",
     "src/lib/project-details.ts": "c50a45b42a66e984a84a1ec80b58d99fa10d9745",
-    "src/lib/service-details.ts": "98ab2a21caeef08a8ab195896f3cbb71afe78ae4",
+    "src/lib/service-details.ts": "81a1d2e6e34937c73742ed923effe79b0917ad77",
     "src/lib/site.ts": "cde8ec94705f004fde7b0801eade8a5a221c196b"
   },
   "routes": [

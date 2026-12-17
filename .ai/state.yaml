@@ -46,7 +46,7 @@ portfolio:
     live_demo: false
 
 website:
-  development_status: "paused"
+  development_status: "active"
   completed_phases: 8
   planned_phases: 10
   indexing_enabled: false
@@ -67,8 +67,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "business_strategy"
-  summary: "Homepage premium refinement is complete; return to the next commercial or launch decision rather than adding nonessential website work."
+  type: "services_qa"
+  summary: "Run the dedicated Services page QA/hardening pass on dev, then return to the next business or launch decision."
 
 guardrails:
   modify_main_without_explicit_approval: false

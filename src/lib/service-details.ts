@@ -14,45 +14,45 @@ type ServiceDetails = {
 export const serviceDetails = {
   "design-development": {
     short: "Build something new",
-    situation: "You need a website that reflects your business.",
-    fit: "New businesses, growing teams and established businesses without a website that fits.",
+    situation: "You need a website that reflects your business and gives visitors a clear next step.",
+    fit: "New businesses, growing teams and established businesses that need a website built around where they are now.",
     introduction:
-      "A website starts with a practical question: what should visitors be able to understand or do? We shape the content, design and development around that answer rather than starting with a generic template.",
+      "A new website starts with a practical question: what should visitors be able to understand or do? We shape the structure, content, design and development around that answer instead of starting with a generic template.",
     deliverables: [
-      { title: "Structure & content planning", description: "Agree on the pages, navigation, messages and enquiries your business needs." },
+      { title: "Structure & content planning", description: "Agree on the pages, navigation, messages and enquiry routes your business needs." },
       { title: "Visual & responsive design", description: "Create a visual direction that fits your brand and works across phones, tablets and desktops." },
-      { title: "Website development", description: "Build the agreed pages, interactions and enquiry routes, with a content editor where needed." },
-      { title: "Launch preparation", description: "Review responsiveness, accessibility and basic search visibility; help connect your domain and hosting." },
+      { title: "Website development", description: "Build the agreed pages, interactions and enquiry routes, with content editing where the project needs it." },
+      { title: "Launch preparation", description: "Review responsiveness, accessibility and search foundations, then help connect the agreed domain and hosting setup." },
     ],
-    result: "A clear, purposeful website that introduces your business and gives visitors a sensible next step.",
+    result: "A clear, purposeful website that explains your business well and gives visitors a sensible next step.",
   },
   redesign: {
     short: "Make it work better",
-    situation: "Your current website is no longer doing its job.",
-    fit: "Businesses with an existing site that feels dated, is difficult to navigate or no longer reflects their services.",
+    situation: "Your current website is no longer doing its job as well as it should.",
+    fit: "Businesses with an existing site that feels dated, is difficult to use or no longer reflects what they offer.",
     introduction:
-      "Not every website needs to be rebuilt. We start with what is already there, identify what is worth keeping and decide whether targeted improvements or a larger redesign makes more sense.",
+      "Not every website needs to be rebuilt. We review what is already there, identify what is worth keeping and decide whether focused improvements or a broader redesign makes more sense.",
     deliverables: [
-      { title: "Website review", description: "Review your pages, navigation, mobile experience and the issues you have noticed." },
-      { title: "Content & design refresh", description: "Refine visual hierarchy, service information and key pages so the essentials are easier to find." },
+      { title: "Website review", description: "Review key pages, navigation, mobile experience and the problems you have already noticed." },
+      { title: "Content & design refresh", description: "Refine visual hierarchy, service information and important pages so the essentials are easier to find." },
       { title: "Usability & performance", description: "Address agreed mobile layout, image, accessibility and loading issues." },
-      { title: "Careful transition", description: "Plan changes to existing URLs and content, with redirects where appropriate, before publishing." },
+      { title: "Careful transition", description: "Plan changes to existing URLs and content, including redirects where appropriate, before publishing." },
     ],
-    result: "A more useful site, with changes prioritised around actual problems rather than redesign for its own sake.",
+    result: "A more useful website, with changes prioritised around real problems rather than redesign for its own sake.",
   },
   "website-care": {
     short: "Keep it useful",
-    situation: "Your website needs attention after launch.",
-    fit: "Businesses that want a point of contact for agreed website updates and maintenance.",
+    situation: "Your website needs reliable attention after launch.",
+    fit: "Businesses that want a clear point of contact for agreed website updates, maintenance and small improvements.",
     introduction:
-      "A website is rarely finished forever. As your business changes, your pages need to stay accurate and useful. We agree on a support scope that matches the site and the work it needs.",
+      "A website is rarely finished forever. As your business changes, its pages need to stay accurate and useful. We agree on a practical support scope that matches the site and the work it actually needs.",
     deliverables: [
       { title: "Content updates", description: "Update agreed service information, images, business details and other existing content." },
       { title: "Routine maintenance", description: "Review relevant software updates and backups where the hosting setup allows." },
       { title: "Small improvements", description: "Handle agreed usability fixes and incremental design or development changes." },
       { title: "Ongoing support", description: "Agree on the contact process, availability and what falls within or outside the support scope." },
     ],
-    result: "A practical maintenance arrangement with clear expectations, rather than an unclear promise of unlimited support.",
+    result: "A practical care arrangement with clear expectations, rather than an unclear promise of unlimited support.",
   },
 } satisfies Record<ServiceId, ServiceDetails>;
 

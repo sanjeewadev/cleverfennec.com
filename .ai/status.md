@@ -7,44 +7,41 @@
 
 Clever Fennec Studio has a developed brand and launch-near marketing website, but the commercial model is not yet validated.
 
-The owner-authorized two-chat premium homepage refinement is now complete. The homepage kept its existing structure and visual identity while improving commercial clarity, reading rhythm and presentation.
+The owner has explicitly authorized a focused two-chat premium refinement of the Services page. Chat 1 is complete; Chat 2 is reserved for responsive, accessibility and final consistency QA.
 
 ## AI memory
 
 **Phase:** 3 of 3 — complete and hardened
 
-The repository-owned memory system remains complete. Maintain it alongside meaningful project changes rather than treating memory work as a separate phase.
+The repository-owned memory system remains complete and should continue to be maintained with meaningful project changes.
 
 ## Homepage premium refinement
 
-**Status:** complete
+**Status:** complete.
 
-Chat 1:
-- preserved the existing homepage architecture,
-- kept the hero headline `Websites built for your business.`,
-- organized the current offer more clearly as Build / Improve / Care,
-- clarified Terrain and Forma as independent concepts,
-- described landscaping and dental as current focus areas rather than permanent niche restrictions,
-- strengthened the founder-led/direct-collaboration message,
-- tightened process and enquiry copy.
+The homepage polish/hardening task is finished. Do not continue aesthetic iteration without a concrete usability, commercial or launch reason.
 
-Chat 2:
-- reviewed the supplied full-page desktop capture,
-- reviewed the homepage responsive CSS and accessibility structure,
-- removed the unnecessarily narrow “service businesses” wording from the hero,
-- improved line-height and paragraph readability across sections,
-- added balanced/pretty wrapping where useful,
-- strengthened mobile resilience in the hero detail row,
-- added subtle definition to industry cards,
-- kept the existing header, footer, section order and visual identity intact.
+## Services premium refinement
 
-No new service categories, sections, dependencies, templates/products, AI services or fabricated social proof were added.
+**Status:** Chat 1 completed — Chat 2 QA/hardening next.
+
+Chat 1 changes:
+- preserved the existing Services page architecture,
+- kept the three current commercial offers unchanged,
+- reinforced the consistent service language: Build / Improve / Care,
+- standardized the main contact CTA to “Discuss your project,”
+- tightened service descriptions without adding claims or fixed pricing,
+- improved typography rhythm and scanability,
+- strengthened the portfolio bridge by linking directly to Terrain Outdoor Co. and Forma Dental Studio,
+- kept both projects explicitly framed as independent concepts,
+- refined process, FAQ and final enquiry copy,
+- added no new service categories, templates/products, AI services or dependencies.
 
 ## Website
 
-**Status:** broader roadmap paused after phase 8 of 10.
+**Status:** active only for the owner-authorized Services refinement; the broader launch roadmap remains paused after phase 8 of 10.
 
-Completed core site work:
+Core site work completed:
 - homepage,
 - shared multi-page architecture,
 - services,
@@ -70,7 +67,7 @@ Still pending if/when intentionally resumed:
 
 ## Business truth
 
-The current commercial offer remains website-focused:
+The current commercial offer remains:
 - website design & development,
 - website redesign & improvements,
 - website care.
@@ -89,4 +86,4 @@ Terrain Outdoor Co. and Forma Dental Studio remain independent concepts, not com
 
 ## Current priority
 
-Return to the next commercially useful or launch-related decision. Do not keep polishing the homepage without a concrete reason.
+Run Chat 2: dedicated Services page responsive/accessibility/copy-consistency QA and final hardening on `dev`. Do not expand the task into new service categories or unrelated launch work.
