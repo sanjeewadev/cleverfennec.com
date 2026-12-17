@@ -152,3 +152,14 @@
     width: 10.5rem;
   }
 }
+
+
+.navigation :global(a) {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1024px) {
+  .navigation > :global(a) {
+    align-self: flex-start;
+  }
+}

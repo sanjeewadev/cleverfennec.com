@@ -30,3 +30,23 @@
 .links svg { flex-shrink: 0; }
 @media (hover: hover) { .links a:hover { text-decoration-color: var(--color-orange); } }
 @media (max-width: 900px) { .layout, .explore { grid-template-columns: minmax(0, 1fr); } }
+
+
+.formHeader p:last-child,
+.next li p,
+.explore p:last-child,
+.links a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .formPanel,
+  .direct,
+  .next {
+    padding: 1.25rem;
+  }
+
+  .directTop {
+    align-items: flex-start;
+  }
+}

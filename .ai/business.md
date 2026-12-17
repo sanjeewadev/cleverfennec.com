@@ -17,7 +17,7 @@ Revenue hypothesis:
 ## Current public offers
 
 - Website design & development.
-- Redesign & improvements.
+- Website redesign & improvements.
 - Website care.
 
 Pricing, hosting, timelines, content scope and support terms are agreed per project. Do not invent fixed prices or guarantees unless explicitly adopted.

@@ -32,6 +32,14 @@
   color: var(--color-ink); background: var(--color-orange); font-size: var(--text-control); font-weight: 700; line-height: 1.3;
 }
 .primary svg { flex-shrink: 0; }
+
+.primary,
+.secondary,
+.hint,
+.preview > p,
+.draftDetails dd {
+  overflow-wrap: anywhere;
+}
 .secondary { background: transparent; border-color: var(--color-control-border); }
 .primary:disabled { cursor: not-allowed; }
 @media (hover: hover) { .primary:not(:disabled):hover { background: var(--color-accent-hover); } .secondary:hover { background: var(--color-stone); } }
@@ -51,4 +59,17 @@
 @media (max-width: 650px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
   .draftDetails div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+}
+
+
+@media (max-width: 480px) {
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .actions .primary,
+  .actions .secondary {
+    width: 100%;
+  }
 }

@@ -21,7 +21,7 @@ const dmSans = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: site.name + " — Independent digital studio",
+    default: site.name + " — Independent digital & technology studio",
     template: "%s | " + site.name,
   },
   description: site.description,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: site.name + " — Independent digital studio",
+    title: site.name + " — Independent digital & technology studio",
     description: site.description,
   },
   twitter: {

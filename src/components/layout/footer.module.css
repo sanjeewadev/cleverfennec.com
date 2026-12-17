@@ -30,7 +30,9 @@
 }
 
 .brand p {
-  max-width: 32ch;
+  max-width: 38ch;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .navigation,

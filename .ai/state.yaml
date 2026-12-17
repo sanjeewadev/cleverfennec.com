@@ -46,7 +46,7 @@ portfolio:
     live_demo: false
 
 website:
-  development_status: "active"
+  development_status: "paused"
   completed_phases: 8
   planned_phases: 10
   indexing_enabled: false
@@ -66,8 +66,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "contact_sitewide_qa"
-  summary: "Industries overview and both industry pages are refined and hardened; next run Chat 5 for Contact plus full-site consistency QA on dev."
+  type: "business_strategy"
+  summary: "The five-chat website refinement sequence is complete. Stop nonessential page polishing and choose the next deliberate commercial or launch decision."
 
 guardrails:
   modify_main_without_explicit_approval: false

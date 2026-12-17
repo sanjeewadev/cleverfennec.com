@@ -13,6 +13,7 @@
   line-height: 1.2;
   white-space: normal;
   max-width: 100%;
+  overflow-wrap: anywhere;
   transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 

@@ -68,7 +68,7 @@ export function PageCallout({
         <h2 id="page-callout">{title}</h2>
         <p>{description}</p>
       </div>
-      <ButtonLink href={routes.contact}>Start a project</ButtonLink>
+      <ButtonLink href={routes.contact}>Discuss your project</ButtonLink>
     </section>
   );
 }

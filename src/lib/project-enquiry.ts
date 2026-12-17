@@ -1,7 +1,7 @@
 // Browser-only draft construction. No submission, persistence or network calls.
 export const enquiryServices = [
   "Website design & development",
-  "Redesign & improvements",
+  "Website redesign & improvements",
   "Website care",
   "Not sure yet",
 ] as const;

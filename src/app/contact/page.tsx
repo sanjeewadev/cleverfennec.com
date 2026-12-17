@@ -26,7 +26,7 @@ export default function ContactPage() {
           <div className={styles.formHeader}>
             <p className="eyebrow">01 / Project enquiry</p>
             <h2 id="project-brief-title">A few details to get started.</h2>
-            <p>Not sure of the exact scope yet? That&apos;s fine. Give us an idea of what you&apos;re looking for and prepare an email to the studio.</p>
+            <p>Not sure of the exact scope yet? That&apos;s fine. Add what you know and this page will prepare an email draft on your device. Nothing is submitted through the website.</p>
           </div>
           <ProjectEnquiryForm email={contactEmail} contactHref={contactHref} fallbackHref={enquiryHref} />
         </section>
@@ -34,7 +34,7 @@ export default function ContactPage() {
           <section className={styles.direct} aria-labelledby="direct-title">
             <div className={styles.directTop}><p className="eyebrow">02 / Direct contact</p><span className={styles.mark} aria-hidden="true"><BrandMark /></span></div>
             <h2 id="direct-title">Prefer email?</h2>
-            <p>For project enquiries, collaborations or a simple hello, you can contact the studio directly.</p>
+            <p>For a project enquiry or a direct question, you can email the studio without using the draft builder.</p>
             <a className={styles.email} href={contactHref}>{contactEmail}<Arrow diagonal /></a>
             <div className={styles.founder}>
               <strong>Sanjeewa Vipula Kumara</strong>
@@ -44,7 +44,7 @@ export default function ContactPage() {
           </section>
           <section className={styles.next} aria-labelledby="next-title">
             <p className="eyebrow">03 / What happens next</p>
-            <h2 id="next-title">No pressure. Just a conversation.</h2>
+            <h2 id="next-title">A clear next step, if it fits.</h2>
             <ol>
               {nextSteps.map((step, index) => (
                 <li key={step.title}>

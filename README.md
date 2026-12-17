@@ -1,6 +1,6 @@
 # Clever Fennec Studio
 
-Independent digital studio website. Built with Next.js App Router, React and TypeScript.
+Independent digital & technology studio website, currently focused on website services. Built with Next.js App Router, React and TypeScript.
 
 ## Development
 
@@ -204,7 +204,9 @@ consistent across the homepage, footer and contact page.
 The Contact page has a responsive project brief form with name, email, optional
 business/current website, service, optional timeline and a project description.
 Native validation and trimmed-text checks protect against incomplete drafts.
-The browser prepares an encoded email draft with a fixed subject. Visitors can
+The primary action is explicitly labelled “Prepare email draft” so visitors are
+not led to believe the website submits the form. The browser prepares an encoded
+email draft with a fixed subject. Visitors can
 review the details, open their email app or copy the message into webmail. The
 homepage contact CTA links to this page; direct email links remain available.
 The draft builder has a no-JavaScript email fallback. It does not submit or store

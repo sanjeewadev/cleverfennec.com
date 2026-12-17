@@ -14,7 +14,7 @@ export const industryPath = (slug: string) => `${routes.industries}/${slug}`;
 export const site = {
   name: "Clever Fennec Studio",
   description:
-    "Clever Fennec Studio is an independent digital studio in Sri Lanka, offering website design, development, redesign and ongoing website care for businesses.",
+    "Clever Fennec Studio is an independent digital & technology studio in Sri Lanka, currently focused on website design, development, improvements and ongoing website care for businesses.",
   navigation: [
     { label: "Work", href: routes.work },
     { label: "Services", href: routes.services },

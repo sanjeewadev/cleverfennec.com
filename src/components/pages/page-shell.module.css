@@ -106,3 +106,14 @@
   gap: 1.5rem;
   justify-items: start;
 }
+
+
+.introAside,
+.callout > div {
+  min-width: 0;
+}
+
+.introAside :global(a),
+.callout :global(a) {
+  overflow-wrap: anywhere;
+}

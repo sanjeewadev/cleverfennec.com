@@ -14,7 +14,7 @@ export function Footer() {
             <Link href="/" className={styles.wordmark} aria-label={site.name + " — Home"}>
               <BrandLogo />
             </Link>
-            <p>Independent digital studio for businesses that want a better website.</p>
+            <p>Independent digital &amp; technology studio, currently focused on thoughtful website work.</p>
           </div>
           <nav aria-label="Footer navigation" className={styles.navigation}>
             <p className="eyebrow">Explore</p>

@@ -21,7 +21,7 @@ export function Hero() {
           clear, responsive and shaped around what customers need to do next.
         </p>
         <div className={styles.actions}>
-          <ButtonLink href={routes.contact}>Start a project</ButtonLink>
+          <ButtonLink href={routes.contact}>Discuss your project</ButtonLink>
           <Link className={styles.workLink} href={routes.work}>
             View our work <Arrow />
           </Link>

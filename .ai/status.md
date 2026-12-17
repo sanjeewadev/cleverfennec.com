@@ -5,9 +5,9 @@
 
 ## Executive summary
 
-Clever Fennec Studio has a developed brand and launch-near marketing website, but the commercial model is not yet validated.
+Clever Fennec Studio has a developed brand and a launch-near marketing website, but the commercial model is not yet validated.
 
-Homepage, Services, About, Work, both case studies, Industries overview and both industry pages have now completed their owner-authorized premium refinement/hardening passes.
+The owner-authorized five-chat refinement sequence is now complete. Homepage, Services, About, Work, both case studies, Industries, both industry pages and Contact have all received their intended premium polish and hardening passes.
 
 ## AI memory
 
@@ -22,43 +22,46 @@ The repository-owned memory system remains complete and should continue to be ma
 - About premium refinement: complete.
 - Work + Terrain/Forma case-study premium refinement: complete.
 - Industries + Landscaping/Dental premium refinement: complete.
+- Contact + site-wide consistency QA: complete.
 
-Further changes to those pages should be driven by a concrete usability, commercial or launch reason.
+Further page changes should be driven by a concrete usability, commercial or launch reason rather than aesthetic iteration alone.
 
-## Industries + industry pages premium refinement
+## Contact + site-wide consistency QA
 
 **Status:** complete.
 
-Chat 3:
-- preserved Landscaping/Outdoor and Dental/Healthcare as current focus areas rather than permanent niche restrictions,
-- reframed the overview as two current markets with different website jobs to do,
-- reduced overview/detail duplication,
-- kept Terrain and Forma as visible independent-concept proof,
-- standardized CTAs to “Discuss your project,”
-- aligned starting points with Build / Improve,
-- differentiated Landscaping around project proof, service/coverage clarity and estimate enquiries,
-- differentiated Dental around practice introduction, approved public information and appropriate contact/booking pathways,
-- preserved healthcare guardrails around medical advice, live booking and patient data.
-
-Chat 4:
-- reviewed the overview and shared detail-page responsive structure,
-- added explicit FAQ keyboard focus treatment,
-- improved narrow-screen FAQ alignment and disclosure positioning,
-- hardened long-text wrapping for priorities, captions, examples and actions,
-- constrained the concept preview sensibly on tablet widths,
-- added an explicit accessible label to the industry concept case-study link,
-- removed unused duplicate overview descriptions from the industry-details data model,
-- tightened the healthcare-neutral phrase from “approved booking service” to “approved booking pathway,”
-- kept the Chat 3 layout, sector positioning and two-industry focus unchanged.
+Chat 5:
+- clarified the Contact form so visitors understand that it prepares an email draft locally and does not submit anything through the website,
+- changed the form action from “Prepare enquiry” to “Prepare email draft,”
+- changed the prepared-draft action to “Open in email app,”
+- tightened the Contact direct-email and “what happens next” copy,
+- improved smallest-screen Contact and draft-action layouts,
+- verified the current public email source remains centralized at `contact@cleverfennec.com`,
+- standardized the homepage primary CTA and shared PageCallout CTA to “Discuss your project,” while retaining the concise header navigation CTA “Let’s talk,”
+- standardized the enquiry service option to “Website redesign & improvements,”
+- aligned the global site description and default metadata with the broader “independent digital & technology studio” identity while keeping the current website focus explicit,
+- updated the footer studio description to match that broader identity,
+- added shared long-text overflow protection for CTA controls and shared page-shell links,
+- preserved the existing navigation structure, footer structure and no-backend contact architecture,
+- did not start SEO/privacy/deployment work from phases 9–10.
 
 ## Website
 
-**Status:** active only for the final explicitly authorized refinement chat; the broader launch roadmap remains paused after phase 8 of 10.
+**Status:** paused after phase 8 of 10, with the authorized visual/content refinement cycle complete.
 
-Still planned in the refinement sequence:
-1. Contact + site-wide consistency QA — Chat 5.
+Current public routes:
+- `/`
+- `/services`
+- `/work`
+- `/work/terrain-outdoor-co`
+- `/work/forma-dental-studio`
+- `/industries`
+- `/industries/landscaping`
+- `/industries/dental`
+- `/about`
+- `/contact`
 
-Still pending in the separate launch roadmap if/when intentionally resumed:
+Still pending only if intentionally resumed:
 - final SEO/launch metadata work,
 - privacy page,
 - sitemap/robots/social metadata,
@@ -74,6 +77,8 @@ The current commercial offer remains:
 - website redesign & improvements,
 - website care.
 
+Clever Fennec remains a broader independent digital & technology studio identity. The current public focus is websites.
+
 Current industry experiments remain:
 - landscaping and outdoor services,
 - dental and healthcare practices.
@@ -86,6 +91,8 @@ Terrain Outdoor Co. and Forma Dental Studio remain self-initiated independent co
 
 Canonical public studio email: `contact@cleverfennec.com`
 
+The Contact experience remains browser-side email-draft preparation only. There is no contact backend, database or automatic submission.
+
 ## Current priority
 
-Run Chat 5: final Contact polish plus full-site navigation/footer/email/CTA/responsive/accessibility consistency QA on `dev`. Do not expand this into launch phases 9–10 unless explicitly requested.
+Return to the next deliberate commercial or launch decision. Do not continue polishing the current pages without a concrete reason, and do not begin phases 9–10 automatically.

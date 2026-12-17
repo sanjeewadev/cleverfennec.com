@@ -123,8 +123,8 @@ export function ProjectEnquiryForm({ email, contactHref, fallbackHref }: {
             <p id="enquiry-message-note" className={styles.hint}>15–1,000 characters. Please do not include passwords, payment details or confidential information.</p>
           </div>
           <div className={styles.prepare}>
-            <button className={styles.primary} type="submit">Prepare enquiry <Arrow diagonal /></button>
-            <p id="enquiry-note" className={styles.hint}>This prepares a draft on your device. Nothing is sent or stored by the form. You can review and send it using your email app.</p>
+            <button className={styles.primary} type="submit">Prepare email draft <Arrow diagonal /></button>
+            <p id="enquiry-note" className={styles.hint}>This prepares an email draft on your device. Nothing is submitted, sent or stored by the website. You review and send it using your email app.</p>
           </div>
         </fieldset>
       </form>
@@ -143,7 +143,7 @@ export function ProjectEnquiryForm({ email, contactHref, fallbackHref }: {
             <textarea id="enquiry-draft" ref={previewText} value={draft.body.replace(/\r\n/g, "\n")} readOnly rows={10} />
           </div>
           <div className={styles.actions}>
-            <a className={styles.primary} href={draft.href}>Open email draft <Arrow diagonal /></a>
+            <a className={styles.primary} href={draft.href}>Open in email app <Arrow diagonal /></a>
             <button className={styles.secondary} type="button" onClick={copyDraft}>Copy message</button>
           </div>
           <p className={styles.hint}>No email app? Copy the message into your usual webmail. Edit the fields above to prepare another draft.</p>
