@@ -150,11 +150,10 @@ The About page presents the studio as an independent, founder-led business with
 a personal introduction from Sanjeewa Vipula Kumara, the current website-service
 focus, design principles, collaboration expectations, the existing four-stage
 process, links to the concept portfolio and services, and a project enquiry CTA.
-The founder section now uses Sanjeewa's real portrait already hosted on his
-personal portfolio, `sanjeewa.dev`, and includes a subtle link to that separate
-personal/professional site. The portrait is allowed through the Next Image remote
-pattern for `sanjeewa.dev/_astro/**`; keep that asset URL stable or localize it
-before a future portfolio rebuild. No client counts, testimonials, team-size
+The founder section now uses Sanjeewa's real portrait stored locally at
+`public/images/founder/sanjeewa-vipula-kumara.webp` and includes a subtle link
+to the separate personal/professional portfolio at `sanjeewa.dev`. The About
+page therefore does not depend on the personal portfolio for its founder image. No client counts, testimonials, team-size
 claims or additional services were introduced.
 
 ## Brand artwork

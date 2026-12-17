@@ -27,7 +27,7 @@ The two-chat Services refinement is finished. Further Services changes should be
 This is a focused two-chat refinement of the existing About page, not a personal-portfolio redesign.
 
 1. **Chat 1 — completed:** replaced the decorative founder panel with a real portrait, tightened founder messaging, added a subtle `sanjeewa.dev` link and made `contact@cleverfennec.com` the canonical studio email.
-2. **Chat 2 — planned:** portrait loading/crop QA, responsive/accessibility/link checks, verify the old email is absent from current public behavior, final hardening and cleanup.
+2. **Chat 2 — planned:** local portrait crop/loading QA, responsive/accessibility/link checks, verify the old email is absent from current public behavior, final hardening and cleanup.
 
 Guardrails:
 - preserve the existing About page architecture,

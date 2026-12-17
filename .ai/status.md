@@ -37,7 +37,7 @@ Chat 1 changes:
 - updated project documentation and durable memory so the old `hello@sanjeewa.dev` address is no longer treated as current,
 - added no new services, team claims, credentials or fabricated proof.
 
-The founder portrait currently uses the matching image already hosted on `sanjeewa.dev`. Because that site may later be simplified, keep the current portrait URL stable or localize the image before changing/removing that asset.
+The founder portrait is stored locally at `public/images/founder/sanjeewa-vipula-kumara.webp`. The About page does not depend on `sanjeewa.dev` for the image; the personal portfolio is linked only as supporting founder context.
 
 ## Website
 

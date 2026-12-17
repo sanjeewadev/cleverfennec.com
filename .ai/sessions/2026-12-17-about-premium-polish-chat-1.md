@@ -18,7 +18,7 @@ Refine the existing About page so the founder-led studio feels more personal and
 
 ## Implementation note
 
-The selected portrait matches the owner-provided clean portrait and is currently served from the existing `sanjeewa.dev` Astro asset URL. If the personal portfolio is rebuilt and that hashed asset is removed, preserve the URL or localize the portrait in Clever Fennec first.
+The selected owner-provided clean portrait is stored locally in Clever Fennec at `public/images/founder/sanjeewa-vipula-kumara.webp`. This avoids coupling the About page to the separate `sanjeewa.dev` portfolio.
 
 ## Scope of this chat
 

@@ -12,7 +12,7 @@ import styles from "./about.module.css";
 const description = "Meet Clever Fennec Studio, an independent, founder-led digital studio in Sri Lanka. Thoughtful website work, direct collaboration and a practical approach.";
 
 const founderPortfolioUrl = "https://sanjeewa.dev";
-const founderPortraitUrl = "https://sanjeewa.dev/_astro/sanjeewa-vipula-kumara-freelance-web-developer.Du81Jlec.webp";
+const founderPortraitUrl = "/images/founder/sanjeewa-vipula-kumara.webp";
 
 export const metadata = pageMetadata("About the Studio", description);
 
