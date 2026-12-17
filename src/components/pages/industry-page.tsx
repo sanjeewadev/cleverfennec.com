@@ -18,33 +18,50 @@ export function IndustryPage({ industry }: { industry: Industry }) {
       title={landing.headline}
       description={landing.introduction}
       parents={[{ label: "Industries", href: routes.industries }]}
-      introActions={<ButtonLink href={routes.contact}>Discuss your website</ButtonLink>}
+      introActions={<ButtonLink href={routes.contact}>Discuss your project</ButtonLink>}
     >
-      <div className={styles.audience}>
-        <p className="eyebrow">For businesses such as</p>
+      <section className={styles.audience} aria-labelledby="industry-audience">
+        <p id="industry-audience" className="eyebrow">Relevant businesses</p>
         <ul>{landing.audience.map((item) => <li key={item}>{item}</li>)}</ul>
-      </div>
+      </section>
 
       <section className={`${styles.concept} ${styles[project.tone]}`} aria-labelledby="industry-example">
         <div className={styles.conceptCopy}>
-          <p className="eyebrow">An example in practice</p>
+          <p className="eyebrow">Independent concept / Example</p>
           <h2 id="industry-example">{landing.exampleHeading}</h2>
           <p>{landing.exampleText}</p>
-          <Link className={styles.textLink} href={projectPath(project.id)}>Explore the case study <Arrow diagonal /></Link>
+          <Link className={styles.textLink} href={projectPath(project.id)}>
+            Explore the case study <Arrow diagonal />
+          </Link>
         </div>
+
         <figure className={styles.conceptFigure}>
-          <Image src={project.image} alt={project.imageAlt} width={1200} height={750}
-            sizes="(max-width: 850px) 85vw, (max-width: 1440px) 52vw, 730px"
-            className={styles.preview} />
-          <figcaption><strong>{project.name}</strong><span>Independent concept · Not client work</span></figcaption>
+          <div className={styles.previewFrame}>
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              width={1200}
+              height={750}
+              sizes="(max-width: 850px) 85vw, (max-width: 1440px) 52vw, 730px"
+              className={styles.preview}
+            />
+          </div>
+          <figcaption>
+            <strong>{project.name}</strong>
+            <span>Independent concept · Not client work</span>
+          </figcaption>
         </figure>
       </section>
 
       <section className={styles.features} aria-labelledby="industry-features">
         <div className={styles.heading}>
-          <div><p className="eyebrow">What your website can support</p><h2 id="industry-features">{landing.featureHeading}</h2></div>
+          <div>
+            <p className="eyebrow">Website priorities</p>
+            <h2 id="industry-features">{landing.featureHeading}</h2>
+          </div>
           <p>{landing.featureIntro}</p>
         </div>
+
         <ol className={styles.featureList}>
           {landing.features.map((feature, index) => (
             <li key={feature.title}>
@@ -55,18 +72,28 @@ export function IndustryPage({ industry }: { industry: Industry }) {
             </li>
           ))}
         </ol>
-        <p className={styles.scope}>The right features depend on your business, content and agreed project scope.</p>
+
+        <p className={styles.scope}>
+          The right mix depends on your business, content, existing systems and agreed project scope.
+        </p>
       </section>
 
       <section className={styles.journey} aria-labelledby="industry-journey">
         <div className={styles.heading}>
-          <div><p className="eyebrow">A visitor&apos;s journey</p><h2 id="industry-journey">{landing.journeyHeading}</h2></div>
+          <div>
+            <p className="eyebrow">How visitors move</p>
+            <h2 id="industry-journey">{landing.journeyHeading}</h2>
+          </div>
           <p>{landing.journeyIntro}</p>
         </div>
+
         <ol className={styles.journeyList}>
           {landing.journey.map((step, index) => (
             <li key={step.title}>
-              <div className={styles.journeyNumber}><span>0{index + 1}</span>{index < landing.journey.length - 1 && <Arrow />}</div>
+              <div className={styles.journeyNumber}>
+                <span>0{index + 1}</span>
+                {index < landing.journey.length - 1 && <Arrow />}
+              </div>
               <h3>{step.title}</h3>
               <p>{step.description}</p>
             </li>
@@ -74,31 +101,41 @@ export function IndustryPage({ industry }: { industry: Industry }) {
         </ol>
       </section>
 
-      <section aria-labelledby="industry-start">
+      <section className={styles.startingPoint} aria-labelledby="industry-start">
         <div className={styles.heading}>
-          <div><p className="eyebrow">The right starting point</p><h2 id="industry-start">Start where you are.</h2></div>
-          <Link className={styles.textLink} href={routes.services}>Explore our services <Arrow /></Link>
+          <div>
+            <p className="eyebrow">The right starting point</p>
+            <h2 id="industry-start">Start where you are.</h2>
+          </div>
+          <Link className={styles.textLink} href={routes.services}>Explore all services <Arrow /></Link>
         </div>
+
         <div className={styles.pathways}>
           <article>
-            <p className="eyebrow">01 / New website</p>
-            <h3>Build from the ground up.</h3>
+            <p className="eyebrow">01 / Build</p>
+            <h3>Build something new.</h3>
             <p>{landing.newSite}</p>
           </article>
           <article>
-            <p className="eyebrow">02 / Existing website</p>
-            <h3>Improve what you have.</h3>
+            <p className="eyebrow">02 / Improve</p>
+            <h3>Make the current site work better.</h3>
             <p>{landing.redesign}</p>
           </article>
         </div>
       </section>
 
       <section className={styles.faq} aria-labelledby="industry-questions">
-        <div><p className="eyebrow">Before we get started</p><h2 id="industry-questions">A few common questions.</h2></div>
+        <div>
+          <p className="eyebrow">Before we get started</p>
+          <h2 id="industry-questions">A few practical questions.</h2>
+        </div>
         <div className={styles.questions}>
           {landing.questions.map((item) => (
             <details key={item.question}>
-              <summary>{item.question}<span className={styles.disclosure} aria-hidden="true" /></summary>
+              <summary>
+                {item.question}
+                <span className={styles.disclosure} aria-hidden="true" />
+              </summary>
               <p>{item.answer}</p>
             </details>
           ))}
@@ -106,13 +143,26 @@ export function IndustryPage({ industry }: { industry: Industry }) {
       </section>
 
       <section className={styles.enquiry} aria-labelledby="industry-contact">
-        <p className="eyebrow">Let&apos;s work together</p>
+        <div className={styles.enquiryTop}>
+          <p className="eyebrow">Start a conversation</p>
+          <span>{industry.name}</span>
+        </div>
         <div className={styles.enquiryBody}>
           <h2 id="industry-contact">{landing.contactHeading}</h2>
-          <div><p>{landing.contactText}</p><Link href={routes.contact} className={styles.enquiryButton}>Start a conversation <Arrow diagonal /></Link></div>
+          <div>
+            <p>{landing.contactText}</p>
+            <Link href={routes.contact} className={styles.enquiryButton}>
+              Discuss your project <Arrow diagonal />
+            </Link>
+          </div>
         </div>
       </section>
-      <div className={styles.back}><Link className={styles.textLink} href={routes.industries}>Back to all industries <Arrow /></Link></div>
+
+      <div className={styles.back}>
+        <Link className={styles.textLink} href={routes.industries}>
+          Back to all industries <Arrow />
+        </Link>
+      </div>
     </PageShell>
   );
 }

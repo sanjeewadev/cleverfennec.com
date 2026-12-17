@@ -8,14 +8,14 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { routes } from "@/lib/site";
 import styles from "./industries.module.css";
 
-const description = "Website design starts with the needs of your business and the people you serve. Explore our current focus on outdoor services and dental practices, with room for different businesses.";
+const description = "Explore Clever Fennec Studio's current industry focus: landscaping and outdoor services, plus dental and healthcare practices. Different businesses need different website priorities.";
 
 export const metadata = pageMetadata("Industries", description);
 
 const principles = [
-  { title: "What do people need to know?", description: "Make the most useful information easy to find, whether that is a service, a project, a location or what to expect." },
-  { title: "What should visitors do next?", description: "Design the route to an enquiry, a call or an approved booking service around the way your business works." },
-  { title: "What needs to stay current?", description: "Plan the pages and content that will need updating so the website remains useful as your business changes." },
+  { title: "What do people need to know?", description: "Make the most useful information easy to find, whether that is a service, project, location or what to expect." },
+  { title: "What should visitors do next?", description: "Design the route to an enquiry, call or approved booking service around the way the business actually works." },
+  { title: "What needs to stay current?", description: "Plan the pages and content that will change so the website stays useful after launch." },
 ] as const;
 
 export default function IndustriesPage() {
@@ -25,24 +25,37 @@ export default function IndustriesPage() {
         <div className={styles.focusHeader}>
           <div>
             <p className="eyebrow">Current focus / {String(industries.length).padStart(2, "0")}</p>
-            <h2 id="industry-focus">Start with your industry<span>.</span></h2>
+            <h2 id="industry-focus">Two industries. Different jobs to do<span>.</span></h2>
           </div>
-          <p>These are the first industries we&apos;re exploring through independent website concepts. Each has its own priorities, audiences and ways of working.</p>
+          <p>
+            These are the first markets we&apos;re exploring through independent website concepts.
+            They are useful starting points—not limits on who Clever Fennec can work with.
+          </p>
         </div>
+
         <div className={styles.grid}>
-          {industries.map((industry, index) => <IndustryOverviewCard key={industry.slug} industry={industry} index={index} />)}
+          {industries.map((industry, index) => (
+            <IndustryOverviewCard key={industry.slug} industry={industry} index={index} />
+          ))}
         </div>
-        <p className={styles.note}>The examples are self-initiated studio concepts, not commissioned client projects.</p>
+
+        <p className={styles.note}>
+          The examples are self-initiated studio concepts, not commissioned client projects.
+        </p>
       </section>
 
       <section className={styles.principles} aria-labelledby="industry-principles">
         <div className={styles.principlesHeader}>
           <div>
             <p className="eyebrow">The approach behind the work</p>
-            <h2 id="industry-principles">A website that fits the way you work<span>.</span></h2>
+            <h2 id="industry-principles">Start with the business, not a template<span>.</span></h2>
           </div>
-          <p>Different businesses need different websites. These three questions are a starting point for planning the right design and functionality.</p>
+          <p>
+            Industry context matters, but the goal is not to force every business into the same pattern.
+            These three questions help shape the right information, interactions and ongoing care.
+          </p>
         </div>
+
         <ol className={styles.questions}>
           {principles.map((principle, index) => (
             <li key={principle.title}>
@@ -52,6 +65,7 @@ export default function IndustriesPage() {
             </li>
           ))}
         </ol>
+
         <Link href={routes.services} className={styles.lightLink}>Explore our services <Arrow /></Link>
       </section>
 
@@ -63,9 +77,11 @@ export default function IndustriesPage() {
         <div className={styles.contactBody}>
           <div>
             <h2 id="industry-contact">In a different industry?</h2>
-            <p>You don&apos;t have to fit into either category. Tell us about your business, what you need and where your website could be more useful.</p>
+            <p>
+              You do not need to fit either category. Tell us what your business does, what customers need from the website and where the current experience falls short.
+            </p>
           </div>
-          <ButtonLink href={routes.contact}>Let&apos;s discuss your business</ButtonLink>
+          <ButtonLink href={routes.contact}>Discuss your project</ButtonLink>
         </div>
       </section>
     </PageShell>

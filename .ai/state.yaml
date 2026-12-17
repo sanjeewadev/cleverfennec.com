@@ -66,8 +66,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "industries_polish"
-  summary: "Work and both case studies are refined and hardened; next run the premium-polish pass for the Industries overview and both industry pages on dev."
+  type: "industries_qa"
+  summary: "Run Chat 4 QA/hardening for the Industries overview plus Landscaping and Dental pages on dev; preserve the two-industry current-focus framing."
 
 guardrails:
   modify_main_without_explicit_approval: false

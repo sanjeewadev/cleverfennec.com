@@ -8,20 +8,21 @@ type IndustryOverview = {
 
 export const industryDetails = {
   landscaping: {
-    audience: "Landscape designers, garden and hardscape contractors, pool maintenance and outdoor living businesses.",
+    audience: "Landscape designers, hardscape contractors, outdoor-living teams, pool services and property-care businesses.",
     needs: [
-      { title: "Show the quality of your work", description: "Give project imagery, service examples and completed spaces room to speak for themselves." },
-      { title: "Explain what you offer", description: "Organise services and coverage so potential customers can quickly see whether you are a fit." },
-      { title: "Make estimates easier to request", description: "Give visitors a straightforward way to describe their property and what they need." },
+      { title: "Show the quality of the work", description: "Use authentic project proof to establish the kind of spaces and services the business delivers." },
+      { title: "Explain services and coverage", description: "Make it easy to understand what the business does and where it works." },
+      { title: "Make estimates easier to request", description: "Give visitors a practical route to share enough context for the next conversation." },
     ],
     action: "Explore outdoor services",
   },
+
   dental: {
-    audience: "Independent dental studios, dental clinics and other healthcare practices with informational website needs.",
+    audience: "Independent dental practices, clinics and other healthcare practices with public-information website needs.",
     needs: [
-      { title: "Introduce the practice", description: "Present the team, environment and approach to care in a clear, welcoming way." },
-      { title: "Organise treatment information", description: "Help visitors find services, first-visit guidance and practical practice information." },
-      { title: "Guide the next step", description: "Make contact and appointment information easy to find; agree on appropriate booking integrations when needed." },
+      { title: "Introduce the practice", description: "Present the people, place and approach clearly using approved information." },
+      { title: "Organise useful information", description: "Structure treatments, first-visit guidance and practical details around visitor questions." },
+      { title: "Guide the appropriate next step", description: "Make contact and approved booking routes easy to find without overpromising functionality." },
     ],
     action: "Explore dental & healthcare",
   },

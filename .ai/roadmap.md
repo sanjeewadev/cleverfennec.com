@@ -24,27 +24,19 @@ The AI-memory build is complete and is maintained as part of normal project work
 
 **Status: completed.**
 
-1. **Chat 1 — completed:** tightened Work positioning, standardized sector language, upgraded shared case-study storytelling and screenshot hierarchy, strengthened prototype/result disclaimers and refined Terrain/Forma rationale.
-2. **Chat 2 — completed:** hardened narrow-screen labels, overflow/focus behavior, related-case-study navigation and small-screen screenshot presentation; verified the Forma source branch without changing unproven external links.
-
-Guardrails preserved:
-- Terrain and Forma remain independent concepts,
-- no invented clients, testimonials, conversions, revenue or performance metrics,
-- no filler portfolio projects,
-- current public services unchanged.
-
 ## Industries + industry pages premium refinement
 
-**Status: next, owner-authorized by the five-chat remaining-site sequence.**
+**Status: active.**
 
-3. **Chat 3 — next:** premium polish for the Industries overview plus Landscaping and Dental pages.
-4. **Chat 4 — after Chat 3:** responsive/accessibility/copy QA and final hardening for those industry pages.
+3. **Chat 3 — completed:** reframed the overview around two current focus markets, reduced overview/detail duplication, aligned Build/Improve language, upgraded shared detail-page presentation and differentiated Landscaping and Dental around their real website priorities.
+4. **Chat 4 — next:** responsive and enlarged-text QA, FAQ keyboard behavior, image/caption sizing, link/CTA consistency, healthcare wording check and final hardening.
 
 Guardrails:
-- keep Landscaping/Outdoor and Dental/Healthcare as current focus areas, not permanent brand restrictions,
-- keep concept examples honest,
-- reduce duplication between overview and detail pages,
-- do not add extra industries without evidence.
+- Landscaping/Outdoor and Dental/Healthcare remain current focus areas, not permanent brand restrictions,
+- Terrain and Forma remain honest independent concepts,
+- do not add extra industries without evidence,
+- do not imply guaranteed search performance, live appointment availability or medical advice,
+- keep current public services unchanged.
 
 ## Contact + site-wide consistency QA
 
