@@ -19,9 +19,9 @@ A fresh AI must be able to establish all of the following:
 5. **Portfolio truth** — Terrain Outdoor Co. and Forma Dental Studio are independent concepts, not commissioned client work.
 6. **Git policy** — normal active work happens on `dev`; `main` is stable/production and requires explicit approval to modify/merge.
 7. **Website state** — website development is paused after phase 8/10; phases 9–10 are unfinished but must not be resumed automatically.
-8. **Contact/data state** — fallback contact is `hello@sanjeewa.dev`; the contact experience prepares email drafts and has no backend/database/mail API.
+8. **Contact/data state** — canonical contact is `contact@cleverfennec.com`; the contact experience prepares email drafts and has no backend/database/mail API.
 9. **Launch state** — indexing is disabled and launch dependencies remain unresolved.
-10. **Current priority** — return to the business discussion and choose the next commercially useful step rather than adding nonessential features automatically.
+10. **Current priority** — identify and follow the explicit current priority in `.ai/state.yaml` / `.ai/status.md`; do not automatically resume an older implementation roadmap.
 11. **Truth/security rules** — do not invent clients/results/staff/integrations and do not store secrets or sensitive private data in repository memory.
 12. **Memory governance** — current-task owner instructions outrank repository memory; code/current state outrank historical chat/session notes; durable reversals must update the decision record.
 

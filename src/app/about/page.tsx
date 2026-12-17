@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { PageShell } from "@/components/pages/page-shell";
 import { Arrow } from "@/components/ui/arrow";
@@ -8,7 +9,10 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { routes } from "@/lib/site";
 import styles from "./about.module.css";
 
-const description = "Meet Clever Fennec Studio, an independent, founder-led digital studio in Sri Lanka. Website design, development and care with a straightforward, personal approach.";
+const description = "Meet Clever Fennec Studio, an independent, founder-led digital studio in Sri Lanka. Thoughtful website work, direct collaboration and a practical approach.";
+
+const founderPortfolioUrl = "https://sanjeewa.dev";
+const founderPortraitUrl = "https://sanjeewa.dev/_astro/sanjeewa-vipula-kumara-freelance-web-developer.Du81Jlec.webp";
 
 export const metadata = pageMetadata("About the Studio", description);
 
@@ -38,7 +42,7 @@ export default function AboutPage() {
     <PageShell
       label="About"
       title="Independent by design"
-      description="Clever Fennec Studio is an independent digital studio based in Sri Lanka, working with businesses internationally. A personal approach to building better websites."
+      description="Clever Fennec Studio is an independent, founder-led digital studio in Sri Lanka, working with businesses internationally. Today, the focus is thoughtful website work and direct collaboration."
       introActions={<ButtonLink href={routes.work} variant="secondary">Explore our work</ButtonLink>}
     >
       <section className={styles.founder} aria-labelledby="founder-name">
@@ -47,29 +51,39 @@ export default function AboutPage() {
           <h2 id="founder-name">Hi, I&apos;m Sanjeewa<span className={styles.period}>.</span></h2>
           <p className={styles.lead}>I bring design and software development together to build websites that fit the business behind them.</p>
           <div className={styles.story}>
-            <p>I started Clever Fennec Studio as an independent space for thoughtful digital work. I believe small businesses deserve a website that communicates what makes them different, not simply another off-the-shelf design.</p>
-            <p>My focus today is website design, development, improvements and care. As the studio grows, I want to explore other practical digital solutions where they genuinely make sense.</p>
-            <p>For now, that means keeping the work focused, staying close to the details and being clear about what I can deliver.</p>
+            <p>I started Clever Fennec Studio as an independent place for thoughtful digital work. My background sits between design and software development, so I care about both how a website communicates and how well it is built.</p>
+            <p>Today, the studio focuses on website design, development, improvements and care. I keep the work practical: understand the business, make clear decisions and build what is genuinely useful.</p>
+            <p>As Clever Fennec grows, it can evolve into other digital and technology work when real customer problems justify it. The current offer stays deliberately focused on websites.</p>
           </div>
-          <div className={styles.signature}>
-            <span className={styles.signatureMark} aria-hidden="true"><BrandMark /></span>
-            <div>
-              <strong>Sanjeewa Vipula Kumara</strong>
-              <span>Founder &amp; developer</span>
+          <div className={styles.founderMeta}>
+            <div className={styles.signature}>
+              <span className={styles.signatureMark} aria-hidden="true"><BrandMark /></span>
+              <div>
+                <strong>Sanjeewa Vipula Kumara</strong>
+                <span>Founder &amp; developer</span>
+              </div>
             </div>
+            <a className={styles.portfolioLink} href={founderPortfolioUrl} target="_blank" rel="noreferrer">
+              <span>Personal portfolio</span>
+              <strong>sanjeewa.dev</strong>
+              <Arrow diagonal />
+            </a>
           </div>
         </div>
-        <div className={styles.identity} aria-hidden="true">
-          <div className={styles.identityTop}><span>CF / Studio identity</span><span>01</span></div>
-          <div className={styles.emblem}>
-            <span className={styles.orbit} />
-            <span className={styles.mark}><BrandMark /></span>
-          </div>
-          <div className={styles.identityBottom}>
-            <span>Clever by<br />nature.</span>
-            <small>Independent<br />digital studio</small>
-          </div>
-        </div>
+
+        <figure className={styles.portrait}>
+          <Image
+            className={styles.portraitImage}
+            src={founderPortraitUrl}
+            alt="Sanjeewa Vipula Kumara, founder of Clever Fennec Studio"
+            fill
+            sizes="(max-width: 900px) 100vw, 38vw"
+          />
+          <figcaption className={styles.portraitCaption}>
+            <span>Founder / Clever Fennec Studio</span>
+            <span>Sri Lanka</span>
+          </figcaption>
+        </figure>
       </section>
 
       <section className={styles.principles} aria-labelledby="principles-title">

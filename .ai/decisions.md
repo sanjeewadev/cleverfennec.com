@@ -69,3 +69,20 @@ Store durable AI project context in `AGENTS.md` and `.ai/`. Committed project kn
 **Decision:** Treat `.ai/fresh-session-test.md` as the acceptance contract for major memory-system changes.  
 **Reason:** Schema and hash checks cannot prove that a new AI will form the correct business and project mental model.  
 **Implication:** Re-run the source-restricted reconstruction audit when the memory structure changes materially or onboarding becomes ambiguous.
+
+
+## D-015 — Dedicated Clever Fennec contact address is canonical
+
+**Status:** active  
+**Date:** 2026-12-17  
+**Decision:** Use `contact@cleverfennec.com` as the canonical public studio email.  
+**Reason:** Clever Fennec now has its own verified business contact identity; the founder's personal `sanjeewa.dev` email should no longer represent the studio.  
+**Implication:** Footer, contact page, enquiry drafts and future launch configuration should resolve to `contact@cleverfennec.com` unless intentionally overridden with another verified studio inbox.
+
+## D-016 — About page should show the real founder
+
+**Status:** active  
+**Date:** 2026-12-17  
+**Decision:** Use an authentic founder portrait on the About page and link subtly to `sanjeewa.dev` for personal/professional context.  
+**Reason:** The About page should build trust by introducing the person behind the founder-led studio rather than repeating another brand-art panel.  
+**Implication:** Keep the portrait factual and restrained; do not turn the About page into a duplicate personal portfolio.

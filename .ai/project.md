@@ -43,7 +43,7 @@ They are not commissioned client projects. Never imply otherwise or invent comme
 
 ## Relationship to the founder's personal site
 
-`sanjeewa.dev` is the founder's personal career/professional identity. Clever Fennec Studio is the commercial business identity. They may cross-link but should not become duplicate sites.
+`sanjeewa.dev` is the founder's personal career/professional identity. Clever Fennec Studio is the commercial business identity. The About page may link to the personal portfolio as supporting founder context, but the two sites should not become duplicates. A future simplification of `sanjeewa.dev` is a separate project.
 
 ## Long-term boundary
 

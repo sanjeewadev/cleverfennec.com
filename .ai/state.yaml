@@ -46,14 +46,13 @@ portfolio:
     live_demo: false
 
 website:
-  development_status: "paused"
+  development_status: "active"
   completed_phases: 8
   planned_phases: 10
   indexing_enabled: false
   contact_backend: false
   database: false
-  current_contact_email: "hello@sanjeewa.dev"
-  preferred_future_contact_email: "hello@cleverfennec.com"
+  current_contact_email: "contact@cleverfennec.com"
 
 ai_memory:
   enabled: true
@@ -67,8 +66,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "business_strategy"
-  summary: "Services premium refinement is complete; return to the next commercial or launch decision rather than continuing nonessential page polish."
+  type: "about_qa"
+  summary: "Run the dedicated About page QA/hardening pass on dev, including portrait responsiveness and verification of the new studio email."
 
 guardrails:
   modify_main_without_explicit_approval: false

@@ -51,7 +51,7 @@ Avoid new dependencies when native/platform capabilities are enough. Preserve an
 
 ## Contact and data
 
-Current contact behavior is email-draft based: no backend, database or automatic submission. The destination defaults to `hello@sanjeewa.dev` and may later be replaced via `CONTACT_EMAIL`.
+Current contact behavior is email-draft based: no backend, database or automatic submission. The canonical studio address is `contact@cleverfennec.com`; `CONTACT_EMAIL` may override it only for another verified studio inbox.
 
 ## Launch
 

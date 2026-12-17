@@ -47,7 +47,7 @@ Root metadata is in `src/app/layout.tsx`. Current robots directive is intentiona
 
 ## Contact flow
 
-Client-side project brief prepares an encoded email draft with validation, mailto handoff and clipboard support. There is no server submission endpoint, database or mail API. `CONTACT_EMAIL` configures the destination with `hello@sanjeewa.dev` fallback.
+Client-side project brief prepares an encoded email draft with validation, mailto handoff and clipboard support. There is no server submission endpoint, database or mail API. `CONTACT_EMAIL` configures the destination with `contact@cleverfennec.com` as the canonical fallback.
 
 ## Deployment state
 

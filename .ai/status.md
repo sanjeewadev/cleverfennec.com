@@ -7,7 +7,7 @@
 
 Clever Fennec Studio has a developed brand and launch-near marketing website, but the commercial model is not yet validated.
 
-The owner-authorized two-chat premium refinement of the Services page is complete. The page kept its existing architecture and three-service offer while improving clarity, proof, reading rhythm and QA robustness.
+The owner has authorized a focused two-chat premium refinement of the About page. Chat 1 is complete; Chat 2 is reserved for responsive, accessibility, portrait and final consistency QA.
 
 ## AI memory
 
@@ -15,42 +15,35 @@ The owner-authorized two-chat premium refinement of the Services page is complet
 
 The repository-owned memory system remains complete and should continue to be maintained with meaningful project changes.
 
-## Homepage premium refinement
+## Completed refinement work
 
-**Status:** complete.
+- Homepage premium refinement: complete.
+- Services premium refinement: complete.
 
-The homepage polish/hardening task is finished. Further homepage changes should be evidence-driven.
+Further changes to those pages should be driven by a concrete usability, commercial or launch reason.
 
-## Services premium refinement
+## About premium refinement
 
-**Status:** complete.
+**Status:** Chat 1 completed — Chat 2 QA/hardening next.
 
-Chat 1:
-- preserved the existing Services page architecture,
-- kept the three current commercial offers unchanged,
-- reinforced Build / Improve / Care as the organizing language,
-- standardized the main contact CTA to “Discuss your project,”
-- tightened service descriptions without adding claims or fixed pricing,
-- improved typography rhythm and scanability,
-- strengthened the Work bridge by linking directly to Terrain Outdoor Co. and Forma Dental Studio,
-- kept both projects explicitly framed as independent concepts,
-- refined process, FAQ and final enquiry copy,
-- added no new service categories, templates/products, AI services or dependencies.
+Chat 1 changes:
+- preserved the existing About page structure,
+- replaced the decorative founder-side brand panel with a real portrait of Sanjeewa,
+- tightened the founder story around the current website focus and broader long-term studio identity,
+- added a subtle external link to the separate personal/professional portfolio at `sanjeewa.dev`,
+- kept Clever Fennec and the personal portfolio as distinct identities,
+- changed the canonical studio email to `contact@cleverfennec.com` across the centralized contact flow,
+- updated footer/contact/enquiry behavior indirectly through the shared contact configuration,
+- updated project documentation and durable memory so the old `hello@sanjeewa.dev` address is no longer treated as current,
+- added no new services, team claims, credentials or fabricated proof.
 
-Chat 2:
-- reviewed the finished full-page Services capture,
-- reviewed responsive breakpoints, anchor behavior and native FAQ interaction,
-- added explicit focus treatment and overflow protection for FAQ/work/CTA text,
-- tightened small-screen padding for the dark service selector and lower content bands,
-- added Next.js `data-scroll-behavior="smooth"` metadata to match the existing global smooth-scroll CSS and remove the route-transition warning,
-- fixed the existing ESLint warning in `scripts/ai-memory/check.mjs`,
-- kept the page structure, offer and visual direction unchanged.
+The founder portrait currently uses the matching image already hosted on `sanjeewa.dev`. Because that site may later be simplified, keep the current portrait URL stable or localize the image before changing/removing that asset.
 
 ## Website
 
-**Status:** broader roadmap paused after phase 8 of 10.
+**Status:** active only for the owner-authorized About refinement; the broader launch roadmap remains paused after phase 8 of 10.
 
-Completed core site work:
+Core site work completed:
 - homepage,
 - shared multi-page architecture,
 - services,
@@ -72,7 +65,7 @@ Still pending if/when intentionally resumed:
 - social sharing asset/configuration,
 - final site-wide launch review,
 - production deployment,
-- final verified studio email configuration,
+- production verification of `contact@cleverfennec.com`,
 - final indexing enablement.
 
 ## Business truth
@@ -86,9 +79,13 @@ Clever Fennec remains a broader independent digital/technology studio identity. 
 
 ## Contact
 
-Current fallback public email: `hello@sanjeewa.dev`
+Canonical public studio email: `contact@cleverfennec.com`
 
-Preferred future studio-style address discussed: `hello@cleverfennec.com`
+The contact experience remains mailto/email-draft based with no backend, database or automatic submission.
+
+## Founder identity
+
+`sanjeewa.dev` remains Sanjeewa's separate personal/professional portfolio. It may support founder credibility through a subtle About-page link but should not duplicate Clever Fennec's commercial positioning.
 
 ## Portfolio
 
@@ -96,4 +93,4 @@ Terrain Outdoor Co. and Forma Dental Studio remain independent concepts, not com
 
 ## Current priority
 
-Return to the next commercially useful or launch-related decision. Do not continue polishing the Services page without a concrete usability, commercial or launch reason.
+Run Chat 2: dedicated About page responsive/accessibility/portrait/link/email QA and final hardening on `dev`. Do not expand this into a redesign of `sanjeewa.dev` or unrelated launch work.

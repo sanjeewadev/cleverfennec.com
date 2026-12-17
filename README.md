@@ -150,11 +150,12 @@ The About page presents the studio as an independent, founder-led business with
 a personal introduction from Sanjeewa Vipula Kumara, the current website-service
 focus, design principles, collaboration expectations, the existing four-stage
 process, links to the concept portfolio and services, and a project enquiry CTA.
-The editorial identity panel uses the approved fennec mark and CSS, not an
-invented founder portrait or office photograph. No client counts, testimonials,
-team-size claims, credentials or additional services were introduced. The
-portfolio is described as self-initiated concept work. No new assets, scripting
-or dependencies are needed, and the global navigation and homepage are unchanged.
+The founder section now uses Sanjeewa's real portrait already hosted on his
+personal portfolio, `sanjeewa.dev`, and includes a subtle link to that separate
+personal/professional site. The portrait is allowed through the Next Image remote
+pattern for `sanjeewa.dev/_astro/**`; keep that asset URL stable or localize it
+before a future portfolio rebuild. No client counts, testimonials, team-size
+claims or additional services were introduced.
 
 ## Brand artwork
 
@@ -195,11 +196,11 @@ centralized in `src/lib/home-content.ts`.
 
 ## Project enquiries (full site / chat 8)
 
-The initial email destination is the founder's existing public professional
-address, `hello@sanjeewa.dev`. To use a verified studio inbox, set
-`CONTACT_EMAIL` in `.env.local` or the hosting environment and rebuild.
-The configured public address is passed from the server to the contact form
-and remains consistent across the homepage, footer and contact page.
+The canonical public studio email is `contact@cleverfennec.com`.
+`CONTACT_EMAIL` may override it in `.env.local` or the hosting environment
+only when another verified studio inbox is intentionally required. The configured
+public address is passed from the server to the contact form and remains
+consistent across the homepage, footer and contact page.
 
 The Contact page has a responsive project brief form with name, email, optional
 business/current website, service, optional timeline and a project description.
@@ -263,8 +264,8 @@ This development version is intentionally not a public-launch configuration.
 
 - Confirm the approved logo and brand name are cleared for commercial use.
 - Verify rights to the source photographs in both project previews.
-- Confirm the final live domain and studio email destination; configure
-  `CONTACT_EMAIL` if needed.
+- Confirm `contact@cleverfennec.com` is working on the final host; configure
+  `CONTACT_EMAIL` only if another verified studio inbox is intentionally used.
 - Replace Forma's source link with its approved public demo URL when available.
 - Add final canonical URL, social sharing image and sitemap for the verified
   domain. Remove the `robots: { index: false, follow: false }` setting from
