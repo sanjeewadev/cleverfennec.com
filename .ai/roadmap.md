@@ -8,16 +8,16 @@
 
 The AI-memory build is complete and is maintained as part of normal project work.
 
-## Current work — homepage premium refinement
+## Homepage premium refinement
 
-**Status: active, owner-authorized.**
+**Status: completed.**
 
-This is a focused two-chat refinement of the existing homepage, not a redesign.
+This was a focused two-chat refinement of the existing homepage, not a redesign.
 
 1. **Chat 1 — completed:** tightened homepage positioning, service organization, founder messaging and presentation while retaining the existing architecture.
-2. **Chat 2 — planned:** responsive/accessibility/copy QA, final homepage hardening and cleanup.
+2. **Chat 2 — completed:** reviewed the supplied desktop capture and responsive/accessibility structure, then hardened typography rhythm, wrapping, mobile resilience and final wording.
 
-Guardrails:
+Guardrails preserved:
 - no new major homepage sections,
 - no templates/products unless actually adopted as an offer,
 - no public AI/automation/software-service claims,
@@ -26,9 +26,9 @@ Guardrails:
 
 ## Website completion
 
-The broader launch roadmap remains **paused after phase 8 of 10** except for the explicit homepage-polish task above.
+The broader launch roadmap remains **paused after phase 8 of 10**.
 
-Completed: architecture, services, work, case studies, industries, industry pages, about, contact.
+Completed: architecture, services, work, case studies, industries, industry pages, about, contact, and the later homepage premium-refinement pass.
 
 Remaining if/when intentionally resumed:
 9. Launch preparation: SEO, privacy, sitemap/robots/social metadata, final site-wide review.
@@ -36,7 +36,7 @@ Remaining if/when intentionally resumed:
 
 ## Commercial next stage
 
-The business is not yet validated. After the current homepage polish, return to the question of the next commercially useful step rather than defaulting to more development.
+The business is not yet validated. With the homepage refinement complete, return to the next commercially useful decision rather than defaulting to more presentation work.
 
 A likely validation loop remains:
 1. Choose one narrow customer segment/problem/offer.

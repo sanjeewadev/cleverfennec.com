@@ -20,12 +20,15 @@
   font-size: clamp(2.25rem, 4.85vw, 4.5rem);
   line-height: 1.08;
   letter-spacing: -0.05em;
+  text-wrap: balance;
 }
 
 .intro p {
   max-width: 42ch;
   color: var(--color-muted);
   font-size: clamp(1rem, 1.35vw, 1.1875rem);
+  line-height: 1.7;
+  text-wrap: pretty;
 }
 
 .grid {
@@ -41,6 +44,7 @@
   min-width: 0;
   padding: clamp(1.2rem, 2.8vw, 2.5rem);
   background: var(--color-canvas);
+  border: 1px solid rgb(23 23 23 / 7%);
 }
 
 .index {
@@ -72,6 +76,7 @@
   max-width: 24ch;
   font-size: clamp(1.65rem, 2.8vw, 2.55rem);
   line-height: 1.14;
+  text-wrap: balance;
 }
 
 .industry p {
@@ -79,6 +84,8 @@
   color: var(--color-muted);
   max-width: 48ch;
   font-size: 1rem;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .focus {

@@ -17,7 +17,7 @@ export function Hero() {
           <span>for your business<span className={styles.period}>.</span></span>
         </h1>
         <p className={styles.description}>
-          We design, build and improve thoughtful websites for service businesses —
+          We design, build and improve thoughtful websites for businesses —
           clear, responsive and shaped around what customers need to do next.
         </p>
         <div className={styles.actions}>

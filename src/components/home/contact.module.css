@@ -32,13 +32,15 @@
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.05em;
+  text-wrap: balance;
 }
 
 .intro p {
   max-width: 46ch;
   margin-top: clamp(1.3rem, 3vw, 2.5rem);
   font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-  line-height: 1.55;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .enquiry {
@@ -50,6 +52,7 @@
 .enquiry h3 {
   font-size: clamp(1.5rem, 2.3vw, 2rem);
   letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 .details {

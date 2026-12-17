@@ -31,6 +31,7 @@
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.05em;
+  text-wrap: balance;
 }
 
 .heading > span {
@@ -46,7 +47,8 @@
   margin-top: clamp(1.5rem, 2.4vw, 2.25rem);
   color: var(--color-muted);
   font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
-  line-height: 1.6;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .actions {
@@ -246,5 +248,10 @@
 
   .orbit {
     max-width: 88%;
+  }
+
+  .detail {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

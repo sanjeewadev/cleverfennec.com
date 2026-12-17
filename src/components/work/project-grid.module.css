@@ -66,6 +66,7 @@
   font-size: clamp(1.75rem, 3.05vw, 2.85rem);
   line-height: 1.12;
   letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 .description {
@@ -73,6 +74,8 @@
   color: var(--color-muted);
   margin-block: 0.85rem 1.25rem;
   font-size: 1rem;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .projectLink {

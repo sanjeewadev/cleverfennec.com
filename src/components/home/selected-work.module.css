@@ -28,6 +28,7 @@
   font-size: clamp(2.4rem, 5.6vw, 5.25rem);
   line-height: 1.06;
   letter-spacing: -0.05em;
+  text-wrap: balance;
 }
 
 .period {
@@ -38,6 +39,8 @@
   max-width: 43ch;
   color: var(--color-muted);
   font-size: clamp(1rem, 1.35vw, 1.1875rem);
+  line-height: 1.7;
+  text-wrap: pretty;
 }
 
 @media (max-width: 900px) {
