@@ -6,13 +6,13 @@ export function SelectedWork() {
     <section id="work" tabIndex={-1} className={styles.section} aria-labelledby="work-heading">
       <div className={styles.sectionLabel}>
         <p className="eyebrow">01 / Selected work</p>
-        <span>Studio portfolio</span>
+        <span>Independent studio concepts</span>
       </div>
       <div className={styles.intro}>
         <h2 id="work-heading">Ideas made real<span className={styles.period}>.</span></h2>
         <p>
-          Two independent website concepts for different kinds of businesses.
-          A look at how we turn practical needs into digital experiences.
+          Two self-initiated website concepts showing how we approach different
+          businesses, content needs and customer journeys.
         </p>
       </div>
       <ProjectGrid headingLevel="h3" />

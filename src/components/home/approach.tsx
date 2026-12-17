@@ -8,8 +8,8 @@ export function Approach() {
       <div className={styles.intro}>
         <h2 id="approach-heading">A clear path from<br className={styles.break} /> idea to launch<span className={styles.period}>.</span></h2>
         <p>
-          We agree on the scope, costs and timeline before work begins.
-          You know what is happening, what comes next and where your input matters.
+          Scope, cost and timing are agreed before work begins. You&apos;ll know what
+          we&apos;re working on, what comes next and where your input is needed.
         </p>
       </div>
       <ol className={styles.steps}>

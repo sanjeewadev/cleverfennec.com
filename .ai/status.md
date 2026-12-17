@@ -1,37 +1,42 @@
 # Current Status
 
-**Last updated:** 2026-12-16  
+**Last updated:** 2026-12-17  
 **Repository branch for active work:** `dev`
 
 ## Executive summary
 
-Clever Fennec Studio has a developed brand and a launch-near marketing website, but the commercial model is not yet validated.
+Clever Fennec Studio has a developed brand and launch-near marketing website, but the commercial model is not yet validated.
 
-Website development remains intentionally paused after phase 8/10. The repository-owned AI memory system is now complete, so the next priority returns to business strategy rather than automatically adding more website features.
+The owner has explicitly resumed a limited website task: premium refinement of the existing homepage. This is a polish pass, not a structural rebuild or a restart of website phases 9–10.
 
 ## AI memory
 
 **Phase:** 3 of 3 — complete and hardened
 
-Completed:
-- repository-owned entry protocol in `AGENTS.md`,
-- identity/business/rules/architecture/decision/roadmap/status/lessons layers,
-- machine-readable `state.yaml`,
-- maintenance protocol and update triggers,
-- `ai:status`, `ai:check`, `ai:snapshot` and `ai:session`,
-- reviewed baseline drift detection and GitHub Actions check,
-- cross-platform CRLF/LF-safe fingerprinting,
-- reusable fresh-session acceptance test,
-- source-restricted zero-context reconstruction audit,
-- contradiction/redundancy hardening based on that audit.
+The repository-owned memory system remains complete. Maintain it alongside meaningful project changes rather than treating memory work as a separate phase.
 
-Fresh-session audit result: **passed after hardening**. The audit found and fixed two issues: a stale Chat 2 roadmap entry and line-ending-sensitive baseline fingerprints on Windows.
+## Homepage premium refinement
+
+**Status:** Chat 1 completed — Chat 2 QA/hardening next
+
+Current direction:
+- preserve the existing homepage architecture and visual identity,
+- keep the hero headline `Websites built for your business.`,
+- make the current website offer easier to understand,
+- organize the three services as Build / Improve / Care without creating new service categories,
+- keep Terrain and Forma prominent and honestly labelled as independent concepts,
+- describe landscaping and dental as current industry focus areas rather than permanent niche restrictions,
+- sharpen the founder-led studio value proposition,
+- reduce unnecessary explanation rather than adding new sections,
+- keep the orange/ivory/charcoal editorial design direction.
+
+Chat 2 will perform the dedicated responsive, accessibility, copy-consistency and final homepage hardening pass.
 
 ## Website
 
-**Status:** paused after phase 8 of 10
+**Status:** active only for owner-authorized homepage refinement; broader launch roadmap remains paused after phase 8 of 10.
 
-Completed:
+Completed core site work:
 - homepage,
 - shared multi-page architecture,
 - services,
@@ -44,7 +49,7 @@ Completed:
 - about,
 - contact/project enquiry experience.
 
-Not yet completed:
+Still pending if/when intentionally resumed:
 - final SEO/launch metadata work,
 - privacy page,
 - final sitemap/robots launch configuration,
@@ -54,36 +59,25 @@ Not yet completed:
 - final verified studio email configuration,
 - final indexing enablement.
 
+## Business truth
+
+The current commercial offer remains website-focused:
+- website design & development,
+- website redesign & improvements,
+- website care.
+
+Clever Fennec remains a broader independent digital/technology studio identity. Automation, integrations, applied AI, software systems and products are future hypotheses, not current public services.
+
 ## Contact
 
 Current fallback public email: `hello@sanjeewa.dev`
 
 Preferred future studio-style address discussed: `hello@cleverfennec.com`
 
-Do not record credentials or mail-provider secrets in repository memory.
-
 ## Portfolio
 
-Terrain Outdoor Co.:
-- independent concept,
-- live demo linked.
-
-Forma Dental Studio:
-- independent concept,
-- source repository linked while an approved live demo remains pending.
+Terrain Outdoor Co. and Forma Dental Studio remain independent concepts, not commissioned client work.
 
 ## Current priority
 
-Return to the business discussion and choose the next commercially useful step. Do not automatically resume website phases 9–10 or add nonessential functionality merely because the technical roadmap exists.
-
-The business remains unvalidated; customer evidence matters more than additional speculative development.
-
-## Known launch dependencies
-
-- confirm final studio email,
-- verify commercial rights/permissions for project imagery,
-- confirm brand clearance as appropriate,
-- finalize canonical/social metadata,
-- decide Forma public demo destination,
-- complete production-host checks,
-- intentionally remove noindex only when launch-ready.
+Run Chat 2: dedicated responsive/accessibility/copy-consistency QA and final homepage hardening on `dev`. Do not expand this into new sections, public future-service claims, templates/products or unrelated launch functionality.

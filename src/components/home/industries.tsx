@@ -8,12 +8,12 @@ export function Industries() {
   return (
     <section id="industries" tabIndex={-1} className={styles.section} aria-labelledby="industries-heading">
       <div className={styles.panel}>
-        <p className="eyebrow">03 / Who we design for</p>
+        <p className="eyebrow">03 / Current industry focus</p>
         <div className={styles.intro}>
           <h2 id="industries-heading">Different needs.<br />Considered solutions.</h2>
           <p>
-            Good design starts with understanding the business. Our current
-            concepts explore these two industries, with room to work across others.
+            We&apos;re currently focusing on two kinds of service businesses, while
+            keeping the studio open to other good-fit projects.
           </p>
         </div>
         <div className={styles.grid}>

@@ -16,8 +16,8 @@ export function Contact() {
           <div className={styles.intro}>
             <h2 id="contact-heading">Let&apos;s talk about<br className={styles.break} /> your website.</h2>
             <p>
-              Whether you&apos;re starting from scratch or improving what you already
-              have, tell us what you&apos;re working on.
+              Starting something new or improving an existing site? Tell us about
+              your business, what you need and where you&apos;d like to get to.
             </p>
           </div>
           <div className={styles.enquiry}>

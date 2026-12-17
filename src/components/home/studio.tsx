@@ -23,16 +23,16 @@ export function Studio() {
           </div>
           <div className={styles.copy}>
             <p className={styles.lead}>
-              Work directly with the person designing and building your website.
+              Work directly with the person thinking through, designing and building your website.
             </p>
             <p>
-              I&apos;m Sanjeewa, the founder of Clever Fennec Studio. I bring design
-              and software development together to create websites that fit
-              the business behind them.
+              I&apos;m Sanjeewa, founder of Clever Fennec Studio. I combine design and
+              software development to create clear, well-built websites around the
+              business behind them.
             </p>
             <p>
-              My approach is straightforward: understand what you need, agree
-              on the work, and build something clear, useful and easy to maintain.
+              That keeps communication direct, decisions close to the work and the
+              project focused on what actually matters.
             </p>
             <Link className={styles.studioLink} href={routes.about}>Meet the studio <Arrow /></Link>
             <div className={styles.signature}>

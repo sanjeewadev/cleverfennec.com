@@ -1,5 +1,5 @@
 schema_version: 1
-last_updated: "2026-12-16"
+last_updated: "2026-12-17"
 
 project:
   name: "Clever Fennec Studio"
@@ -46,7 +46,7 @@ portfolio:
     live_demo: false
 
 website:
-  development_status: "paused"
+  development_status: "active"
   completed_phases: 8
   planned_phases: 10
   indexing_enabled: false
@@ -67,8 +67,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "business_strategy"
-  summary: "Return to the business discussion and choose the next commercially useful step; do not automatically resume website development or add nonessential features."
+  type: "homepage_qa"
+  summary: "Run the dedicated homepage QA/hardening pass on dev, then return to the next business or launch decision."
 
 guardrails:
   modify_main_without_explicit_approval: false

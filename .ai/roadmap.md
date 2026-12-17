@@ -6,19 +6,27 @@
 - **Chat 2 — completed:** maintenance, validation, drift detection and CI checks.
 - **Chat 3 — completed:** fresh-session reconstruction test, cross-platform hardening and consistency cleanup.
 
-The AI-memory build is complete. Maintain it as part of normal project work rather than starting a new memory-development phase unless a real limitation appears.
+The AI-memory build is complete and is maintained as part of normal project work.
 
-## Current strategic step
+## Current work — homepage premium refinement
 
-**Status: active discussion.**
+**Status: active, owner-authorized.**
 
-Return to the business question: what is the next commercially useful step for Clever Fennec?
+This is a focused two-chat refinement of the existing homepage, not a redesign.
 
-Do not treat the existence of unfinished website phases as an instruction to resume coding automatically. Decide deliberately between launch completion, offer validation and customer acquisition based on the owner's current goal.
+1. **Chat 1 — completed:** tightened homepage positioning, service organization, founder messaging and presentation while retaining the existing architecture.
+2. **Chat 2 — planned:** responsive/accessibility/copy QA, final homepage hardening and cleanup.
+
+Guardrails:
+- no new major homepage sections,
+- no templates/products unless actually adopted as an offer,
+- no public AI/automation/software-service claims,
+- no fabricated social proof,
+- no automatic continuation into phases 9–10.
 
 ## Website completion
 
-**Paused after phase 8 of 10.**
+The broader launch roadmap remains **paused after phase 8 of 10** except for the explicit homepage-polish task above.
 
 Completed: architecture, services, work, case studies, industries, industry pages, about, contact.
 
@@ -28,8 +36,9 @@ Remaining if/when intentionally resumed:
 
 ## Commercial next stage
 
-The business is not yet validated. A likely next commercial loop is:
+The business is not yet validated. After the current homepage polish, return to the question of the next commercially useful step rather than defaulting to more development.
 
+A likely validation loop remains:
 1. Choose one narrow customer segment/problem/offer.
 2. Contact real prospects.
 3. Track replies, conversations, proposals and sales.
