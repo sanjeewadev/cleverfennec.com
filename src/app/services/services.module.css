@@ -462,6 +462,16 @@
   display: none;
 }
 
+.questions summary:focus-visible {
+  outline-offset: 6px;
+}
+
+.questions summary,
+.workProject,
+.enquiryButton {
+  overflow-wrap: anywhere;
+}
+
 .questions details[open] summary {
   color: var(--color-ink);
 }
@@ -620,6 +630,10 @@
 }
 
 @media (max-width: 620px) {
+  .pathways {
+    padding-inline: 1.25rem;
+  }
+
   .pathwayList,
   .deliverables ul {
     grid-template-columns: minmax(0, 1fr);
@@ -648,6 +662,11 @@
 }
 
 @media (max-width: 480px) {
+  .workBand,
+  .enquiry {
+    padding: 1.25rem;
+  }
+
   .steps {
     grid-template-columns: minmax(0, 1fr);
   }

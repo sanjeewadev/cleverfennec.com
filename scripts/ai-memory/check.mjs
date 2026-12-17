@@ -19,7 +19,10 @@ const passes = [];
 function pass(message) { passes.push(message); }
 function warn(message) { warnings.push(message); }
 function fail(message) { errors.push(message); }
-function expect(condition, ok, bad) { condition ? pass(ok) : fail(bad); }
+function expect(condition, ok, bad) {
+  if (condition) pass(ok);
+  else fail(bad);
+}
 
 function get(obj, path) {
   return path.split(".").reduce((value, key) => value?.[key], obj);

@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${manrope.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${manrope.variable} ${dmSans.variable}`} data-scroll-behavior="smooth">
       <body id="top" tabIndex={-1}>
         <a className="skip-link" href="#main-content">
           Skip to content
