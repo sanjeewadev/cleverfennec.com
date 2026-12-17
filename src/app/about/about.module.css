@@ -97,6 +97,16 @@
   grid-row: 1 / span 2;
 }
 
+.portfolioLink,
+.textLink,
+.contactButton {
+  overflow-wrap: anywhere;
+}
+
+.portfolioLink:focus-visible {
+  outline-offset: 6px;
+}
+
 @media (hover: hover) {
   .portfolioLink:hover strong {
     text-decoration: underline;
@@ -478,5 +488,19 @@
 
   .signature {
     align-items: flex-start;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .relationship,
+  .workBand,
+  .contact {
+    padding: 1.25rem;
+  }
+
+  .portraitCaption {
+    padding: 0.8rem 0.9rem;
+    font-size: 0.65rem;
   }
 }

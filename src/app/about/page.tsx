@@ -63,7 +63,7 @@ export default function AboutPage() {
                 <span>Founder &amp; developer</span>
               </div>
             </div>
-            <a className={styles.portfolioLink} href={founderPortfolioUrl} target="_blank" rel="noreferrer">
+            <a className={styles.portfolioLink} href={founderPortfolioUrl} target="_blank" rel="noopener noreferrer" aria-label="Open Sanjeewa\'s personal portfolio at sanjeewa.dev in a new tab">
               <span>Personal portfolio</span>
               <strong>sanjeewa.dev</strong>
               <Arrow diagonal />
@@ -77,7 +77,7 @@ export default function AboutPage() {
             src={founderPortraitUrl}
             alt="Sanjeewa Vipula Kumara, founder of Clever Fennec Studio"
             fill
-            sizes="(max-width: 900px) 100vw, 38vw"
+            sizes="(max-width: 650px) calc(100vw - 2rem), (max-width: 900px) 35rem, 38vw"
           />
           <figcaption className={styles.portraitCaption}>
             <span>Founder / Clever Fennec Studio</span>

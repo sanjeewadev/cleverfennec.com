@@ -22,26 +22,26 @@ The two-chat Services refinement is finished. Further Services changes should be
 
 ## About premium refinement
 
-**Status: active, owner-authorized.**
+**Status: completed.**
 
-This is a focused two-chat refinement of the existing About page, not a personal-portfolio redesign.
+This was a focused two-chat refinement of the existing About page, not a personal-portfolio redesign.
 
-1. **Chat 1 — completed:** replaced the decorative founder panel with a real portrait, tightened founder messaging, added a subtle `sanjeewa.dev` link and made `contact@cleverfennec.com` the canonical studio email.
-2. **Chat 2 — planned:** local portrait crop/loading QA, responsive/accessibility/link checks, verify the old email is absent from current public behavior, final hardening and cleanup.
+1. **Chat 1 — completed:** replaced the decorative founder panel with a real locally owned portrait, tightened founder messaging, added a subtle `sanjeewa.dev` link and made `contact@cleverfennec.com` the canonical studio email.
+2. **Chat 2 — completed:** reviewed the finished page and local build, hardened responsive image sizing, external-link accessibility, overflow handling and smallest-screen spacing without changing the page composition.
 
-Guardrails:
-- preserve the existing About page architecture,
-- keep Clever Fennec and `sanjeewa.dev` as separate identities,
-- do not turn the About page into a CV or duplicate personal portfolio,
-- keep only the three current website services public,
+Guardrails preserved:
+- existing About architecture retained,
+- Clever Fennec and `sanjeewa.dev` remain separate identities,
+- the About page is not a CV or duplicate personal portfolio,
+- only the three current website services remain public,
 - no invented credentials, team claims or social proof,
 - no automatic continuation into website phases 9–10.
 
 ## Website completion
 
-The broader launch roadmap remains **paused after phase 8 of 10**, except for explicitly authorized refinement tasks.
+The broader launch roadmap remains **paused after phase 8 of 10**.
 
-Completed: architecture, services, work, case studies, industries, industry pages, about, contact, homepage refinement and Services refinement.
+Completed: architecture, services, work, case studies, industries, industry pages, about, contact, and premium refinement/hardening for Homepage, Services and About.
 
 Remaining if/when intentionally resumed:
 9. Launch preparation: SEO, privacy, sitemap/robots/social metadata, final site-wide review.
@@ -53,7 +53,7 @@ A future simplification of `sanjeewa.dev` is planned as a separate project. It s
 
 ## Commercial next stage
 
-The business is not yet validated. After the About refinement, return to the next commercially useful decision rather than defaulting to more presentation work.
+The business is not yet validated. With the current premium page refinements complete, return to the next commercially useful decision rather than defaulting to more presentation work.
 
 ## Future experiment ideas
 

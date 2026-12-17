@@ -46,7 +46,7 @@ portfolio:
     live_demo: false
 
 website:
-  development_status: "active"
+  development_status: "paused"
   completed_phases: 8
   planned_phases: 10
   indexing_enabled: false
@@ -66,8 +66,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "about_qa"
-  summary: "Run the dedicated About page QA/hardening pass on dev, including portrait responsiveness and verification of the new studio email."
+  type: "business_strategy"
+  summary: "Homepage, Services and About premium refinements are complete; return to the next commercial or launch decision rather than continuing nonessential page polish."
 
 guardrails:
   modify_main_without_explicit_approval: false
