@@ -22,27 +22,33 @@ The AI-memory build is complete and is maintained as part of normal project work
 
 ## Work + case studies premium refinement
 
-**Status: active, owner-authorized.**
+**Status: completed.**
 
-This is a focused two-chat refinement of the existing Work overview and the Terrain/ Forma case studies. It is not a request to manufacture a larger portfolio.
+1. **Chat 1 — completed:** tightened Work positioning, standardized sector language, upgraded shared case-study storytelling and screenshot hierarchy, strengthened prototype/result disclaimers and refined Terrain/Forma rationale.
+2. **Chat 2 — completed:** hardened narrow-screen labels, overflow/focus behavior, related-case-study navigation and small-screen screenshot presentation; verified the Forma source branch without changing unproven external links.
 
-1. **Chat 1 — completed:** tightened Work positioning, standardized sector language, upgraded the shared case-study storytelling and screenshot hierarchy, strengthened prototype/result disclaimers and refined the Terrain/Forma rationale.
-2. **Chat 2 — planned:** responsive and enlarged-text QA, screenshot/image sizing checks, keyboard/link behavior, external demo/source behavior, copy consistency, final hardening and cleanup.
-
-Guardrails:
-- keep Terrain and Forma as independent concepts,
-- do not invent clients, testimonials, conversions, revenue or performance metrics,
-- do not add filler portfolio projects,
-- keep current public services unchanged,
-- no automatic continuation into website phases 9–10.
+Guardrails preserved:
+- Terrain and Forma remain independent concepts,
+- no invented clients, testimonials, conversions, revenue or performance metrics,
+- no filler portfolio projects,
+- current public services unchanged.
 
 ## Industries + industry pages premium refinement
 
-**Status: planned after Work/case-study Chat 2.**
+**Status: next, owner-authorized by the five-chat remaining-site sequence.**
+
+3. **Chat 3 — next:** premium polish for the Industries overview plus Landscaping and Dental pages.
+4. **Chat 4 — after Chat 3:** responsive/accessibility/copy QA and final hardening for those industry pages.
+
+Guardrails:
+- keep Landscaping/Outdoor and Dental/Healthcare as current focus areas, not permanent brand restrictions,
+- keep concept examples honest,
+- reduce duplication between overview and detail pages,
+- do not add extra industries without evidence.
 
 ## Contact + site-wide consistency QA
 
-**Status: planned after Industries refinement.**
+5. **Chat 5 — planned:** final Contact polish plus full-site navigation/footer/email/CTA/responsive/accessibility consistency QA.
 
 ## Website completion
 

@@ -161,7 +161,11 @@ export function ProjectPage({ project }: { project: Project }) {
             <h2 id="related-heading">Explore another direction.</h2>
             <Link className={styles.textLink} href={routes.work}>All work <Arrow /></Link>
           </div>
-          <Link href={projectPath(next.id)} className={styles.relatedProject}>
+          <Link
+            href={projectPath(next.id)}
+            className={styles.relatedProject}
+            aria-label={`View case study: ${next.name}`}
+          >
             <Image src={next.image} alt="" width={1200} height={750} sizes="(max-width: 600px) 85vw, 260px" />
             <span>
               <small>{next.category}</small>

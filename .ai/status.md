@@ -7,7 +7,7 @@
 
 Clever Fennec Studio has a developed brand and launch-near marketing website, but the commercial model is not yet validated.
 
-Homepage, Services and About premium refinements are complete. The owner has now authorized a focused two-chat premium refinement of the Work overview and both existing case studies. Chat 1 is complete; Chat 2 is reserved for responsive, accessibility, link and final consistency QA.
+Homepage, Services, About, Work and both existing case studies have now completed their owner-authorized premium refinement/hardening passes.
 
 ## AI memory
 
@@ -20,40 +20,52 @@ The repository-owned memory system remains complete and should continue to be ma
 - Homepage premium refinement: complete.
 - Services premium refinement: complete.
 - About premium refinement: complete.
+- Work + Terrain/Forma case-study premium refinement: complete.
 
-Further changes to those pages should be evidence-driven.
+Further changes to those pages should be driven by a concrete usability, commercial or launch reason.
 
 ## Work + case studies premium refinement
 
-**Status:** Chat 1 completed — Chat 2 QA/hardening next.
+**Status:** complete.
 
 Chat 1:
 - preserved the two-project portfolio rather than adding filler work,
 - reframed the Work overview around selected case studies and actual interface work,
 - standardized Forma's sector label to `Dental & healthcare practices`,
-- tightened the Terrain and Forma project descriptions,
-- changed the primary project action from “View project” to “View case study,”
-- strengthened the Work-page explanation of why the two industries require different website decisions,
-- kept both projects clearly labelled as self-initiated independent concepts,
-- upgraded the shared case-study template with clearer project facts, project-context/design-direction/key-journey sections and stronger screenshot framing,
-- made prototype limitations more prominent,
-- made the “what this concept shows” section explicitly avoid client-result/performance claims,
-- improved the next-case-study and commercial closing sections,
-- refined case-study copy for Terrain and Forma without inventing outcomes, metrics or clients.
+- tightened Terrain and Forma descriptions,
+- changed the primary project action to “View case study,”
+- strengthened the explanation of different business priorities,
+- upgraded the shared case-study hierarchy and screenshot framing,
+- made prototype limitations and absence of performance claims explicit,
+- improved related-case-study navigation and the commercial close.
 
-No new portfolio project, testimonial, fake metric or commissioned-client claim was introduced.
+Chat 2:
+- reviewed Work and shared case-study responsive structure,
+- added defensive text wrapping for Work CTAs, labels and portfolio metadata,
+- improved keyboard focus visibility for external proof links and related case studies,
+- made preview/caption labels stack cleanly on narrow screens,
+- tightened small-screen padding for screenshots, prototype notes and related-project cards,
+- added an explicit accessible label to related-case-study navigation,
+- verified the Forma source repository's `dev` branch exists,
+- left the Terrain live-demo URL unchanged because the external verifier could not fetch the Netlify site and there was no evidence the configured URL was wrong,
+- kept the page structure, copy direction, screenshots and honest independent-concept framing intact.
+
+No new project, fake client, testimonial, conversion result, revenue figure or performance metric was introduced.
 
 ## Website
 
-**Status:** active only for the owner-authorized Work/case-study refinement; the broader launch roadmap remains paused after phase 8 of 10.
+**Status:** active only for the explicitly authorized remaining refinement sequence; the broader launch roadmap remains paused after phase 8 of 10.
 
-Completed core site work includes the full current route set, homepage, services, work and case studies, industries, about and contact.
+Still planned in the refinement sequence:
+1. Industries overview + Landscaping/Dental industry pages — premium polish.
+2. Industries + industry pages — QA/hardening.
+3. Contact + site-wide consistency QA.
 
-Still pending if/when intentionally resumed:
+Still pending in the separate launch roadmap if/when intentionally resumed:
 - final SEO/launch metadata work,
 - privacy page,
 - sitemap/robots/social metadata,
-- final site-wide launch review,
+- final launch review,
 - production deployment,
 - production verification of `contact@cleverfennec.com`,
 - final indexing enablement.
@@ -65,7 +77,7 @@ The current commercial offer remains:
 - website redesign & improvements,
 - website care.
 
-Terrain Outdoor Co. and Forma Dental Studio remain independent concepts, not commissioned client work.
+Terrain Outdoor Co. and Forma Dental Studio remain self-initiated independent concepts, not commissioned client work.
 
 ## Contact
 
@@ -73,4 +85,4 @@ Canonical public studio email: `contact@cleverfennec.com`
 
 ## Current priority
 
-Run Chat 2: responsive/accessibility/link/screenshot QA and final hardening for the Work overview, Terrain case study and Forma case study on `dev`. Do not add more concept projects simply to make the portfolio look larger.
+Run the premium-polish pass for the Industries overview and both industry pages on `dev`. Preserve the current two-industry focus and do not turn those pages into permanent niche restrictions.
