@@ -46,7 +46,7 @@ portfolio:
     live_demo: false
 
 website:
-  development_status: "paused"
+  development_status: "active"
   completed_phases: 8
   planned_phases: 10
   indexing_enabled: false
@@ -66,8 +66,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "business_strategy"
-  summary: "Homepage, Services and About premium refinements are complete; return to the next commercial or launch decision rather than continuing nonessential page polish."
+  type: "work_case_study_qa"
+  summary: "Run Chat 2 QA/hardening for the Work overview and both case studies on dev; do not expand this into new portfolio projects or fabricated proof."
 
 guardrails:
   modify_main_without_explicit_approval: false

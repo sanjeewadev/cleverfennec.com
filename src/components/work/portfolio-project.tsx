@@ -48,9 +48,9 @@ export function PortfolioProject({ project, index }: { project: Project; index: 
           <Link
             href={projectPath(project.id)}
             className={styles.projectLink}
-            aria-label={`View project: ${project.name}`}
+            aria-label={`View case study: ${project.name}`}
           >
-            View project <span aria-hidden="true"><Arrow /></span>
+            View case study <span aria-hidden="true"><Arrow /></span>
           </Link>
           <a
             href={project.href}

@@ -12,51 +12,52 @@ The AI-memory build is complete and is maintained as part of normal project work
 
 **Status: completed.**
 
-The two-chat homepage refinement is finished. Further homepage changes should be evidence-driven.
-
 ## Services premium refinement
 
 **Status: completed.**
-
-The two-chat Services refinement is finished. Further Services changes should be evidence-driven.
 
 ## About premium refinement
 
 **Status: completed.**
 
-This was a focused two-chat refinement of the existing About page, not a personal-portfolio redesign.
+## Work + case studies premium refinement
 
-1. **Chat 1 — completed:** replaced the decorative founder panel with a real locally owned portrait, tightened founder messaging, added a subtle `sanjeewa.dev` link and made `contact@cleverfennec.com` the canonical studio email.
-2. **Chat 2 — completed:** reviewed the finished page and local build, hardened responsive image sizing, external-link accessibility, overflow handling and smallest-screen spacing without changing the page composition.
+**Status: active, owner-authorized.**
 
-Guardrails preserved:
-- existing About architecture retained,
-- Clever Fennec and `sanjeewa.dev` remain separate identities,
-- the About page is not a CV or duplicate personal portfolio,
-- only the three current website services remain public,
-- no invented credentials, team claims or social proof,
+This is a focused two-chat refinement of the existing Work overview and the Terrain/ Forma case studies. It is not a request to manufacture a larger portfolio.
+
+1. **Chat 1 — completed:** tightened Work positioning, standardized sector language, upgraded the shared case-study storytelling and screenshot hierarchy, strengthened prototype/result disclaimers and refined the Terrain/Forma rationale.
+2. **Chat 2 — planned:** responsive and enlarged-text QA, screenshot/image sizing checks, keyboard/link behavior, external demo/source behavior, copy consistency, final hardening and cleanup.
+
+Guardrails:
+- keep Terrain and Forma as independent concepts,
+- do not invent clients, testimonials, conversions, revenue or performance metrics,
+- do not add filler portfolio projects,
+- keep current public services unchanged,
 - no automatic continuation into website phases 9–10.
+
+## Industries + industry pages premium refinement
+
+**Status: planned after Work/case-study Chat 2.**
+
+## Contact + site-wide consistency QA
+
+**Status: planned after Industries refinement.**
 
 ## Website completion
 
-The broader launch roadmap remains **paused after phase 8 of 10**.
+The broader launch roadmap remains **paused after phase 8 of 10**, except for explicitly authorized refinement tasks.
 
-Completed: architecture, services, work, case studies, industries, industry pages, about, contact, and premium refinement/hardening for Homepage, Services and About.
-
-Remaining if/when intentionally resumed:
+Remaining launch phases if/when intentionally resumed:
 9. Launch preparation: SEO, privacy, sitemap/robots/social metadata, final site-wide review.
 10. Production deployment, verified domain/contact configuration and launch checks.
 
 ## Personal portfolio
 
-A future simplification of `sanjeewa.dev` is planned as a separate project. It should remain the founder's personal/professional identity and should not be folded into Clever Fennec.
+A future simplification of `sanjeewa.dev` is a separate project.
 
 ## Commercial next stage
 
-The business is not yet validated. With the current premium page refinements complete, return to the next commercially useful decision rather than defaulting to more presentation work.
-
-## Future experiment ideas
-
-Website audits/improvements, recurring care, workflow automation, software implementation, integrations, applied AI, small digital products, recurring tools and technology-enabled non-IT opportunities.
+The business is not yet validated. Once the explicitly authorized remaining page-refinement sequence is complete, return to the next commercial or launch decision rather than extending aesthetic work indefinitely.
 
 Rule: validate before building large solutions.

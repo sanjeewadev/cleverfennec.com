@@ -5,7 +5,7 @@ export const selectedProjects = [
     name: "Terrain Outdoor Co.",
     category: "Landscaping & outdoor services",
     description:
-      "A multi-page concept built to showcase outdoor projects, explain services clearly and make requesting an estimate straightforward.",
+      "A multi-page concept built around project-led storytelling, clear service information and a straightforward route to an estimate enquiry.",
     image: "/images/work/terrain-outdoor-co.webp",
     imageAlt: "Terrain Outdoor Co. homepage with an outdoor living photograph, serif headline and estimate enquiry button.",
     href: "https://landscaping-hardscaping-pool-maintena.netlify.app/",
@@ -17,9 +17,9 @@ export const selectedProjects = [
   {
     id: "forma-dental-studio",
     name: "Forma Dental Studio",
-    category: "Healthcare & dentistry",
+    category: "Dental & healthcare practices",
     description:
-      "A contemporary dental website concept that makes treatment information easier to understand and helps patients find their next step.",
+      "A contemporary dental practice concept built around clearer treatment information, a welcoming practice introduction and an understandable next step.",
     image: "/images/work/forma-dental-studio.webp",
     imageAlt: "Forma Dental Studio homepage with an ivory and forest-green editorial layout and a smiling portrait.",
     href: "https://github.com/templates-sanjeewa-dev/template-dental-forma-dental-studio/tree/dev",

@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { routes } from "@/lib/site";
 import styles from "./work.module.css";
 
-const description = "A collection of independent website concepts exploring how design and development can help different businesses present their work, communicate clearly and welcome enquiries.";
+const description = "Selected independent website concepts showing how thoughtful design and development can respond to different businesses, audiences and customer journeys.";
 
 export const metadata = pageMetadata("Work", description);
 
@@ -18,10 +18,10 @@ export default function WorkPage() {
       <section className={styles.gallery} aria-labelledby="portfolio-heading">
         <div className={styles.galleryHeader}>
           <div>
-            <h2 id="portfolio-heading" className="eyebrow">Selected projects</h2>
+            <h2 id="portfolio-heading" className="eyebrow">Selected case studies</h2>
             <span className={styles.count}>{String(selectedProjects.length).padStart(2, "0")} /</span>
           </div>
-          <span>Studio portfolio / Independent concepts</span>
+          <span>Independent concepts / Actual interface work</span>
         </div>
         <div className={styles.projects}>
           {selectedProjects.map((project, index) => (
@@ -29,8 +29,7 @@ export default function WorkPage() {
           ))}
         </div>
         <p className={styles.note}>
-          These are self-initiated studio concepts, not commissioned client projects.
-          Each preview shows the actual website design.
+          Self-initiated studio concepts, not commissioned client projects. The case studies explain the thinking, interface decisions and prototype limitations behind each piece.
         </p>
       </section>
 
@@ -40,9 +39,13 @@ export default function WorkPage() {
           <h2 id="context-heading">Different businesses.<br />Different priorities<span className={styles.period}>.</span></h2>
         </div>
         <div className={styles.contextCopy}>
-          <p>An outdoor services business needs to show the quality of its projects. A dental practice needs to make treatment information and next steps easy to find. The approach changes with the business, not just the colour palette.</p>
+          <p>
+            Terrain needs visual proof, clear services and a simple route to an estimate.
+            Forma needs calm information architecture and an understandable path towards contact.
+            The design changes with the job the website needs to do—not just the colour palette.
+          </p>
           <Link href={routes.industries} className={styles.textLink}>Explore the industries <Arrow /></Link>
-          <Link href={routes.services} className={styles.textLink}>See what we can build <Arrow /></Link>
+          <Link href={routes.services} className={styles.textLink}>Explore our services <Arrow /></Link>
         </div>
       </section>
 
@@ -53,8 +56,8 @@ export default function WorkPage() {
         </div>
         <div className={styles.contactBody}>
           <div>
-            <h2 id="work-contact">Something different in mind?</h2>
-            <p>Tell us about your business. We can explore what a website could look like for you.</p>
+            <h2 id="work-contact">Have a website challenge of your own?</h2>
+            <p>Tell us about your business, what the website needs to do and where the current experience falls short.</p>
           </div>
           <ButtonLink href={routes.contact}>Discuss your project</ButtonLink>
         </div>

@@ -16,13 +16,18 @@ export function ProjectPage({ project }: { project: Project }) {
 
   return (
     <PageShell
-      label={project.name}
+      label="Case study"
       title={project.name}
       description={project.description}
       parents={[{ label: "Work", href: routes.work }]}
       introActions={
-        <a className={styles.demoLink} href={project.href} target="_blank" rel="noopener noreferrer"
-          aria-label={`${project.linkLabel}: ${project.name} (opens in a new tab)`}>
+        <a
+          className={styles.demoLink}
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.linkLabel}: ${project.name} (opens in a new tab)`}
+        >
           {project.linkLabel} <Arrow diagonal />
         </a>
       }
@@ -30,23 +35,38 @@ export function ProjectPage({ project }: { project: Project }) {
       <section className={styles.overview} aria-label="Project overview">
         <dl className={styles.projectFacts}>
           <div><dt>Industry</dt><dd>{project.category}</dd></div>
-          <div><dt>Discipline</dt><dd>Website design &amp; development</dd></div>
-          <div><dt>Project type</dt><dd>{project.kind}</dd></div>
+          <div><dt>Service</dt><dd>Website design &amp; development</dd></div>
+          <div><dt>Status</dt><dd>{project.kind}</dd></div>
         </dl>
+
         <figure className={`${styles.heroPreview} ${styles[project.tone]}`}>
           <div className={styles.previewLabel}>
-            <span>Clever Fennec Studio / Work</span>
-            <span>Homepage / Desktop</span>
+            <span>CF / Case study</span>
+            <span>Homepage concept / Desktop</span>
           </div>
-          <Image src={project.image} alt={project.imageAlt} loading="eager" width={1200} height={750} sizes="(max-width: 900px) 85vw, (max-width: 1440px) 84vw, 1200px" className={styles.heroImage} />
-          <figcaption>Actual website preview / {project.kind}</figcaption>
+          <div className={styles.heroImageFrame}>
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              loading="eager"
+              width={1200}
+              height={750}
+              sizes="(max-width: 900px) 85vw, (max-width: 1440px) 84vw, 1200px"
+              className={styles.heroImage}
+            />
+          </div>
+          <figcaption>
+            <span>Actual interface preview</span>
+            <span>{project.kind}</span>
+          </figcaption>
         </figure>
+
         <p className={styles.note}>Self-initiated portfolio concept, not commissioned client work.</p>
       </section>
 
       <section className={styles.brief} aria-labelledby="brief-heading">
         <div className={styles.sectionLabel}>
-          <p className="eyebrow">01 / The brief</p>
+          <p className="eyebrow">01 / Project context</p>
           <h2 id="brief-heading">{study.headline}</h2>
         </div>
         <div className={styles.briefContent}>
@@ -64,8 +84,8 @@ export function ProjectPage({ project }: { project: Project }) {
 
       <section className={styles.decisions} aria-labelledby="decisions-heading">
         <div className={styles.decisionsHeading}>
-          <p className="eyebrow">02 / Design decisions</p>
-          <h2 id="decisions-heading">Why it is designed this way<span>.</span></h2>
+          <p className="eyebrow">02 / Design direction</p>
+          <h2 id="decisions-heading">Three decisions shaping the experience<span>.</span></h2>
         </div>
         <ol className={styles.decisionList}>
           {study.decisions.map((decision, index) => (
@@ -81,46 +101,73 @@ export function ProjectPage({ project }: { project: Project }) {
       <section className={styles.journey} aria-labelledby="journey-heading">
         <div className={styles.journeyHeading}>
           <div className={styles.sectionLabel}>
-            <p className="eyebrow">03 / The experience</p>
+            <p className="eyebrow">03 / Key journey</p>
             <h2 id="journey-heading">{study.journey.title}</h2>
           </div>
           <p className={styles.bodyText}>{study.journey.description}</p>
         </div>
+
         <div className={`${styles.journeyVisuals} ${styles[project.tone]}`}>
           <figure className={styles.desktopCapture}>
-            <Image {...study.journey.desktop} alt={study.journey.desktop.alt} sizes="(max-width: 800px) 85vw, (max-width: 1440px) 61vw, 850px" className={styles.capture} />
-            <figcaption>Desktop / Website excerpt</figcaption>
+            <div className={styles.captureFrame}>
+              <Image
+                {...study.journey.desktop}
+                alt={study.journey.desktop.alt}
+                sizes="(max-width: 800px) 85vw, (max-width: 1440px) 61vw, 850px"
+                className={styles.capture}
+              />
+            </div>
+            <figcaption>Desktop / Experience excerpt</figcaption>
           </figure>
           <figure className={styles.mobileCapture}>
-            <Image {...study.journey.mobile} alt={study.journey.mobile.alt} sizes="(max-width: 800px) 75vw, (max-width: 1440px) 22vw, 300px" className={styles.capture} />
-            <figcaption>Mobile / Interaction excerpt</figcaption>
+            <div className={styles.captureFrame}>
+              <Image
+                {...study.journey.mobile}
+                alt={study.journey.mobile.alt}
+                sizes="(max-width: 800px) 75vw, (max-width: 1440px) 22vw, 300px"
+                className={styles.capture}
+              />
+            </div>
+            <figcaption>Mobile / Experience excerpt</figcaption>
           </figure>
         </div>
-        <p className={styles.limitation}><span className="eyebrow">Prototype note</span>{study.journey.limitation}</p>
+
+        <div className={styles.prototypeNote}>
+          <span className="eyebrow">Prototype note</span>
+          <p>{study.journey.limitation}</p>
+        </div>
       </section>
 
       <section className={styles.takeaway} aria-labelledby="takeaway-heading">
         <div>
-          <p className="eyebrow">04 / What this demonstrates</p>
-          <h2 id="takeaway-heading">Designed around real needs<span>.</span></h2>
+          <p className="eyebrow">04 / What the concept shows</p>
+          <h2 id="takeaway-heading">A clear job to do<span>.</span></h2>
         </div>
         <div className={styles.takeawayCopy}>
           <p>{study.takeaway}</p>
-          <p className={styles.note}>The concept has not been evaluated against real client or business performance metrics.</p>
-          {industry && <Link className={styles.lightLink} href={industryPath(industry.slug)}>Explore {industry.name.toLowerCase()} <Arrow /></Link>}
+          <p className={styles.note}>No client results or business-performance metrics are claimed for this independent concept.</p>
+          {industry && (
+            <Link className={styles.lightLink} href={industryPath(industry.slug)}>
+              Explore {industry.name.toLowerCase()} <Arrow />
+            </Link>
+          )}
         </div>
       </section>
 
       {next && (
         <section className={styles.related} aria-labelledby="related-heading">
           <div>
-            <p className="eyebrow">Keep exploring</p>
-            <h2 id="related-heading">More from the portfolio.</h2>
+            <p className="eyebrow">Next case study</p>
+            <h2 id="related-heading">Explore another direction.</h2>
             <Link className={styles.textLink} href={routes.work}>All work <Arrow /></Link>
           </div>
           <Link href={projectPath(next.id)} className={styles.relatedProject}>
-            <Image src={next.image} alt="" width={1200} height={750} sizes="(max-width: 600px) 85vw, 240px" />
-            <span><small>{next.category}</small><strong>{next.name}</strong></span>
+            <Image src={next.image} alt="" width={1200} height={750} sizes="(max-width: 600px) 85vw, 260px" />
+            <span>
+              <small>{next.category}</small>
+              <strong>{next.name}</strong>
+              <em>{next.kind}</em>
+            </span>
             <Arrow />
           </Link>
         </section>
@@ -129,8 +176,8 @@ export function ProjectPage({ project }: { project: Project }) {
       <section className={styles.contact} aria-labelledby="case-contact">
         <div>
           <p className="eyebrow">Your next project</p>
-          <h2 id="case-contact">Have something in mind?</h2>
-          <p>Tell us what your business needs. We can discuss a website shaped around your own goals.</p>
+          <h2 id="case-contact">Have a website challenge of your own?</h2>
+          <p>Tell us about your business, what the website needs to do and where you would like the experience to work better.</p>
         </div>
         <ButtonLink href={routes.contact}>Discuss your project</ButtonLink>
       </section>

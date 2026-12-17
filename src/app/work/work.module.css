@@ -14,8 +14,15 @@
 .galleryHeader > span { color: var(--color-muted); font-size: 0.875rem; }
 .count { color: var(--color-muted); font-size: 0.8rem; font-weight: 600; }
 
-.projects { display: grid; gap: clamp(2rem, 4vw, 4rem); }
-.note { color: var(--color-muted); font-size: 0.875rem; margin-top: 1.2rem; max-width: 80ch; }
+.projects { display: grid; gap: clamp(2.5rem, 5vw, 5rem); }
+.note {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  margin-top: 1.35rem;
+  max-width: 82ch;
+  text-wrap: pretty;
+}
 
 .context {
   display: grid;
@@ -31,13 +38,20 @@
   font-size: clamp(2.1rem, 4.2vw, 4.25rem);
   line-height: 1.1;
   letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 .context h2 { margin-top: 1.1rem; }
 .period { color: var(--color-orange); }
 
 .contextCopy { display: grid; gap: 0.75rem; justify-items: start; }
-.contextCopy p { color: var(--color-muted); max-width: 52ch; margin-bottom: 0.75rem; }
+.contextCopy p {
+  color: var(--color-muted);
+  max-width: 54ch;
+  margin-bottom: 0.75rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
 
 .textLink {
   display: inline-flex;
@@ -70,12 +84,32 @@
 }
 
 .contactLabel > span { font-size: 0.875rem; color: var(--color-stone); }
-.contactBody { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 2rem; padding-top: clamp(1.75rem, 4vw, 3.5rem); }
-.contactBody h2 { max-width: 18ch; }
-.contactBody p { margin-top: 1rem; color: var(--color-stone); max-width: 50ch; }
+.contactBody {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.5rem 2rem;
+  padding-top: clamp(1.75rem, 4vw, 3.5rem);
+}
+.contactBody h2 { max-width: 17ch; }
+.contactBody p {
+  margin-top: 1rem;
+  color: var(--color-stone);
+  max-width: 54ch;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
 .contactBody a:focus-visible { outline-color: var(--color-canvas); }
 
 @media (max-width: 800px) {
   .context { grid-template-columns: minmax(0, 1fr); }
   .contactBody { align-items: start; }
+}
+
+@media (max-width: 480px) {
+  .context,
+  .contact {
+    padding: 1.25rem;
+  }
 }

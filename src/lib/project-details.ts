@@ -21,26 +21,26 @@ type CaseStudy = {
 export const projectDetails = {
   "terrain-outdoor-co": {
     headline: "Showing the work. Making the next step clear.",
-    brief: "Terrain explores a website for an outdoor services business offering landscape design, hardscaping, pool care and outdoor living. The challenge was to bring related services together without making the site feel like a catalogue, while giving property owners a clear route to an estimate enquiry.",
+    brief: "Terrain is an independent concept for an outdoor services business spanning landscape design, hardscaping, pool care and outdoor living. The design challenge was to bring related services together without turning the site into a catalogue, while giving project imagery enough space to build confidence and keeping the route to an estimate easy to understand.",
     audience: "Homeowners exploring outdoor improvements, comparing services or looking for ongoing property care.",
     scope: ["Website structure & content direction", "Responsive visual design", "Multi-page frontend", "Estimate enquiry prototype"],
     decisions: [
       {
         title: "Let the spaces lead.",
-        description: "Large outdoor imagery, subdued greens and a serif accent set the visual direction. Example projects give visitors a feel for the kinds of spaces the business could help create.",
+        description: "Large outdoor imagery carries the visual story, supported by subdued greens and a restrained serif accent. The interface gives project examples room to establish the kind of work the concept represents.",
       },
       {
         title: "Make the services easy to compare.",
-        description: "Landscape design, hardscaping, pool care and outdoor living have distinct service sections. A dedicated services page and project gallery let visitors move between what the business offers and examples of the work.",
+        description: "Landscape design, hardscaping, pool care and outdoor living have distinct places in the structure. Visitors can move between service information and project examples without losing context.",
       },
       {
         title: "Reduce uncertainty before an enquiry.",
-        description: "The homepage introduces the working process, while the contact page asks about the property, services of interest and timing. Visitors do not have to know the exact project scope before getting started.",
+        description: "The process is introduced before contact, and the enquiry prototype asks for the property, services of interest and timing. A visitor can start without already knowing the exact project scope.",
       },
     ],
     journey: {
       title: "From browsing to an estimate enquiry.",
-      description: "The contact concept gives homeowners a structured way to describe their property and preferences. The form includes service interests, timing and a message, with a clear explanation of the intended next steps.",
+      description: "The enquiry concept turns a vague “contact us” moment into a more useful starting point. Homeowners can describe their property, select service interests, share timing and add context before the intended follow-up conversation.",
       limitation: "The estimate form is a frontend demonstration only: it does not deliver enquiries or connect to a CRM.",
       desktop: {
         src: "/images/work/terrain-enquiry-desktop.webp",
@@ -53,30 +53,30 @@ export const projectDetails = {
         width: 390, height: 844,
       },
     },
-    takeaway: "The concept shows how visual credibility, a clear service structure and a considered enquiry flow can work together for an outdoor services website.",
+    takeaway: "Terrain demonstrates a website direction where visual proof, service clarity and a considered enquiry path support the same goal: helping a homeowner understand the offer and know how to begin.",
   },
   "forma-dental-studio": {
     headline: "A calmer way to find the next step.",
-    brief: "Forma explores a website for an independent dental practice. Visitors may be comparing treatments, unfamiliar with a first appointment, or simply looking for contact information. The design puts those practical questions at the centre of the experience.",
+    brief: "Forma is an independent concept for a dental practice. A visitor may be comparing treatments, preparing for a first appointment or simply trying to find the right contact route. The design challenge was to organise those practical needs without making the experience feel dense or overly clinical.",
     audience: "New and returning patients exploring treatment information, preparing for a first visit or deciding how to contact a practice.",
     scope: ["Website architecture & content direction", "Responsive visual design", "Treatment and patient information pages", "Visit-planning prototype"],
     decisions: [
       {
-        title: "A welcoming visual language.",
-        description: "Warm ivory, forest green, rounded photography and a clear editorial type hierarchy create a calmer tone than a heavily clinical layout. The homepage pairs a human portrait with an obvious route to visit information.",
+        title: "Use a more welcoming visual language.",
+        description: "Warm ivory, forest green, rounded photography and a clear editorial hierarchy create a softer tone than a heavily clinical layout. The homepage combines a human introduction with an obvious route to practical visit information.",
       },
       {
-        title: "Organise information around patient needs.",
-        description: "Treatments are grouped into general, cosmetic and restorative dentistry. Separate first-visit, insurance and patient resource pages help visitors find relevant information without placing every detail on the homepage.",
+        title: "Organise around patient questions.",
+        description: "Treatments are grouped into general, cosmetic and restorative dentistry, while first-visit, insurance and patient-resource information has its own structure. The homepage does not have to carry every answer.",
       },
       {
         title: "Make visit planning understandable.",
-        description: "The appointment concept guides visitors through patient type, visit type and a preferences review. First-visit information and urgent-care guidance remain separate from routine visit planning.",
+        description: "The appointment concept guides a visitor through patient type, visit type and preferences before a review step. It demonstrates how interaction can clarify a next step without collecting sensitive medical details.",
       },
     ],
     journey: {
       title: "A visit planner, not a scheduling engine.",
-      description: "A three-step interface helps visitors explore their preferences, review their choices and find preparation information. The experience demonstrates a possible interaction without asking for sensitive medical details.",
+      description: "The three-step concept helps visitors explore preferences, review their choices and find preparation information. Its purpose is to make the path towards a visit easier to understand, while staying clearly separate from real clinical or scheduling infrastructure.",
       limitation: "This is a demo visit planner, not live booking. No appointment is requested or confirmed, and no patient records are collected.",
       desktop: {
         src: "/images/work/forma-visit-desktop.webp",
@@ -89,6 +89,6 @@ export const projectDetails = {
         width: 390, height: 844,
       },
     },
-    takeaway: "The concept demonstrates how a practice website can organise information and guide visitors towards the appropriate next step, while keeping the prototype distinct from real clinical or booking services.",
+    takeaway: "Forma demonstrates how a practice website can make information feel calmer and more navigable while guiding visitors towards an appropriate next step without pretending the prototype is a live healthcare service.",
   },
 } satisfies Record<Project["id"], CaseStudy>;
