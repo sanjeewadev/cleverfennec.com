@@ -9,33 +9,18 @@ export function Contact() {
     <section id="contact" tabIndex={-1} className={styles.section} aria-labelledby="contact-heading">
       <div className="container">
         <div className={styles.label}>
-          <p className="eyebrow">05 / Start a conversation</p>
-          <span>Project enquiries &amp; collaborations</span>
+          <p>05 / Let&apos;s connect</p>
+          <Arrow diagonal />
         </div>
-        <div className={styles.layout}>
-          <div className={styles.intro}>
-            <h2 id="contact-heading">Let&apos;s talk about<br className={styles.break} /> your website.</h2>
-            <p>
-              Starting something new or improving an existing site? Tell us about
-              your business, what you need and where you&apos;d like to get to.
-            </p>
-          </div>
-          <div className={styles.enquiry}>
-            <h3>A few details to get started</h3>
-            <ul className={styles.details}>
-              <li>Your business or organisation</li>
-              <li>What you need help with</li>
-              <li>When you&apos;d like to get started</li>
-            </ul>
-            <Link className={styles.button} href={routes.contact}>
-              Prepare an enquiry <Arrow diagonal />
-            </Link>
-            <p className={styles.hint}>Share your project details and prepare an email.</p>
-            <div className={styles.address}>
-              <span>Or email directly</span>
-              <a href={contactHref}>{contactEmail}</a>
-            </div>
-          </div>
+        <div className={styles.intro}>
+          <h2 id="contact-heading">Good things start<span>with a conversation.</span></h2>
+          <p>Have an idea, a challenge or something you want to improve? Let&apos;s explore what&apos;s possible.</p>
+          <Link className={styles.button} href={routes.contact}>Let&apos;s talk <Arrow diagonal /></Link>
+          <a className={styles.email} href={contactHref}>{contactEmail}</a>
+        </div>
+        <div className={styles.footer}>
+          <span>Open to new projects.</span>
+          <span>Working internationally.</span>
         </div>
       </div>
     </section>
