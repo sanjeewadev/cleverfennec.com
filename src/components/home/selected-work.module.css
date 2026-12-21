@@ -1,55 +1,74 @@
 .section {
-  padding-block: 1.75rem var(--section-space);
-  border-top: 1px solid var(--color-border);
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(2.5rem, 5vw, 5rem) var(--section-space);
+  border-top: 1px solid #d2d5d2;
 }
-
-.sectionLabel {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  background: #f8f9f9;
+  z-index: -1;
 }
-
-.sectionLabel > span {
-  color: var(--color-muted);
-  font-size: 0.8125rem;
+.eyebrow {
+  color: #555957;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .09em;
+  text-transform: uppercase;
 }
-
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
   align-items: end;
   gap: 2rem;
-  margin-block: clamp(2.2rem, 4.5vw, 4rem) clamp(2rem, 3.5vw, 3.5rem);
+  margin-block: 1.5rem clamp(2rem, 4vw, 3.5rem);
 }
-
 .intro h2 {
-  font-size: clamp(2.4rem, 5.6vw, 5.25rem);
-  line-height: 1.06;
-  letter-spacing: -0.05em;
-  text-wrap: balance;
+  font-size: clamp(2.25rem, 4.5vw, 4rem);
+  font-weight: 600;
+  letter-spacing: -.055em;
+  line-height: 1.08;
 }
-
-.period {
-  color: var(--color-orange);
+.intro h2 span { display: block; color: #707572; }
+.intro p { max-width: 44ch; color: #555957; font-size: clamp(.875rem, 1.2vw, 1rem); line-height: 1.65; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 4rem); align-items: start; }
+.project { min-width: 0; }
+.project:nth-child(even) { margin-top: clamp(2rem, 6vw, 6rem); }
+.projectLink { display: block; }
+.preview {
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2.75rem);
+  overflow: hidden;
+  border-radius: 3px;
 }
-
-.intro p {
-  max-width: 43ch;
-  color: var(--color-muted);
-  font-size: clamp(1rem, 1.35vw, 1.1875rem);
-  line-height: 1.7;
-  text-wrap: pretty;
+.outdoor { background: #e0e4d9; }
+.dental { background: #e9dfd4; }
+.image { width: 100%; height: auto; object-fit: contain; transition: transform 650ms cubic-bezier(.2,.7,.2,1); }
+.details { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.15rem; }
+.details h3 { font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
+.details p { color: #555957; font-size: .875rem; margin-top: .35rem; }
+.arrow { display: grid; place-items: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; border: 1px solid #a9ada9; border-radius: 50%; transition: background 180ms ease, color 180ms ease, border-color 180ms ease; }
+.arrow svg { transition: transform 180ms ease; }
+.caption { color: #555957; font-size: .75rem; margin-top: .65rem; }
+.footer { border-top: 1px solid #d2d5d2; margin-top: clamp(2rem, 4vw, 3.5rem); padding-top: 1.75rem; display: flex; justify-content: center; }
+.cta { display: inline-flex; align-items: center; gap: .8rem; min-height: 44px; padding: .7rem 1.3rem; border-radius: 999px; background: #171717; color: white; font-size: .875rem; font-weight: 600; transition: background 180ms ease; }
+@media (hover: hover) {
+  .projectLink:hover .image { transform: scale(1.045); }
+  .projectLink:hover .arrow { background: #171717; border-color: #171717; color: white; }
+  .projectLink:hover .arrow svg { transform: translate(1px,-1px); }
+  .cta:hover { background: #383838; }
 }
-
-@media (max-width: 900px) {
-  .intro {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
+.projectLink:focus-visible .arrow { background: #171717; color: white; }
+@media (max-width: 760px) {
+  .intro, .gallery { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .gallery { gap: 2rem; }
+  .project:nth-child(even) { margin-top: 0; }
+  .preview { aspect-ratio: 5 / 4; }
 }
-
-@media (max-width: 480px) {
-  .intro { margin-block: 1.75rem 1.75rem; }
+@media (prefers-reduced-motion: reduce) {
+  .projectLink:hover .image, .projectLink:hover .arrow svg { transform: none; }
 }
