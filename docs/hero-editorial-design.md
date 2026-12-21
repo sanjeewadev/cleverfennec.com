@@ -1,4 +1,18 @@
-# Editorial homepage hero — approved direction
+# Editorial homepage hero — design history and current direction
+
+## Current direction: Organic Editorial (2026-12-21)
+
+The owner superseded the ribbon-based design below with a new, simpler original composition inspired by asymmetric editorial design. Keep the warm ivory site canvas and canonical header; use oversized right-aligned Syne ExtraBold, ample negative space, original soft orange organic CSS form at the lower right, and supporting copy/actions at the lower left. No stars, stripes, ribbons or quarter circles. Retain semantic H1, existing CTA destinations, truthful studio copy and footer detail. At narrow widths the heading and intro stack, and the shape remains within the headline area.
+
+- New Chat 1: static responsive layout, no custom animation or new dependencies.
+- New Chat 2: controlled organic motion, headline entrance and subtle pointer response, with reduced-motion support.
+- New Chat 3: final visual polish, responsive/accessibility/performance QA.
+
+Chat 1 static verification: production lint/build passed; Chromium checked 320, 390, 768, 900, 901, 1024, 1280, 1440 and 1920px with no page errors, horizontal overflow, headline wrapping or legacy ribbon requests. Both CTA routes were exercised by keyboard, and the heading remains visible with JavaScript disabled.
+
+Only the hero component and its CSS module change at runtime. The original ribbon assets remain available but are no longer requested. All other sections and main are unchanged.
+
+## Historical direction (superseded)
 
 Owner selected the second editorial mockup on 2026-12-21. This is a bounded homepage hero redesign, not a site-wide rebrand or restart of launch phases. Existing brand rules remain authoritative outside the hero.
 
@@ -28,4 +42,4 @@ Complete: dev source and repository agreement reviewed, selected reference inspe
 ## Stage 2 status
 Complete: responsive editorial layout implemented in `src/components/home/hero.tsx` and `hero.module.css`. The heading uses the local Syne font, real text and CSS geometric accents. The existing project/contact links and studio description remain. The artwork is decorative and uses a responsive source; on narrow screens it follows the CTA instead of sitting behind it. No global stylesheet, header, subsequent homepage section or other page was changed. No runtime dependencies added.
 
-Static implementation verified with lint, production build and Chromium at 320, 390, 768, 901, 1024, 1280, 1440 and 1920px. Stage 3 remains pending for motion, reduced-motion and final accessibility/performance checks.
+Static implementation verified with lint, production build and Chromium at 320, 390, 768, 901, 1024, 1280, 1440 and 1920px. The former Stage 3 is cancelled in favor of the new Organic Editorial sequence above.

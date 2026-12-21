@@ -167,13 +167,13 @@ uses the same OFL fonts documented above.
 
 ## Hero artwork
 
-The current homepage hero uses the owner-approved editorial composition: a locally
-hosted Syne headline, CSS geometric accents, and original orange/ivory/charcoal
-ribbon artwork. The responsive WebPs in `public/images/hero/` are precompressed;
-the font license is retained in `src/app/fonts/`. The art is decorative; the
-headline, studio description and calls to action remain accessible HTML. No
-runtime dependency or external asset request was added. See
-`docs/hero-editorial-design.md` for the staged redesign.
+The current Organic Editorial homepage hero uses a locally hosted Syne headline,
+an asymmetric responsive composition, and a soft decorative orange CSS form.
+The font license is retained in `src/app/fonts/`. The headline, studio
+description and calls to action remain normal accessible HTML. No runtime
+dependency or external asset request was added; former ribbon WebPs remain
+available but are not loaded. Custom motion is reserved for the next step.
+See `docs/hero-editorial-design.md` for the redesign history and plan.
 
 ## Selected work and services
 
@@ -219,7 +219,7 @@ dependency is required for this version.
 ## Homepage quality review
 
 The homepage remains statically prerendered, with self-hosted fonts and local
-responsive images. The hero uses locally hosted ribbon artwork; project images use
+responsive images. The hero uses a decorative CSS form; project images use
 native lazy loading through Next Image. The header logo loads eagerly, and
 mobile navigation remains available with JavaScript disabled. No animation,
 analytics, form or CMS

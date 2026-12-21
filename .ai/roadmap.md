@@ -29,13 +29,15 @@ Guardrails preserved:
 - the Contact experience still has no backend or automatic submission,
 - no automatic continuation into launch phases 9–10.
 
-## Owner-approved homepage hero redesign
+## Owner-approved Organic Editorial homepage hero redesign
 
-- Chat 1 — completed: repository/design review, original ribbon imagery in optimized WebP, licensed Syne display font and implementation specification.
-- Chat 2 — completed: implemented the approved editorial composition, responsive layout and existing CTA routes.
-- Chat 3 — pending: refined motion, accessibility, responsive and performance checks.
+The previous ribbon-based direction is superseded by the owner on 2026-12-21, after its static implementation; its planned motion stage is cancelled. The new three-chat sequence is:
 
-This is a targeted exception to the completed refinement cycle. No other pages, services, brand logo, or launch phases are reopened. See `docs/hero-editorial-design.md`.
+- Chat 1 — completed: original minimalist asymmetric composition, scoped Syne headline, static CSS orange form, responsive layout and existing CTA routes.
+- Chat 2 — pending: restrained organic motion, headline reveal and cursor response with reduced-motion handling.
+- Chat 3 — pending: final visual polish, accessibility, responsive and performance QA.
+
+This is a targeted exception to the completed refinement cycle. No other pages, services, global styles, brand logo, or launch phases are reopened. See `docs/hero-editorial-design.md`.
 
 ## Website completion
 

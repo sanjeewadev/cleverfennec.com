@@ -8,186 +8,108 @@
 
 .hero {
   container-type: inline-size;
-  padding-block: clamp(1.6rem, 3.2vw, 3rem) clamp(2rem, 3vw, 3rem);
-}
-
-.kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin-bottom: clamp(0.9rem, 2vw, 1.6rem);
-  color: var(--color-muted);
-}
-
-.kicker::before {
-  content: "";
-  inline-size: 0.52rem;
-  block-size: 0.52rem;
-  background: var(--color-orange);
-  border-radius: 50%;
-  flex: none;
+  padding-bottom: clamp(1.75rem, 3vw, 3rem);
 }
 
 .composition {
+  display: grid;
+  grid-template-columns: minmax(0, 27fr) minmax(0, 73fr);
+  align-items: end;
+  gap: clamp(1rem, 3cqi, 2.5rem);
   position: relative;
   isolation: isolate;
-  border-top: 1px solid var(--color-border);
-  padding-top: clamp(0.8rem, 1.6cqi, 1.5rem);
-  padding-bottom: calc(clamp(5rem, 13.5cqi, 12rem) + 1.5rem);
+  min-height: clamp(28rem, 40cqi, 35rem);
+  padding-block: clamp(4rem, 8cqi, 7rem) clamp(3.25rem, 5.5cqi, 5rem);
 }
-
-.composition::before,
-.composition::after {
-  content: "";
-  position: absolute;
-  top: -0.25rem;
-  width: 1px;
-  height: 0.5rem;
-  background: var(--color-control-border);
-}
-
-.composition::before { left: 0; }
-.composition::after { right: 0; }
 
 .typography {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
   position: relative;
   z-index: 1;
-  --headline-size: clamp(1.25rem, 7.4cqi, 7rem);
 }
 
 .heading {
   font-family: "Clever Fennec Hero", var(--font-display);
-  font-size: var(--headline-size);
+  font-size: clamp(1.5rem, 5.88cqi, 6.4rem);
   font-weight: 800;
-  line-height: 0.90;
-  letter-spacing: -0.036em;
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-align: right;
   text-transform: uppercase;
   color: var(--color-ink);
 }
 
 .line {
   display: block;
-  width: fit-content;
-  max-width: 100%;
   overflow-wrap: anywhere;
 }
 
-.line.inset {
-  margin-inline-start: 1.35em;
-  max-width: calc(100% - 1.35em);
-}
-
-.muted {
-  /* Muted, but with sufficient contrast against warm ivory. */
-  color: #706c65;
-}
-
-.period {
-  color: var(--color-orange);
-}
-
-.corner {
-  display: flex;
-  gap: 0.4em;
-  position: absolute;
-  top: 0.1em;
-  right: 0;
-  font-size: var(--headline-size);
-  align-items: stretch;
-  height: 0.78em;
-  pointer-events: none;
-}
-
-.quarter {
-  display: block;
-  width: 0.78em;
-  border-radius: 0 0 100% 0;
-  background: var(--color-orange);
-}
-
-.hatching {
-  display: block;
-  width: 0.4em;
-  background: repeating-linear-gradient(135deg, transparent 0 4px, var(--color-control-border) 4px 5px);
-  opacity: 0.75;
-}
-
-.motif {
-  position: absolute;
-  left: 0;
-  top: calc(var(--headline-size) * 1.87);
-  width: calc(var(--headline-size) * 1.02);
-  display: grid;
-  justify-items: start;
-  gap: calc(var(--headline-size) * 0.21);
-  pointer-events: none;
-}
-
-.sparkCircle {
-  width: calc(var(--headline-size) * 0.8);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--color-orange);
-  color: var(--color-ink);
-}
-
-.spark {
-  font-family: sans-serif;
-  font-size: calc(var(--headline-size) * 0.53);
-  line-height: 1;
-}
-
-.stripes {
-  width: 100%;
-  height: calc(var(--headline-size) * 0.38);
-  background: repeating-linear-gradient(to bottom, var(--color-orange) 0 11%, transparent 11% 25%);
-}
-
+/* A single original organic silhouette, built with CSS rather than image or
+   canvas assets. Only this decorative viewport clips the form, never text. */
 .artwork {
   position: absolute;
-  inset: auto 0 0;
-  z-index: -1;
+  inset: 0 0 0 30%;
   pointer-events: none;
-  /* Blend the artwork's warm background into the existing site canvas. */
-  mask-image: linear-gradient(to bottom, transparent, #000 18%);
+  overflow: hidden;
+  z-index: -1;
+  mask-image: linear-gradient(to bottom, #000 75%, transparent 100%),
+    linear-gradient(to right, transparent, #000 26%, #000 91%, transparent);
+  mask-composite: intersect;
 }
 
-.ribbon {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3;
-  object-fit: cover;
-  object-position: right bottom;
+.form {
+  position: absolute;
+  width: 67%;
+  height: 66%;
+  right: -6%;
+  bottom: -7%;
+  border-radius: 48% 52% 38% 62% / 60% 40% 60% 40%;
+  transform: rotate(-26deg);
+  background: radial-gradient(ellipse at 40% 25%, #ff9a51 0%, var(--color-orange) 43%, #f64b17 80%);
+  filter: blur(clamp(1.3rem, 2.8cqi, 2.6rem));
+  opacity: 0.9;
 }
 
 .intro {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
   position: relative;
   z-index: 1;
-  margin-top: clamp(1.3rem, 2.2cqi, 2rem);
-  max-width: min(55%, 36rem);
+  padding-bottom: 0.25rem;
+}
+
+.kicker {
+  margin-bottom: 0.8rem;
+  color: var(--color-ink);
+  font-size: clamp(0.83rem, 1.15cqi, 1rem);
+  font-weight: 650;
+  line-height: 1.4;
 }
 
 .description {
-  max-width: 44ch;
+  max-width: 36ch;
   color: var(--color-muted);
-  font-size: clamp(1rem, 1.4cqi, 1.125rem);
+  font-size: clamp(1rem, 1.3cqi, 1.125rem);
   line-height: 1.55;
   text-wrap: pretty;
 }
 
 .actions {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 0.6rem clamp(1.1rem, 2.2cqi, 2rem);
-  margin-top: 1rem;
+  align-items: center;
+  gap: 0.35rem 1.2rem;
+  margin-top: 1.3rem;
 }
 
 .actions > a:first-child {
   min-height: 3.15rem;
   border-radius: 0;
+  background: var(--color-ink);
+  color: var(--color-white);
 }
 
 .workLink {
@@ -207,7 +129,13 @@
 }
 
 @media (hover: hover) {
-  .workLink:hover { text-decoration-color: var(--color-orange); }
+  .actions > a:first-child:hover {
+    background: #383530;
+  }
+
+  .workLink:hover {
+    text-decoration-color: var(--color-orange);
+  }
 }
 
 .detail {
@@ -218,60 +146,73 @@
   gap: 0.55rem 1.5rem;
   border-top: 1px solid var(--color-border);
   padding-top: 1rem;
-  margin-top: 1rem;
   color: var(--color-muted);
   font-size: 0.8125rem;
   font-weight: 500;
 }
 
-.detail span { margin-inline: 0.35em; }
+.detail span {
+  margin-inline: 0.35em;
+}
 
 @media (max-width: 900px) {
   .composition {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    gap: clamp(2.5rem, 8cqi, 4.5rem);
+    padding-block: clamp(3rem, 9cqi, 5rem) 2.25rem;
+  }
+
+  .typography,
+  .intro {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .heading {
+    font-size: clamp(1.4rem, 8.1cqi, 5rem);
+    line-height: 0.96;
+  }
+
+  .artwork {
+    inset: 0 0 auto 15%;
+    height: calc(clamp(3rem, 9cqi, 5rem) + 33cqi + 1rem);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%),
+      linear-gradient(to right, transparent, #000 30%, #000 88%, transparent);
+  }
+
+  .form {
+    right: -8%;
+    bottom: -12%;
+    height: 60%;
+    width: 86%;
+    opacity: 0.8;
+  }
+
+  .intro {
     padding-bottom: 0;
   }
 
-  .typography {
-    --headline-size: clamp(1.25rem, 8.15cqi, 5rem);
-  }
-
-  .heading { line-height: 0.94; }
-  .motif { top: calc(var(--headline-size) * 1.95); }
-  .corner { display: none; }
-
-  .intro { max-width: 100%; }
-
-  .artwork {
-    position: relative;
-    inset: auto;
-    order: 1;
-    z-index: 0;
-    margin-top: 1.3rem;
-    mask-image: linear-gradient(to bottom, transparent, #000 22%);
+  .description {
+    max-width: 44ch;
   }
 }
 
 @media (max-width: 480px) {
-  .hero { padding-block: 1.5rem 2rem; }
+  .composition {
+    gap: 2rem;
+    padding-block: 3rem 1.75rem;
+  }
 
   .heading {
-    letter-spacing: -0.04em;
-    line-height: 0.98;
+    font-size: 8.1cqi;
+    letter-spacing: -0.045em;
+    line-height: 1;
   }
 
-  .line.inset {
-    margin-inline-start: 1.15em;
-    max-width: calc(100% - 1.15em);
+  .artwork {
+    height: calc(3rem + 34cqi + 1rem);
   }
-
-  .motif {
-    top: calc(var(--headline-size) * 2.04);
-    width: calc(var(--headline-size) * 0.85);
-  }
-
-  .ribbon { aspect-ratio: 2.1; }
 
   .detail {
     flex-direction: column;

@@ -39,7 +39,7 @@ Unknown routes currently use the default Next.js 404.
 
 ## Assets/rendering
 
-Static marketing pages are prerendered where practical. Fonts are self-hosted Manrope and DM Sans. Project imagery is local and uses Next Image where appropriate. The homepage editorial hero uses a scoped, locally hosted Syne Latin WOFF2 (OFL), CSS geometric accents, a semantic H1 and responsive original ribbon WebPs under `public/images/hero/`. The smaller WebP is selected at widths up to 700px; both are precompressed and served locally. Header, global fonts and later homepage sections remain unchanged.
+Static marketing pages are prerendered where practical. Fonts are self-hosted Manrope and DM Sans. Project imagery is local and uses Next Image where appropriate. The Organic Editorial homepage hero uses a scoped, locally hosted Syne Latin WOFF2 (OFL), a semantic H1, an asymmetric CSS grid that stacks on narrower screens, and an isolated decorative orange CSS form. The former ribbon WebPs under `public/images/hero/` are retained but no longer requested. The layout is static until the separately approved motion stage; no client-side dependency or external asset is needed. Header, global fonts and later homepage sections remain unchanged.
 
 ## Metadata/indexing
 

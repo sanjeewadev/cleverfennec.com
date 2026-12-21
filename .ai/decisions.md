@@ -88,8 +88,15 @@ Store durable AI project context in `AGENTS.md` and `.ai/`. Committed project kn
 **Implication:** Keep the portrait factual and restrained; do not turn the About page into a duplicate personal portfolio.
 
 ## D-017 — Bounded editorial homepage hero redesign
-**Status:** active  
+**Status:** superseded by D-018  
 **Date:** 2026-12-21  
 **Decision:** Implement the owner's selected editorial mockup with bold uppercase typography, orange geometric accents, and original folded-ribbon art. Use Syne ExtraBold for the hero only; retain canonical brand assets and Manrope/DM Sans elsewhere.  
 **Reason:** The homepage must communicate the studio's design capability at first glance.  
 **Implication:** Limit work to the hero in three chats, preserve all other sections, routes and public offers, and do not modify main or resume launch phases. See `docs/hero-editorial-design.md`.
+
+## D-018 — Organic Editorial homepage hero
+**Status:** active  
+**Date:** 2026-12-21  
+**Decision:** Replace the ribbon-heavy layout with the owner's preferred minimal asymmetric composition: right-aligned Syne headline, warm ivory and a single soft organic orange form. Preserve existing copy, CTA destinations, brand and all other sections.  
+**Reason:** The owner prefers expressiveness through typography, whitespace and controlled motion rather than many graphic elements.  
+**Implication:** New Chat 1 static layout; Chat 2 motion; Chat 3 final QA. Previous artwork remains in Git history and assets; no main or production changes. Do not reproduce another studio's exact design.
