@@ -1,6 +1,6 @@
 # Current Status
 
-**Last updated:** 2026-12-17  
+**Last updated:** 2026-12-21  
 **Repository branch for active work:** `dev`
 
 ## Executive summary
@@ -95,4 +95,4 @@ The Contact experience remains browser-side email-draft preparation only. There 
 
 ## Current priority
 
-Return to the next deliberate commercial or launch decision. Do not continue polishing the current pages without a concrete reason, and do not begin phases 9–10 automatically.
+Owner-authorized bounded homepage hero redesign is active on `dev` because the existing hero does not communicate the studio's design capability strongly enough. Chat 1: approved editorial composition documented; original ribbon artwork and licensed, locally hosted Syne display font prepared. The displayed hero is unchanged. Next: Chat 2 implement the hero from `docs/hero-editorial-design.md`, then Chat 3 motion and QA. Preserve all other sections and global styles; broader launch remains paused. Return to commercial/launch decisions after this bounded sequence.

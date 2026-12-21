@@ -1,5 +1,5 @@
 schema_version: 1
-last_updated: "2026-12-17"
+last_updated: "2026-12-21"
 
 project:
   name: "Clever Fennec Studio"
@@ -66,8 +66,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "business_strategy"
-  summary: "The five-chat website refinement sequence is complete. Stop nonessential page polishing and choose the next deliberate commercial or launch decision."
+  type: "hero_redesign"
+  summary: "Owner-approved homepage editorial hero: Chat 1 assets and design ready; Chat 2 implement only the hero, Chat 3 motion and QA. Broader launch remains paused."
 
 guardrails:
   modify_main_without_explicit_approval: false

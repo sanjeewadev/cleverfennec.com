@@ -10,10 +10,17 @@ Owner selected the second editorial mockup on 2026-12-21. This is a bounded home
 - Retain clear website-service description and existing Discuss your project and View our work destinations. Keep the existing header and all subsequent sections unchanged.
 
 ## Typography and assets
-Trial existing Manrope first; evaluate locally hosted Syne ExtraBold or Unbounded if a wider display face is needed. Any new face must have verified redistribution license and be scoped to the hero. Keep DM Sans and global typography unchanged. Artwork must be original, optimized WebP/AVIF or lightweight SVG, with a mobile crop and no embedded text. Artwork and font selection are not yet finalized.
+Use the prepared Syne variable Latin WOFF2 at weight 800 for the hero headline only; retain Manrope and DM Sans outside this scope. Source: Google Fonts `ofl/syne/Syne[wght].ttf` (SIL OFL 1.1); upstream blob af1814d0f4d9d4302b57c9b0f5aab4c85847479a; license kept alongside the subset. The Latin subset preserves the variable weight axis. Use `@font-face` scoped by a uniquely named family in the hero CSS module, with `font-display: swap` and Manrope fallback; do not change root layout or global font tokens. Fit the headline via fluid sizing and intentional line breaks rather than stretching or shrinking body text.
+
+Prepared original, text-free artwork assets (generated specifically for the selected design):
+- `public/images/hero/editorial-ribbons.webp` — 1920 × 640, 36,950 bytes.
+- `public/images/hero/editorial-ribbons-small.webp` — 960 × 320, 13,202 bytes.
+- `src/app/fonts/syne-hero-latin.woff2` — local display font; `src/app/fonts/syne-OFL.txt` — license.
+
+Use responsive `picture`/image source sizing (or equivalent Next Image behavior); position the right-rising orange fold near the right side and preserve clean space under text. On mobile place imagery below the heading/CTA, and choose a right-biased crop if needed. Do not force desktop line breaks or cover text with artwork. The approved reference screenshot showed a large extended typographic lockup, geometric quarter-circle/stripe/star, and a rising sculptural ribbon across the bottom-right; this artwork is an original matching interpretation, not the screenshot.
 
 ## Implementation
 Chat 2: implement in hero.tsx and hero.module.css with local assets; preserve routes, accessibility, global styles and other sections. Use existing tokens, responsive grid, and no unnecessary dependencies. Chat 3: one-time entrance and restrained optional motion, reduced-motion support, keyboard and responsive checks at 320, 390, 768, 1024 and 1440px; lint/build and memory review. Check contrast, overflow, image loading and layout stability. No main changes or deployment.
 
 ## Stage 1 status
-Dev branch source and repository working agreement reviewed. Design direction documented. Production artwork and licensed display font still need preparation and verification before implementation. No runtime changes in this stage.
+Complete: dev source and repository agreement reviewed, selected reference inspected, original art generated and converted into optimized WebPs, font sourced and subset with its license. Assets are ready for Chat 2. No runtime changes in this stage; full browser/build verification follows implementation.

@@ -86,3 +86,10 @@ Store durable AI project context in `AGENTS.md` and `.ai/`. Committed project kn
 **Decision:** Use an authentic founder portrait on the About page and link subtly to `sanjeewa.dev` for personal/professional context.  
 **Reason:** The About page should build trust by introducing the person behind the founder-led studio rather than repeating another brand-art panel.  
 **Implication:** Keep the portrait factual and restrained; do not turn the About page into a duplicate personal portfolio.
+
+## D-017 — Bounded editorial homepage hero redesign
+**Status:** active  
+**Date:** 2026-12-21  
+**Decision:** Implement the owner's selected editorial mockup with bold uppercase typography, orange geometric accents, and original folded-ribbon art. Use Syne ExtraBold for the hero only; retain canonical brand assets and Manrope/DM Sans elsewhere.  
+**Reason:** The homepage must communicate the studio's design capability at first glance.  
+**Implication:** Limit work to the hero in three chats, preserve all other sections, routes and public offers, and do not modify main or resume launch phases. See `docs/hero-editorial-design.md`.

@@ -21,7 +21,7 @@ Palette:
 - White `#FFFFFF`
 
 Typography:
-- Manrope headings/display.
+- Manrope headings/display throughout the site; owner-approved editorial homepage hero may use locally hosted Syne ExtraBold exclusively for its display headline.
 - DM Sans body/navigation.
 
 Direction: premium, warm, minimal, editorial, professional, human, spacious, intelligent rather than futuristic.

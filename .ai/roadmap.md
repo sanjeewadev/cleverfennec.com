@@ -29,6 +29,14 @@ Guardrails preserved:
 - the Contact experience still has no backend or automatic submission,
 - no automatic continuation into launch phases 9–10.
 
+## Owner-approved homepage hero redesign
+
+- Chat 1 — completed: repository/design review, original ribbon imagery in optimized WebP, licensed Syne display font and implementation specification.
+- Chat 2 — pending: implement the approved editorial composition, responsive layout and existing CTA routes.
+- Chat 3 — pending: refined motion, accessibility, responsive and performance checks.
+
+This is a targeted exception to the completed refinement cycle. No other pages, services, brand logo, or launch phases are reopened. See `docs/hero-editorial-design.md`.
+
 ## Website completion
 
 The broader launch roadmap remains **paused after phase 8 of 10**.
@@ -43,6 +51,6 @@ A future simplification of `sanjeewa.dev` remains a separate project. It should 
 
 ## Commercial next stage
 
-The business is not yet validated. With the approved refinement cycle complete, the next useful decision should be commercial validation or a deliberate launch-preparation decision—not more aesthetic iteration.
+The business is not yet validated. After the bounded owner-approved hero redesign, the next useful decision should be commercial validation or deliberate launch preparation—not more aesthetic iteration.
 
 Rule: validate before building large solutions.
