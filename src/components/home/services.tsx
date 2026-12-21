@@ -1,40 +1,71 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { routes } from "@/lib/site";
-import { ButtonLink } from "@/components/ui/button-link";
-import { services } from "@/lib/home-content";
+import { Arrow } from "@/components/ui/arrow";
 import styles from "./services.module.css";
 
-const serviceLabels = ["Build", "Improve", "Care"] as const;
+// Homepage offer approved by the owner; shared service routes and enquiry
+// options will be synchronized in the next development stage.
+const offers = [
+  { title: "Website Design & Development", description: "Thoughtfully designed, high-performing websites built around your business.", tags: "Web design / Development / E-commerce" },
+  { title: "Search Engine Optimisation (SEO)", description: "Improve your website’s visibility, structure and search performance.", tags: "On-page SEO / Technical SEO" },
+  { title: "AI & Business Automation", description: "Custom AI assistants, WhatsApp chatbots and intelligent business workflows.", tags: "WhatsApp AI / Chatbots / Automation" },
+] as const;
 
 export function Services() {
+  const [active, setActive] = useState(0);
   return (
     <section id="services" tabIndex={-1} className={styles.section} aria-labelledby="services-heading">
-      <p className="eyebrow">02 / What we do</p>
+      <p className={styles.eyebrow}>01 / What we do</p>
       <div className={styles.intro}>
-        <h2 id="services-heading">Websites, from<br className={styles.break} /> start to finish<span className={styles.period}>.</span></h2>
-        <div className={styles.lead}>
-          <p>
-            Three straightforward ways to work with the studio: build something new,
-            improve what you already have, or keep it useful after launch.
-          </p>
-          <ButtonLink href={routes.services}>Explore services</ButtonLink>
-        </div>
+        <h2 id="services-heading">Digital solutions.<span>Real purpose.</span></h2>
+        <p>We combine design, technology and intelligent automation to help businesses build a stronger digital presence and work smarter.</p>
       </div>
-      <div className={styles.services}>
-        {services.map((service, index) => (
-          <article className={styles.service} key={service.title}>
-            <div className={styles.serviceIndex}>
-              <span className={styles.number} aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className={styles.serviceLabel}>{serviceLabels[index]}</span>
+      <div className={styles.layout}>
+        <div className={styles.list}>
+          {offers.map((offer, index) => (
+            <div className={styles.row} key={offer.title}>
+              <h3>
+                <button type="button" className={styles.trigger} aria-expanded={active === index} aria-controls={`home-offer-${index}`} onClick={() => setActive(index)} onPointerEnter={(event) => { if (event.pointerType === "mouse") setActive(index); }}>
+                  <span className={styles.number}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={styles.name}>{offer.title}</span>
+                  <span className={styles.arrow} aria-hidden="true"><Arrow /></span>
+                </button>
+              </h3>
+              <div id={`home-offer-${index}`} hidden={active !== index} className={styles.description}>
+                <p>{offer.description}</p>
+                <p className={styles.tags}>{offer.tags}</p>
+              </div>
             </div>
-            <h3>{service.title}</h3>
-            <p className={styles.description}>{service.description}</p>
-            <ul className={styles.scope} aria-label="Service examples">
-              {service.scope.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </article>
-        ))}
+          ))}
+          <Link href={routes.contact} className={styles.contact}>Discuss your project <Arrow /></Link>
+        </div>
+        <figure className={styles.figure}>
+          <div className={styles.visual} key={active}>
+            {active === 0 ? (
+              <div className={styles.website}>
+                <div className={styles.browser} aria-hidden="true"><i/><i/><i/></div>
+                <div className={styles.screen}><Image src="/images/work/terrain-outdoor-co.webp" alt="Terrain Outdoor Co. independent website concept" fill sizes="(max-width: 760px) 80vw, 40vw" /></div>
+              </div>
+            ) : active === 1 ? (
+              <div className={styles.searchArt} aria-hidden="true">
+                <div className={styles.searchBar}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span>Search visibility</span></div>
+                <div className={styles.searchResult}><small>Website structure</small><strong>Clear. Relevant. Discoverable.</strong><i/><i/></div>
+                <div className={styles.searchResult}><small>Technical foundations</small><strong>Built for better discovery.</strong><i/><i/></div>
+              </div>
+            ) : (
+              <div className={styles.phone} aria-hidden="true">
+                <div className={styles.phoneHeader}><span>AI</span><div><strong>Business assistant</strong><small>Illustrative conversation</small></div></div>
+                <div className={styles.chat}><p>Hello! How can I help?</p><p>Can I learn about your services?</p><p>Of course. What are you looking for?</p></div>
+                <div className={styles.message}>Type a message… <span>↗</span></div>
+              </div>
+            )}
+          </div>
+          <figcaption>{active === 0 ? "Terrain Outdoor Co. / Independent concept" : active === 1 ? "Search optimisation / Illustrative concept" : "AI messaging / Illustrative concept"}</figcaption>
+        </figure>
       </div>
     </section>
   );

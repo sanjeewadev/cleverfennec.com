@@ -11,8 +11,8 @@ export default function Home() {
     <main id="main-content" tabIndex={-1}>
       <div className="container">
         <Hero />
-        <SelectedWork />
         <Services />
+        <SelectedWork />
         <Industries />
       </div>
       <Studio />

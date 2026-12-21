@@ -5,7 +5,7 @@ export function SelectedWork() {
   return (
     <section id="work" tabIndex={-1} className={styles.section} aria-labelledby="work-heading">
       <div className={styles.sectionLabel}>
-        <p className="eyebrow">01 / Selected work</p>
+        <p className="eyebrow">02 / Selected work</p>
         <span>Independent studio concepts</span>
       </div>
       <div className={styles.intro}>
