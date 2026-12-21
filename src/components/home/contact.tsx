@@ -9,7 +9,7 @@ export function Contact() {
     <section id="contact" tabIndex={-1} className={styles.section} aria-labelledby="contact-heading">
       <div className="container">
         <div className={styles.label}>
-          <p className="eyebrow">06 / Start a conversation</p>
+          <p className="eyebrow">05 / Start a conversation</p>
           <span>Project enquiries &amp; collaborations</span>
         </div>
         <div className={styles.layout}>

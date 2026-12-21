@@ -4,7 +4,7 @@ import styles from "./approach.module.css";
 export function Approach() {
   return (
     <section id="process" tabIndex={-1} className={styles.section} aria-labelledby="approach-heading">
-      <p className="eyebrow">05 / How we work</p>
+      <p className="eyebrow">04 / How we work</p>
       <div className={styles.intro}>
         <h2 id="approach-heading">A clear path from<br className={styles.break} /> idea to launch<span className={styles.period}>.</span></h2>
         <p>
