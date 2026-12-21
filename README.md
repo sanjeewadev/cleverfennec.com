@@ -167,13 +167,13 @@ uses the same OFL fonts documented above.
 
 ## Hero artwork
 
-The V2 homepage hero uses a high-contrast editorial brand poster composed in CSS.
-Its ivory fennec silhouette uses the canonical `public/brand/fennec-mark.svg` as
-a mask, keeping the artwork synchronized with the approved logo. The poster is
-decorative; the headline, service positioning and calls to action are normal
-accessible HTML. No new image, font, animation dependency or external request
-was introduced. The V1 ceramic study remains available in
-`public/images/fennec-study-01.webp` but is no longer requested by the homepage.
+The current homepage hero uses the owner-approved editorial composition: a locally
+hosted Syne headline, CSS geometric accents, and original orange/ivory/charcoal
+ribbon artwork. The responsive WebPs in `public/images/hero/` are precompressed;
+the font license is retained in `src/app/fonts/`. The art is decorative; the
+headline, studio description and calls to action remain accessible HTML. No
+runtime dependency or external asset request was added. See
+`docs/hero-editorial-design.md` for the staged redesign.
 
 ## Selected work and services
 
@@ -219,7 +219,7 @@ dependency is required for this version.
 ## Homepage quality review
 
 The homepage remains statically prerendered, with self-hosted fonts and local
-responsive images. The hero uses the locally hosted vector mark; project images use
+responsive images. The hero uses locally hosted ribbon artwork; project images use
 native lazy loading through Next Image. The header logo loads eagerly, and
 mobile navigation remains available with JavaScript disabled. No animation,
 analytics, form or CMS

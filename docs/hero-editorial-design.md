@@ -23,4 +23,9 @@ Use responsive `picture`/image source sizing (or equivalent Next Image behavior)
 Chat 2: implement in hero.tsx and hero.module.css with local assets; preserve routes, accessibility, global styles and other sections. Use existing tokens, responsive grid, and no unnecessary dependencies. Chat 3: one-time entrance and restrained optional motion, reduced-motion support, keyboard and responsive checks at 320, 390, 768, 1024 and 1440px; lint/build and memory review. Check contrast, overflow, image loading and layout stability. No main changes or deployment.
 
 ## Stage 1 status
-Complete: dev source and repository agreement reviewed, selected reference inspected, original art generated and converted into optimized WebPs, font sourced and subset with its license. Assets are ready for Chat 2. No runtime changes in this stage; full browser/build verification follows implementation.
+Complete: dev source and repository agreement reviewed, selected reference inspected, original art generated and converted into optimized WebPs, font sourced and subset with its license. Assets were ready for Chat 2. No runtime changes were made in Stage 1.
+
+## Stage 2 status
+Complete: responsive editorial layout implemented in `src/components/home/hero.tsx` and `hero.module.css`. The heading uses the local Syne font, real text and CSS geometric accents. The existing project/contact links and studio description remain. The artwork is decorative and uses a responsive source; on narrow screens it follows the CTA instead of sitting behind it. No global stylesheet, header, subsequent homepage section or other page was changed. No runtime dependencies added.
+
+Static implementation verified with lint, production build and Chromium at 320, 390, 768, 901, 1024, 1280, 1440 and 1920px. Stage 3 remains pending for motion, reduced-motion and final accessibility/performance checks.

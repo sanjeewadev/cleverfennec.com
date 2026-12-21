@@ -67,7 +67,7 @@ ai_memory:
 
 current_priority:
   type: "hero_redesign"
-  summary: "Owner-approved homepage editorial hero: Chat 1 assets and design ready; Chat 2 implement only the hero, Chat 3 motion and QA. Broader launch remains paused."
+  summary: "Owner-approved homepage editorial hero: Chats 1–2 assets and responsive hero implementation complete; Chat 3 motion and final QA. Broader launch remains paused."
 
 guardrails:
   modify_main_without_explicit_approval: false

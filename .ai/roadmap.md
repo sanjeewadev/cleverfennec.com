@@ -32,7 +32,7 @@ Guardrails preserved:
 ## Owner-approved homepage hero redesign
 
 - Chat 1 — completed: repository/design review, original ribbon imagery in optimized WebP, licensed Syne display font and implementation specification.
-- Chat 2 — pending: implement the approved editorial composition, responsive layout and existing CTA routes.
+- Chat 2 — completed: implemented the approved editorial composition, responsive layout and existing CTA routes.
 - Chat 3 — pending: refined motion, accessibility, responsive and performance checks.
 
 This is a targeted exception to the completed refinement cycle. No other pages, services, brand logo, or launch phases are reopened. See `docs/hero-editorial-design.md`.
