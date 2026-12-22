@@ -116,3 +116,9 @@ What We Believe: owner-approved full-width charcoal editorial section implemente
 Why Work With Us: approved near-white full-width 45/55 editorial layout, four founder-led benefits and original interlocking ivory/orange SVG with reduced-motion-aware pointer response implemented on dev. Existing Process, Work preview and final CTA preserved pending owner decision. Latest lint/build/browser verification pending.
 
 Final About CTA: approved full-width orange 60/40 closing section implemented with contact link, circular arrow and reduced-motion-aware styling. Owner-approved removal of redundant Process and Work preview sections is complete; their dedicated pages and shared content remain unchanged. All five About sections implemented; final runtime and visual QA pending.
+
+## Contact redesign
+
+The owner approved the About page design excluding its parked hero and footer, and selected Contact next. Chat 1 approved a compact centered typography-led hero using the near-white editorial canvas. Chat 2 implements the two-tone Manrope heading, concise supporting copy, breadcrumb, orange-accented circular enquiry anchor, bottom divider and editorial location line. No new dependencies, images, shared layout changes or changes to the existing enquiry form, sidebar and lower sections. The email-draft flow remains unchanged.
+
+Lint and production build passed. Local Chromium verified hero layout at 1440, 1024, 768, 700, 390 and 320px: no horizontal overflow or page errors; anchor navigation, keyboard focus, reduced motion and hover verified. Desktop and mobile screenshots reviewed. Existing shared navigation wraps to two rows at 320px; leave this for separate global header QA. Contact metadata and legacy enquiry service options remain pending staged consistency work. Whole-page interaction QA is still pending. Next: owner review of hero, then plan the enquiry/direct-contact section.

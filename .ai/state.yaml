@@ -66,8 +66,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "about_page_redesign"
-  summary: "All five approved About sections implemented on dev; redundant Process and Work preview removed. Final About page visual review, lint, build and responsive QA pending. Work source refinements complete; case studies, future Work hero and footer parked. Services QA and legacy offer consistency remain pending."
+  type: "contact_page_redesign"
+  summary: "Owner approved the About page layout, with hero/footer parked. Contact hero implemented and targeted browser QA, lint and build passed. Next: plan enquiry and direct-contact section; keep email-draft behavior unchanged until separately approved. Whole-page About, Work and Services QA and legacy offer consistency remain pending; case studies, Work hero and footer parked."
 
 guardrails:
   modify_main_without_explicit_approval: false

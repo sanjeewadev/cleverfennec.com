@@ -78,3 +78,10 @@ Rule: validate before building large solutions.
 - Why Work With Us: approved near-white full-width 45/55 editorial layout, four founder-led benefits and original interlocking ivory/orange SVG with reduced-motion-aware pointer response implemented on dev. Existing Process, Work preview and final CTA preserved pending owner decision. Latest lint/build/browser verification pending.
 
 - Final About CTA: approved full-width orange 60/40 closing section implemented with contact link, circular arrow and reduced-motion-aware styling. Owner-approved removal of redundant Process and Work preview sections is complete; their dedicated pages and shared content remain unchanged. All five About sections implemented; final runtime and visual QA pending.
+
+## Contact redesign — current
+
+- Hero: Chat 1 approved; Chat 2 implemented and targeted responsive/interaction checks, lint and production build passed. Await owner visual review.
+- Enquiry and direct contact: planning followed by approved development; review the existing email-draft flow and service options separately.
+- What happens next: plan and develop after the enquiry section.
+- Final Contact visual, responsive and interaction QA after all approved sections. Keep the shared footer and any backend/launch work parked.
