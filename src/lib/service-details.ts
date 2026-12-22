@@ -58,27 +58,35 @@ export const serviceDetails = {
 
 export const serviceQuestions = [
   {
-    question: "How much will my website cost?",
-    answer: "It depends on the number of pages, content, functionality and how much work is involved. Share what you need and we can discuss the scope and provide a proposal before you commit. Hosting, domain and third-party costs are identified separately where applicable.",
+    "question": "How much does a project cost?",
+    "answer": "Every project is different. Pricing depends on your requirements, complexity and scope. We agree on the cost before work begins."
   },
   {
-    question: "How long does a project take?",
-    answer: "The timeline depends on the scope, the readiness of your content and the review process. We agree on a realistic schedule before development begins rather than promising the same timeline for every website.",
+    "question": "How long does a project take?",
+    "answer": "Timelines depend on the service and project requirements. We agree on a realistic schedule before starting."
   },
   {
-    question: "Can you improve my existing website without rebuilding it?",
-    answer: "Often, yes. We first review your current site and its technology to determine what can be improved safely. A rebuild is only considered if the existing setup makes smaller changes impractical.",
+    "question": "Can you improve my existing website?",
+    "answer": "Yes. We can review your existing website and recommend improvements or a redesign where appropriate."
   },
   {
-    question: "Will I be able to update the website myself?",
-    answer: "If you need to manage pages or content yourself, we can discuss a suitable content management setup as part of the project. Not every site needs a dashboard. We agree on access, handover and any ongoing support before the project starts.",
+    "question": "Can you guarantee Google rankings?",
+    "answer": "No. We focus on improving your website’s technical foundation, content and search visibility without promising specific rankings."
   },
   {
-    question: "Can you help with the domain, hosting and website care?",
-    answer: "We can help you choose and configure a suitable setup. We recommend keeping your domain and important service accounts under your own ownership. Website care is scoped separately so you know what is included after launch.",
+    "question": "Can you build a custom WhatsApp AI assistant?",
+    "answer": "Yes. We can design assistants around your business requirements, customer enquiries and workflows, subject to platform requirements."
   },
   {
-    question: "Do you work with businesses outside Sri Lanka?",
-    answer: "Yes. Clever Fennec Studio is based in Sri Lanka and offers remote collaboration. We agree on communication, working hours and project milestones with each business.",
+    "question": "Can you integrate AI with my existing systems?",
+    "answer": "Depending on your existing tools and their integration capabilities, we can explore suitable automation solutions."
   },
+  {
+    "question": "Do you work with international businesses?",
+    "answer": "Yes. Clever Fennec Studio is based in Sri Lanka and works remotely with businesses internationally."
+  },
+  {
+    "question": "How do we get started?",
+    "answer": "Tell us about your business, requirements and goals. We can discuss the right solution together."
+  }
 ] as const;

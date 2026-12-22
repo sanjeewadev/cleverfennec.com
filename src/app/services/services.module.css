@@ -877,3 +877,38 @@
 @media (max-width: 760px) { .approachLayout { grid-template-columns: minmax(0,1fr); } .approachIntro h2 { font-size: clamp(2rem,7vw,3rem); } }
 @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .approachStages li { animation: serviceHeroReveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; } } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .approachStages li:hover .approachIcon { transform: translate(2px,-2px); } }
+
+/* Services FAQ — native exclusive accordion */
+.faqFeature { background: #f8f9f9; padding-block: clamp(2.5rem,5vw,5rem); }
+.faqLayout { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: clamp(2rem,6vw,6rem); padding-top: clamp(2rem,4vw,4rem); align-items: start; }
+.faqFeatureIntro h2 { font-size: clamp(2.5rem,4.5vw,4rem); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; }
+.faqFeatureIntro h2 span { display: block; color: #707572; }
+.faqFeatureIntro > p { margin-top: 1.25rem; color: #555957; max-width: 36ch; line-height: 1.7; }
+.faqContact { margin-top: 2rem; font-size: .9375rem; color: #555957; }
+.faqContact a { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; color: #171717; font-weight: 600; }
+.faqAccordion { min-width: 0; border-top: 1px solid #d2d5d2; }
+.faqAccordion details { border-bottom: 1px solid #d2d5d2; }
+.faqAccordion summary { display: grid; grid-template-columns: 1.5rem minmax(0,1fr) 2rem; gap: .85rem; align-items: center; min-height: 64px; padding-block: 1rem; cursor: pointer; list-style: none; font-family: var(--font-display); font-size: clamp(1rem,1.4vw,1.2rem); font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.faqAccordion summary::-webkit-details-marker { display: none; }
+.faqAccordion summary::marker { content: ""; }
+.faqAccordion summary:focus-visible { outline-offset: 3px; }
+.faqNumber { font-family: var(--font-body); font-size: .75rem; color: #555957; }
+.faqToggle { width: 2rem; height: 2rem; border: 1px solid #a9ada9; border-radius: 50%; display: grid; place-items: center; position: relative; }
+.faqToggle::before, .faqToggle::after { content: ""; position: absolute; width: 11px; height: 1.5px; background: currentColor; }
+.faqToggle::after { transform: rotate(90deg); }
+.faqAccordion details[open] .faqToggle { background: #171717; color: #fff; border-color: #171717; }
+.faqAccordion details[open] .faqToggle::after { transform: rotate(0deg); }
+.faqAccordion details[open] .faqNumber { color: #b34410; }
+.faqAnswer { padding: 0 2.85rem 1.25rem 2.35rem; font-size: .9375rem; line-height: 1.7; color: #555957; }
+@media (max-width: 760px) { .faqLayout { grid-template-columns: minmax(0,1fr); } .faqFeatureIntro h2 { font-size: clamp(2rem,7vw,3rem); } }
+@media (max-width: 480px) { .faqAccordion summary { gap: .5rem; grid-template-columns: 1.25rem minmax(0,1fr) 2rem; } .faqAnswer { padding-inline: 1.75rem 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .faqToggle, .faqToggle::after { transition: background 180ms ease, color 180ms ease, transform 180ms ease; }
+  .faqContact a svg { transition: transform 180ms ease; }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .faqAccordion { interpolate-size: allow-keywords; }
+    .faqAccordion details::details-content { block-size: 0; overflow: clip; transition: block-size 220ms ease, content-visibility 220ms allow-discrete; }
+    .faqAccordion details[open]::details-content { block-size: auto; }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .faqContact a:hover svg { transform: translate(2px,-2px); } }

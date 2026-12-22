@@ -184,23 +184,28 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <div className={`container ${styles.pageContent}`}>
-      <section className={styles.faq} aria-labelledby="services-faq">
-        <div className={styles.faqIntro}>
-          <p className="eyebrow">Before we start</p>
-          <h2 id="services-faq">Good questions<span className={styles.period}>.</span></h2>
-          <p>Practical answers to some of the things worth knowing before a project begins.</p>
-        </div>
-        <div className={styles.questions}>
-          {serviceQuestions.map(({ question, answer }) => (
-            <details key={question}>
-              <summary>{question}<span className={styles.disclosure} aria-hidden="true" /></summary>
-              <p>{answer}</p>
-            </details>
-          ))}
+      <section className={styles.faqFeature} aria-labelledby="services-faq">
+        <div className="container">
+          <div className={styles.approachTop}><p>05 / Good to know</p><Arrow diagonal /></div>
+          <div className={styles.faqLayout}>
+            <div className={styles.faqFeatureIntro}>
+              <h2 id="services-faq">Good questions. <span>Clear answers.</span></h2>
+              <p>A few things worth knowing before we start working together.</p>
+              <div className={styles.faqContact}><p>Still have a question?</p><Link href={routes.contact}>Let&apos;s talk <Arrow diagonal /></Link></div>
+            </div>
+            <div className={styles.faqAccordion}>
+              {serviceQuestions.map(({question,answer},index)=>(
+                <details key={question} name="services-faq-group" open={index===0}>
+                  <summary><span className={styles.faqNumber} aria-hidden="true">{number(index)}</span><span>{question}</span><span className={styles.faqToggle} aria-hidden="true"/></summary>
+                  <div className={styles.faqAnswer}><p>{answer}</p></div>
+                </details>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
+      <div className={`container ${styles.pageContent}`}>
       <section className={styles.enquiry} aria-labelledby="services-contact">
         <div className={styles.enquiryTop}>
           <p className="eyebrow">Start a conversation</p>
