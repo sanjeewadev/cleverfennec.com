@@ -70,3 +70,5 @@ Rule: validate before building large solutions.
 - Chat 1: Concept A approved.
 - Chat 2: hero implemented; existing lower sections preserved.
 - Chat 3: visual refinement and runtime verification pending.
+
+- Founder & Studio: Chat 1 approved; Chat 2 implemented; Chat 3 visual and responsive verification pending.

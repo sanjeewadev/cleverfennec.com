@@ -108,3 +108,5 @@ The owner deferred Terrain and Forma individual project pages until prepared. A 
 ## About redesign
 
 Owner approved Concept A: centered editorial studio identity, near-white hero, two-tone Manrope headline, black Meet the studio anchor CTA and original abstract geometric SVG sculpture. Hero implemented on dev with reduced-motion-aware pointer response. Existing founder and remaining About sections preserved. Chat 3 visual refinement, lint, build and browser QA pending. Personal portfolio redesign remains separate.
+
+Founder & Studio: approved editorial 55/45 layout implemented, existing authentic portrait retained, concise biography informed by the founder's public personal portfolio (software engineering degree and independent web development). No personal client results or testimonials transferred. Portfolio link preserved. Remaining About sections unchanged. Runtime QA pending.

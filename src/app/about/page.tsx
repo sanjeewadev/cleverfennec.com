@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { AboutHero } from "./about-hero";
 import { Arrow } from "@/components/ui/arrow";
-import { BrandMark } from "@/components/ui/brand-logo";
 import { ButtonLink } from "@/components/ui/button-link";
 import { approach } from "@/lib/home-content";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -44,41 +43,40 @@ export default function AboutPage() {
       <div className={`container ${styles.aboutContent}`}>
       <section id="meet-the-studio" tabIndex={-1} className={styles.founder} aria-labelledby="founder-name">
         <div className={styles.founderCopy}>
-          <p className="eyebrow">01 / Meet the founder</p>
-          <h2 id="founder-name">Hi, I&apos;m Sanjeewa<span className={styles.period}>.</span></h2>
-          <p className={styles.lead}>I bring design and software development together to build websites that fit the business behind them.</p>
+          <p className={styles.founderKicker}>01 / Behind the studio</p>
+          <h2 id="founder-name">Good work starts with a genuine connection.</h2>
+          <p className={styles.lead}>I&apos;m Sanjeewa, the founder of Clever Fennec Studio. My work brings design, software development and thoughtful technology together.</p>
           <div className={styles.story}>
-            <p>I started Clever Fennec Studio as an independent place for thoughtful digital work. My background sits between design and software development, so I care about both how a website communicates and how well it is built.</p>
-            <p>Today, the studio focuses on website design, development, improvements and care. I keep the work practical: understand the business, make clear decisions and build what is genuinely useful.</p>
-            <p>As Clever Fennec grows, it can evolve into other digital and technology work when real customer problems justify it. The current offer stays deliberately focused on websites.</p>
+            <p>With a degree in Software Engineering from Cardiff Metropolitan University and a background in independent web development, I approach digital projects from both a creative and technical perspective.</p>
+            <p>I started Clever Fennec to bring that perspective to businesses through thoughtful websites, search visibility and practical automation. For me, the starting point is always understanding the business before designing the solution.</p>
           </div>
           <div className={styles.founderMeta}>
             <div className={styles.signature}>
-              <span className={styles.signatureMark} aria-hidden="true"><BrandMark /></span>
               <div>
                 <strong>Sanjeewa Vipula Kumara</strong>
-                <span>Founder &amp; developer</span>
+                <span>Founder &amp; Developer</span>
               </div>
             </div>
-            <a className={styles.portfolioLink} href={founderPortfolioUrl} target="_blank" rel="noopener noreferrer" aria-label="Open Sanjeewa\'s personal portfolio at sanjeewa.dev in a new tab">
+            <a className={styles.portfolioLink} href={founderPortfolioUrl} target="_blank" rel="noopener noreferrer" aria-label="Explore Sanjeewa's personal portfolio at sanjeewa.dev (opens in a new tab)">
               <span>Personal portfolio</span>
               <strong>sanjeewa.dev</strong>
               <Arrow diagonal />
             </a>
           </div>
         </div>
-
         <figure className={styles.portrait}>
-          <Image
-            className={styles.portraitImage}
-            src={founderPortraitUrl}
-            alt="Sanjeewa Vipula Kumara, founder of Clever Fennec Studio"
-            fill
-            sizes="(max-width: 650px) calc(100vw - 2rem), (max-width: 900px) 35rem, 38vw"
-          />
+          <div className={styles.portraitFrame}>
+            <Image
+              className={styles.portraitImage}
+              src={founderPortraitUrl}
+              alt="Sanjeewa Vipula Kumara, founder of Clever Fennec Studio"
+              fill
+              sizes="(max-width: 650px) calc(100vw - 2rem), (max-width: 900px) 35rem, 40vw"
+            />
+          </div>
           <figcaption className={styles.portraitCaption}>
-            <span>Founder / Clever Fennec Studio</span>
-            <span>Sri Lanka</span>
+            <span>The founder / Sri Lanka</span>
+            <span className={styles.founderDot} aria-hidden="true" />
           </figcaption>
         </figure>
       </section>
