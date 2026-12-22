@@ -67,7 +67,7 @@ ai_memory:
 
 current_priority:
   type: "contact_page_redesign"
-  summary: "All three Contact design sections implemented on dev; email-draft behavior preserved. Next: visual approval, separately approved real submission/security and full Contact QA. About, Work and Services whole-page QA and legacy offer consistency pending; case studies, heroes and footer parked."
+  summary: "Contact design approved; Industries parked with navigation removed and temporary redirects. Next: remaining global design decisions, real contact submission/security and technical QA. Case studies, heroes and footer parked; legacy offer consistency pending."
 
 guardrails:
   modify_main_without_explicit_approval: false

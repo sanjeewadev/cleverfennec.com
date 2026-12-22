@@ -18,7 +18,6 @@ export const site = {
   navigation: [
     { label: "Work", href: routes.work },
     { label: "Services", href: routes.services },
-    { label: "Industries", href: routes.industries },
     { label: "About", href: routes.about },
   ],
   process: { label: "Process", href: routes.process },

@@ -72,3 +72,5 @@ Semantic business/architecture decisions are never inferred and rewritten automa
 ## Fresh-session acceptance
 
 `.ai/fresh-session-test.md` defines the semantic onboarding assertions a zero-context AI should satisfy. It complements mechanical validation; it is not a substitute for `ai:check`.
+
+Owner decision: Industries is parked, not deleted. Removed from shared header/mobile/footer navigation; temporary redirects send /industries and its descendants to /services. Existing industry source, assets, route inventory and market research remain intact. Do not restore or redesign without owner approval. Runtime redirect/navigation checks pending.

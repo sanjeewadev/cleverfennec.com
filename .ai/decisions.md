@@ -107,3 +107,5 @@ Store durable AI project context in `AGENTS.md` and `.ai/`. Committed project kn
 **Date:** 2026-12-22
 **Decision:** The owner approved Website Design & Development (including redesign and e-commerce), Search Engine Optimisation (SEO), and AI & Business Automation (including custom WhatsApp AI/chatbots). Website maintenance is not a standalone offer for now. The Services page is redesigned one section at a time, with a planning/approval chat followed by implementation.
 **Implication:** Migrate remaining legacy Services sections, structured content, enquiry options and other page copy in subsequent approved steps. Do not imply client outcomes, live prototypes or unverified integrations. Keep main, deploy and launch status unchanged.
+
+Owner decision: Industries is parked, not deleted. Removed from shared header/mobile/footer navigation; temporary redirects send /industries and its descendants to /services. Existing industry source, assets, route inventory and market research remain intact. Do not restore or redesign without owner approval. Runtime redirect/navigation checks pending.
