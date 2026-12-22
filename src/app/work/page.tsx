@@ -59,7 +59,7 @@ export default function WorkPage() {
 
       <section className={styles.philosophy} aria-labelledby="context-heading">
         <div className={styles.philosophyLabel}>
-          <p><span aria-hidden="true" />02 / Behind the work</p><Arrow diagonal />
+          <p><span aria-hidden="true" />02 / Behind the work</p>
         </div>
         <div className={styles.philosophyIntro}>
           <h2 id="context-heading">Good design is intentional. <span>Every detail has a purpose.</span></h2>
