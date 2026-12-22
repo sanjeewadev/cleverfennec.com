@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/ui/arrow";
 import { ButtonLink } from "@/components/ui/button-link";
-import { approach, selectedProjects, services } from "@/lib/home-content";
+import { approach, selectedProjects } from "@/lib/home-content";
 import { projectDetails } from "@/lib/project-details";
 import { pageMetadata } from "@/lib/page-metadata";
-import { serviceDetails, serviceQuestions } from "@/lib/service-details";
+import { serviceQuestions } from "@/lib/service-details";
 import { projectPath, routes } from "@/lib/site";
 import styles from "./services.module.css";
 
@@ -49,7 +49,7 @@ export default function ServicesPage() {
               </g>
             </svg>
           </div>
-          <div className={styles.heroLabels}><a href="#design-development">01 / Websites</a><a href="#seo">02 / SEO</a><span>03 / AI &amp; Automation</span></div>
+          <div className={styles.heroLabels}><a href="#design-development">01 / Websites</a><a href="#seo">02 / SEO</a><a href="#ai-automation">03 / AI &amp; Automation</a></div>
         </div>
       </header>
       <div id="service-overview" className={styles.websiteOverview}>
@@ -125,48 +125,41 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <div className={`container ${styles.pageContent}`}>
-      <div className={styles.serviceList}>
-        {services.filter((service) => service.id === "website-care").map((service, index) => {
-          const detail = serviceDetails[service.id];
-          return (
-            <section key={service.id} id={service.id} tabIndex={-1} className={styles.service} aria-labelledby={`${service.id}-heading`}>
-              <div className={styles.serviceHeader}>
-                <div>
-                  <p className={styles.serviceIndex}><span aria-hidden="true">{number(index + 2)}</span> / Care</p>
-                  <h2 id={`${service.id}-heading`}>{service.title}<span className={styles.period}>.</span></h2>
+      <section id="ai-automation" tabIndex={-1} className={styles.aiSection} aria-labelledby="ai-heading">
+        <div className={`container ${styles.aiLayout}`}>
+          <div className={styles.websiteCopy}>
+            <p className={styles.websiteKicker}><span className={styles.aiDot} aria-hidden="true"/>03 / AI &amp; Business Automation</p>
+            <h2 id="ai-heading">Work smarter. <span>Connect better.</span></h2>
+            <p className={styles.websiteDescription}>We build intelligent digital solutions that simplify everyday operations, improve customer interactions and help your business work more efficiently.</p>
+            <ul className={styles.websiteOfferings}>
+              {["Custom WhatsApp AI assistants", "AI chatbots", "Business workflow automation", "Custom AI integrations"].map(offering => <li key={offering}><span aria-hidden="true"><Arrow diagonal /></span>{offering}</li>)}
+            </ul>
+            <Link href={routes.contact} className={styles.websiteButton}>Discuss your automation needs <Arrow diagonal /></Link>
+          </div>
+          <figure className={styles.aiFigure}>
+            <div className={styles.aiStage} aria-hidden="true">
+              <div className={styles.aiConversation}>
+                <div className={styles.aiChatHeader}>
+                  <span className={styles.aiAvatar}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-3.5-.7L4 20l1.2-4.3A8 8 0 1 1 20 11.5Z"/><path d="M8 12h8"/></svg></span>
+                  <div><strong>Business assistant</strong><p>AI-powered conversation</p></div>
                 </div>
-                <div className={styles.fit}>
-                  <p className="eyebrow">Best suited to</p>
-                  <p>{detail.fit}</p>
-                </div>
-              </div>
-              <div className={styles.serviceBody}>
-                <div className={styles.introduction}>
-                  <p>{detail.introduction}</p>
-                  <div className={styles.result}>
-                    <span className="eyebrow">The aim</span>
-                    <p>{detail.result}</p>
-                  </div>
-                </div>
-                <div className={styles.deliverables}>
-                  <h3 className="eyebrow">What we can include</h3>
-                  <ul>
-                    {detail.deliverables.map((item) => (
-                      <li key={item.title}>
-                        <strong>{item.title}</strong>
-                        <p>{item.description}</p>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className={styles.scopeNote}>The exact scope is agreed before work begins.</p>
+                <div className={styles.aiMessages}>
+                  {["Hi! Can I book an appointment?", "Of course! Which day works best for you?", "Tomorrow afternoon.", "I’ll check the available appointments for you."].map((message,index)=><p key={message} className={index%2 ? styles.aiReply : styles.aiMessage} style={{animationDelay: `${index*130}ms`}}>{message}</p>)}
                 </div>
               </div>
-            </section>
-          );
-        })}
-      </div>
+              <div className={styles.aiWorkflow}>
+                <p>Intelligent workflow</p>
+                <div className={styles.aiNodes}>
+                  {["Receive","Process","Respond"].map((step,index)=><div className={styles.aiNode} key={step}><span>{number(index)}</span><strong>{step}</strong></div>)}
+                </div>
+              </div>
+            </div>
+            <figcaption className={styles.websiteCaption}><span>Illustrative AI &amp; automation concept</span><span>Not a live assistant</span></figcaption>
+          </figure>
+        </div>
+      </section>
 
+      <div className={`container ${styles.pageContent}`}>
       <aside className={styles.workBand} aria-labelledby="services-work">
         <div className={styles.workBandIntro}>
           <p className="eyebrow">In practice / Studio concepts</p>
