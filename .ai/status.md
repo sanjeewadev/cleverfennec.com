@@ -136,3 +136,5 @@ Footer Concept B now active on dev for comparison: charcoal background, bold stu
 Owner prefers Concept C after comparing Concept B. Restored exact Concept C footer component and CSS from ab5fbc5d5ea53b868212758f2adcfb69e5c45d55; Concept B remains available in history at c5a86273c537e6d2d2665f64aa385235e20b82e2. Further polishing to be discussed before implementation; runtime QA pending.
 
 Concept C lower signature refinement trial: upper footer unchanged; extracted original lettering and orange dot into separate compact wordmark SVG without fox or STUDIO line; added founder credit linking to sanjeewa.dev. Reduced signature vertical padding. Owner review and runtime QA pending.
+
+Owner approved refined Concept C footer. Added Home as first header navigation item (desktop and mobile); footer links unchanged. Runtime QA pending.

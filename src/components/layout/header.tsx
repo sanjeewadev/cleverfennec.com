@@ -62,13 +62,13 @@ export function Header() {
           data-open={open}
         >
           <ul className={styles.links}>
-            {site.navigation.map(({ label, href }) => (
+            {[{ label: "Home", href: "/" }, ...site.navigation].map(({ label, href }) => (
               <li key={href}>
                 <Link
                   href={href}
                   onClick={closeMenu}
                   aria-current={pathname === href ? "page" : undefined}
-                  data-active={pathname === href || pathname.startsWith(href + "/")}
+                  data-active={pathname === href || (href !== "/" && pathname.startsWith(href + "/"))}
                 >
                   {label}
                 </Link>
