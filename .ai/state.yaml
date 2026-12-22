@@ -66,8 +66,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "work_page_redesign"
-  summary: "Work page redesign and six-chat source refinements implemented on dev; browser, lint and production build verification remain pending. Future hero redesign, individual case-study redesigns and footer parked. Services QA and legacy offer consistency remain pending."
+  type: "about_page_redesign"
+  summary: "About hero Concept A implemented on dev; visual refinement and runtime QA pending. Work source refinements complete; case studies, future Work hero and footer parked. Services QA and legacy offer consistency remain pending."
 
 guardrails:
   modify_main_without_explicit_approval: false

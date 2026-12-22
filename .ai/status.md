@@ -104,3 +104,7 @@ Full Services responsive/interaction QA remains pending; the earlier service FAQ
 ## Parked case-study redesign
 
 The owner deferred Terrain and Forma individual project pages until prepared. A preliminary reusable case-study direction is recorded in `docs/case-study-redesign-plan.md`; no design or implementation is approved yet. The Work philosophy and final CTA now use full-width backgrounds with contained inner content and no intervening white gap. Runtime verification remains pending.
+
+## About redesign
+
+Owner approved Concept A: centered editorial studio identity, near-white hero, two-tone Manrope headline, black Meet the studio anchor CTA and original abstract geometric SVG sculpture. Hero implemented on dev with reduced-motion-aware pointer response. Existing founder and remaining About sections preserved. Chat 3 visual refinement, lint, build and browser QA pending. Personal portfolio redesign remains separate.

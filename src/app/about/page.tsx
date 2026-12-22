@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PageShell } from "@/components/pages/page-shell";
+import { AboutHero } from "./about-hero";
 import { Arrow } from "@/components/ui/arrow";
 import { BrandMark } from "@/components/ui/brand-logo";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -39,13 +39,10 @@ const expectations = [
 
 export default function AboutPage() {
   return (
-    <PageShell
-      label="About"
-      title="Independent by design"
-      description="Clever Fennec Studio is an independent, founder-led digital studio in Sri Lanka, working with businesses internationally. Today, the focus is thoughtful website work and direct collaboration."
-      introActions={<ButtonLink href={routes.work} variant="secondary">Explore our work</ButtonLink>}
-    >
-      <section className={styles.founder} aria-labelledby="founder-name">
+    <main id="main-content" tabIndex={-1} className={styles.aboutPage}>
+      <AboutHero />
+      <div className={`container ${styles.aboutContent}`}>
+      <section id="meet-the-studio" tabIndex={-1} className={styles.founder} aria-labelledby="founder-name">
         <div className={styles.founderCopy}>
           <p className="eyebrow">01 / Meet the founder</p>
           <h2 id="founder-name">Hi, I&apos;m Sanjeewa<span className={styles.period}>.</span></h2>
@@ -156,6 +153,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </PageShell>
+      </div>
+    </main>
   );
 }

@@ -64,3 +64,9 @@ A future simplification of `sanjeewa.dev` remains a separate project. It should 
 The business is not yet validated. After the current owner-approved redesign, prioritize commercial validation or deliberate launch preparation.
 
 Rule: validate before building large solutions.
+
+## About redesign — current
+
+- Chat 1: Concept A approved.
+- Chat 2: hero implemented; existing lower sections preserved.
+- Chat 3: visual refinement and runtime verification pending.
