@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PageShell } from "@/components/pages/page-shell";
+import { WorkHero } from "./work-hero";
 import { Arrow } from "@/components/ui/arrow";
 import { ButtonLink } from "@/components/ui/button-link";
 import { PortfolioProject } from "@/components/work/portfolio-project";
@@ -14,8 +14,10 @@ export const metadata = pageMetadata("Work", description);
 
 export default function WorkPage() {
   return (
-    <PageShell label="Work" title="Ideas made real" description={description}>
-      <section className={styles.gallery} aria-labelledby="portfolio-heading">
+    <main id="main-content" tabIndex={-1}>
+      <WorkHero />
+      <div className={`container ${styles.workContent}`}>
+      <section id="selected-work" tabIndex={-1} className={styles.gallery} aria-labelledby="portfolio-heading">
         <div className={styles.galleryHeader}>
           <div>
             <h2 id="portfolio-heading" className="eyebrow">Selected case studies</h2>
@@ -62,6 +64,7 @@ export default function WorkPage() {
           <ButtonLink href={routes.contact}>Discuss your project</ButtonLink>
         </div>
       </section>
-    </PageShell>
+    </div>
+    </main>
   );
 }
