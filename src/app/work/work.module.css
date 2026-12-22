@@ -473,3 +473,16 @@
   .conceptNote { grid-template-columns: minmax(0, 1fr); }
   .projectActions { align-items: flex-start; flex-direction: column; }
 }
+
+/* QA: keep keyboard focus visible during scroll-driven reveals. */
+.projectLayout:focus-within, .finalCtaCopy:focus-within {
+  animation: none;
+  opacity: 1;
+  translate: none;
+}
+.projectActions { min-width: 0; max-width: 100%; }
+.projectActions .caseLink { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .selectedIntro h2 { font-size: clamp(1.875rem, 7.5vw, 2.5rem); }
+  .projectCopy h3 { font-size: clamp(1.75rem, 7vw, 2rem); }
+}

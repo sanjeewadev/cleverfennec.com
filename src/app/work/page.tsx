@@ -20,7 +20,7 @@ export default function WorkPage() {
       <section id="selected-work" tabIndex={-1} className={styles.gallery} aria-labelledby="portfolio-heading">
         <div className={styles.selectedTop}><p>01 / Selected projects</p></div>
         <div className={styles.selectedIntro}>
-          <h2 id="portfolio-heading">Different challenges.<span>Considered solutions.</span></h2>
+          <h2 id="portfolio-heading">Different challenges.{" "}<span>Considered solutions.</span></h2>
           <p>Exploring how thoughtful design can respond to different businesses, audiences and digital needs.</p>
         </div>
         <div className={styles.editorialProjects}>
@@ -32,7 +32,7 @@ export default function WorkPage() {
                 <div className={`${styles.projectLayout} ${index % 2 ? styles.projectReverse : ""}`}>
                   <Link href={projectPath(project.id)} className={`${styles.projectVisual} ${index % 2 ? styles.projectIvory : styles.projectSage}`} aria-label={`Explore ${project.name} case study`}>
                     <div className={styles.projectDesktop}><Image src={project.image} alt={project.imageAlt} width={1200} height={750} sizes="(max-width: 800px) 80vw, 48vw" /></div>
-                    <div className={styles.projectMobile}><Image src={mobile.src} alt={mobile.alt} width={mobile.width} height={mobile.height} sizes="(max-width: 800px) 22vw, 13vw" /></div>
+                    <div className={styles.projectMobile}><Image src={mobile.src} alt={mobile.alt} width={mobile.width} height={mobile.height} sizes="(max-width: 800px) 18vw, 11vw" /></div>
                   </Link>
                   <div className={styles.projectCopy}>
                     <p className={styles.projectCategory}>{project.category}</p>
@@ -91,7 +91,7 @@ export default function WorkPage() {
           <p>03 / Your next project</p>
         </div>
         <div className={styles.finalCtaBody}>
-          <h2 id="work-contact">Your idea.<span>Our next challenge.</span></h2>
+          <h2 id="work-contact">Your idea.{" "}<span>Our next challenge.</span></h2>
           <div className={styles.finalCtaCopy}>
             <p>Let&apos;s create something thoughtful, purposeful and genuinely right for your business.</p>
             <Link href={routes.contact} className={styles.finalCtaLink}>
