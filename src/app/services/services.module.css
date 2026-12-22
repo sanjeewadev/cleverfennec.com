@@ -684,3 +684,24 @@
     grid-template-columns: minmax(0, 1fr) auto;
   }
 }
+
+.hero { background: #f8f9f9; padding-block: 1rem 1.5rem; }
+.heroBreadcrumb { display: flex; align-items: center; gap: .6rem; font-size: .8125rem; color: #555957; }
+.heroBreadcrumb a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+.heroIntro { display: flex; flex-direction: column; align-items: center; text-align: center; padding-block: clamp(1.75rem, 3vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); }
+.heroKicker { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #555957; }
+.heroIntro h1 { margin-top: 1rem; font-size: clamp(2.25rem, 5.5vw, 5rem); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; text-wrap: balance; }
+.heroIntro h1 span { display: block; color: #707572; }
+.heroDescription { max-width: 52ch; margin-top: 1rem; color: #555957; font-size: clamp(.9375rem, 1.2vw, 1rem); line-height: 1.65; }
+.heroButton { display: inline-flex; align-items: center; gap: 1rem; min-height: 44px; padding: .65rem 1.3rem; margin-top: 1.25rem; background: #171717; color: #fff; border-radius: 999px; font-size: .875rem; font-weight: 600; }
+.heroButton span { transition: transform 180ms ease; }
+.heroArtwork { background: #e9e6df; overflow: hidden; aspect-ratio: 3.6 / 1; border-radius: 3px; }
+.heroArtwork svg { width: 100%; height: 100%; }
+.heroLabels { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; border-top: 1px solid #d2d5d2; margin-top: 1rem; padding-top: .75rem; color: #555957; font-size: .75rem; }
+.heroLabels a { text-decoration: underline; text-underline-offset: .2em; }
+.pageContent { display: grid; gap: clamp(2.5rem,5vw,5rem); padding-block: clamp(1.75rem,4vw,3.5rem) var(--section-space); min-width: 0; }
+@media (hover: hover) { .heroButton:hover span { transform: translateY(2px); } .heroButton:hover { background: #383838; } }
+@media (max-width: 600px) { .heroArtwork { aspect-ratio: 1.9 / 1; } .heroArtwork svg { width: 100%; } .heroIntro h1 { font-size: clamp(2rem, 7.5vw, 3rem); } }
+@keyframes serviceHeroReveal { from { opacity: .5; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: no-preference) { .heroIntro { animation: serviceHeroReveal 550ms ease both; } .heroForms { animation: serviceHeroReveal 850ms ease both; } }
+@media (prefers-reduced-motion: reduce) { .heroButton:hover span { transform: none; } }

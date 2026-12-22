@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { PageShell } from "@/components/pages/page-shell";
 import { Arrow } from "@/components/ui/arrow";
 import { ButtonLink } from "@/components/ui/button-link";
 import { approach, selectedProjects, services } from "@/lib/home-content";
@@ -8,7 +7,7 @@ import { serviceDetails, serviceQuestions } from "@/lib/service-details";
 import { projectPath, routes } from "@/lib/site";
 import styles from "./services.module.css";
 
-const description = "Website design and development, focused redesigns and ongoing website care. Start where your business is now and choose the support it needs next.";
+const description = "From thoughtful websites to search visibility and intelligent automation, we create digital solutions with a clear purpose.";
 
 export const metadata = pageMetadata("Services", description);
 
@@ -17,13 +16,36 @@ const serviceLabels = ["Build", "Improve", "Care"] as const;
 
 export default function ServicesPage() {
   return (
-    <PageShell
-      label="Services"
-      title="Websites, from start to finish"
-      description={description}
-      introActions={<ButtonLink href={routes.contact}>Discuss your project</ButtonLink>}
-    >
-      <nav className={styles.pathways} aria-labelledby="pathways-heading">
+    <main id="main-content" tabIndex={-1}>
+      <header className={styles.hero}>
+        <div className="container">
+          <nav aria-label="Breadcrumb" className={styles.heroBreadcrumb}><Link href={routes.home}>Home</Link><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav>
+          <div className={styles.heroIntro}>
+            <p className={styles.heroKicker}>Design · Technology · Intelligence</p>
+            <h1>Built for your business.<span>Designed for what&apos;s next.</span></h1>
+            <p className={styles.heroDescription}>{description}</p>
+            <a className={styles.heroButton} href="#service-overview">Explore our services <span aria-hidden="true">↓</span></a>
+          </div>
+          <div className={styles.heroArtwork} aria-hidden="true">
+            <svg viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" focusable="false">
+              <defs>
+                <linearGradient id="service-stone" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#faf7ef"/><stop offset="1" stopColor="#b7ada0"/></linearGradient>
+                <linearGradient id="service-metal" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#a1a5a4"/><stop offset=".45" stopColor="#f4f5f3"/><stop offset="1" stopColor="#737a79"/></linearGradient>
+                <linearGradient id="service-orange" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ff9a58"/><stop offset="1" stopColor="#d54a14"/></linearGradient>
+              </defs>
+              <ellipse cx="610" cy="293" rx="355" ry="17" fill="#aaa49a" opacity=".18"/>
+              <g className={styles.heroForms}>
+                <path d="M330 265V112Q330 45 397 45H493Q560 45 560 112V265H485V123H405V265Z" fill="url(#service-stone)" stroke="#bcb5a9" strokeWidth="1"/>
+                <path d="M455 265 585 45H665L795 265H705L625 125 545 265Z" fill="url(#service-metal)" stroke="#a5aaa8" strokeWidth="1"/>
+                <path d="M725 265V120Q725 75 770 75H835Q880 75 880 120V265H810V145H795V265Z" fill="url(#service-orange)"/>
+              </g>
+            </svg>
+          </div>
+          <div className={styles.heroLabels}><a href="#design-development">01 / Websites</a><span>02 / SEO</span><span>03 / AI &amp; Automation</span></div>
+        </div>
+      </header>
+      <div className={`container ${styles.pageContent}`}>
+      <nav id="service-overview" className={styles.pathways} aria-labelledby="pathways-heading">
         <div className={styles.pathwayHeader}>
           <h2 id="pathways-heading">Where are you starting?</h2>
           <p>Build, improve or care for your website.</p>
@@ -153,6 +175,7 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-    </PageShell>
+      </div>
+    </main>
   );
 }
