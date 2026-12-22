@@ -6,7 +6,11 @@ import styles from "./studio.module.css";
 
 export function Studio() {
   return (
-    <section id="about" tabIndex={-1} className={styles.section} aria-labelledby="studio-heading">
+    <section
+      id="about"
+      tabIndex={-1}
+      className={styles.section}
+      aria-labelledby="studio-heading">
       <div className="container">
         <div className={styles.label}>
           <p>03 / Behind the studio</p>
@@ -14,16 +18,32 @@ export function Studio() {
         </div>
         <div className={styles.layout}>
           <div className={styles.statement}>
-            <h2 id="studio-heading">Independent by nature.<span>Intentional by design.</span></h2>
+            <h2 id="studio-heading">
+              Independent by nature.<span>Intentional by design.</span>
+            </h2>
             <div className={styles.copy}>
-              <p>We are an independent, founder-led digital and technology studio bringing design, technology and intelligent thinking together.</p>
-              <p>Our approach is simple: understand the problem, challenge the unnecessary and create solutions with purpose.</p>
+              <p>
+                We are an independent, founder-led digital and technology studio
+                bringing design, technology and intelligent thinking together.
+              </p>
+              <p>
+                Our approach is simple: understand the problem, challenge the
+                unnecessary and create solutions with purpose.
+              </p>
             </div>
-            <Link className={styles.studioLink} href={routes.about}>Meet the studio <Arrow diagonal /></Link>
+            <Link className={styles.studioLink} href={routes.about}>
+              Meet the studio <Arrow diagonal />
+            </Link>
           </div>
           <figure className={styles.portrait}>
             <div className={styles.frame}>
-              <Image src="/images/founder/sanjeewa-vipula-kumara.webp" alt="Sanjeewa Vipula Kumara, founder of Clever Fennec Studio" fill sizes="(max-width: 760px) 85vw, 32vw" className={styles.image} />
+              <Image
+                src="/images/founder/sanjeewa-vipula-kumara-new.webp"
+                alt="Sanjeewa Vipula Kumara, founder of Clever Fennec Studio"
+                fill
+                sizes="(max-width: 760px) 85vw, 32vw"
+                className={styles.image}
+              />
             </div>
             <figcaption>
               <strong>Sanjeewa Vipula Kumara</strong>
