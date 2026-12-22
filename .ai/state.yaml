@@ -66,8 +66,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "services_page_redesign"
-  summary: "All seven Services sections implemented on dev; screenshot-led refinement complete. Runtime QA and baseline validation pending. Next page requires owner approval; legacy offer consistency, footer and launch remain parked."
+  type: "work_page_redesign"
+  summary: "Work hero redesigned to align with the Services editorial hero; next Work section requires owner approval. Homepage and all seven Services sections implemented; full Services interaction QA, legacy offer consistency, footer and launch remain parked."
 
 guardrails:
   modify_main_without_explicit_approval: false

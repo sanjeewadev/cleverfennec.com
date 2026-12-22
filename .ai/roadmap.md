@@ -42,8 +42,9 @@ This was a targeted exception to the completed refinement cycle at the time; the
 ## Current owner-approved premium redesign
 
 - Homepage: redesigned through the final CTA; footer parked.
-- Services: all seven sections implemented on dev; screenshot-led refinements complete. Runtime QA and memory baseline validation pending.
-- Next: owner-approved next page; keep planning/approval separate from implementation.
+- Services: all seven sections implemented on dev; screenshot-led refinements complete. Full responsive and interaction QA remains pending.
+- Work: centered editorial hero redesigned to match the Services typography and colour direction while retaining actual project previews.
+- Next: owner-approved Work section; keep planning/approval separate from implementation.
 - Before launch: synchronize legacy service content, enquiry options, and other page messaging with the three approved offers, and complete final responsive/consistency QA.
 
 ## Website completion
