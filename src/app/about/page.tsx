@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AboutHero } from "./about-hero";
+import { CollaborationVisual } from "./collaboration-visual";
 import { Arrow } from "@/components/ui/arrow";
 import { ButtonLink } from "@/components/ui/button-link";
 import { approach } from "@/lib/home-content";
@@ -63,9 +64,10 @@ function BeliefIllustration({ kind }: { kind: (typeof principles)[number]["illus
 }
 
 const expectations = [
-  { title: "Direct communication", description: "You work with me, the person designing and developing your website." },
-  { title: "Clear agreements", description: "We discuss deliverables, timeframes and costs before starting work, and agree on changes along the way." },
-  { title: "A considered handover", description: "We review the finished website together and agree how content, access and ongoing support will be managed." },
+  { title: "Direct collaboration.", description: "Work directly with the founder, with fewer layers between your ideas and the finished solution." },
+  { title: "Creative meets technical.", description: "A combined understanding of design, software and practical technology." },
+  { title: "Built around your business.", description: "Considered solutions shaped by your needs, audience and goals." },
+  { title: "Clarity at every step.", description: "Open communication, clear expectations and thoughtful decisions." },
 ] as const;
 
 export default function AboutPage() {
@@ -141,23 +143,32 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className={`container ${styles.aboutContent}`}>
-      <section className={styles.relationship} aria-labelledby="relationship-title">
-        <div className={styles.relationshipIntro}>
-          <p className="eyebrow">03 / Working together</p>
-          <h2 id="relationship-title">One point of contact. A shared plan<span className={styles.period}>.</span></h2>
-          <p>Based in Sri Lanka, I work remotely. A small, founder-led studio means we can have a direct conversation about your needs and decide whether the project is a good fit.</p>
+      <section className={styles.collaboration} aria-labelledby="relationship-title">
+        <div className="container">
+          <div className={styles.collaborationLabel}>
+            <p className="eyebrow">03 / Why work with us</p>
+            <span className={styles.founderDot} aria-hidden="true" />
+          </div>
+          <div className={styles.collaborationGrid}>
+            <div className={styles.collaborationIntro}>
+              <h2 id="relationship-title">Independent by choice.{" "}<span>Committed by nature.</span></h2>
+              <p>A closer working relationship, thoughtful decisions and digital solutions shaped around your business.</p>
+              <CollaborationVisual />
+            </div>
+            <ol className={styles.collaborationBenefits}>
+              {expectations.map((item, index) => (
+                <li key={item.title}>
+                  <span className={styles.collaborationNumber} aria-hidden="true">0{index + 1}</span>
+                  <div><h3>{item.title}</h3><p>{item.description}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className={styles.collaborationFoot}><span>Based in Sri Lanka.</span><span>Working internationally.</span></div>
         </div>
-        <ol className={styles.expectations}>
-          {expectations.map((item, index) => (
-            <li key={item.title}>
-              <span aria-hidden="true" className={styles.expectationNumber}>0{index + 1}</span>
-              <div><h3>{item.title}</h3><p>{item.description}</p></div>
-            </li>
-          ))}
-        </ol>
       </section>
 
+      <div className={`container ${styles.aboutContent}`}>
       <section className={styles.process} aria-labelledby="about-process-title">
         <div className={styles.sectionHeading}>
           <div><p className="eyebrow">04 / The process</p><h2 id="about-process-title">A clear path from idea to launch<span className={styles.period}>.</span></h2></div>
