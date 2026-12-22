@@ -14,7 +14,7 @@ const description = "From thoughtful websites to search visibility and intellige
 export const metadata = pageMetadata("Services", description);
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
-const legacyServiceLabels = ["Improve", "Care"] as const;
+const seoOfferings = ["SEO audits & strategy", "On-page SEO", "Technical SEO", "Local SEO"] as const;
 const websiteOfferings = [
   "Custom website design",
   "Website development",
@@ -49,7 +49,7 @@ export default function ServicesPage() {
               </g>
             </svg>
           </div>
-          <div className={styles.heroLabels}><a href="#design-development">01 / Websites</a><span>02 / SEO</span><span>03 / AI &amp; Automation</span></div>
+          <div className={styles.heroLabels}><a href="#design-development">01 / Websites</a><a href="#seo">02 / SEO</a><span>03 / AI &amp; Automation</span></div>
         </div>
       </header>
       <div id="service-overview" className={styles.websiteOverview}>
@@ -90,15 +90,50 @@ export default function ServicesPage() {
         </section>
       </div>
 
+      <section id="seo" tabIndex={-1} className={styles.seoSection} aria-labelledby="seo-heading">
+        <div className={`container ${styles.seoLayout}`}>
+          <div className={styles.websiteCopy}>
+            <p className={styles.websiteKicker}>02 / Search Engine Optimisation</p>
+            <h2 id="seo-heading">Be discovered. <span>Be found by the right people.</span></h2>
+            <p className={styles.websiteDescription}>We improve your website&apos;s search visibility, technical foundation and content structure to help the right customers discover your business.</p>
+            <ul className={styles.websiteOfferings}>
+              {seoOfferings.map((offering) => <li key={offering}><span aria-hidden="true"><Arrow diagonal /></span>{offering}</li>)}
+            </ul>
+            <Link href={routes.contact} className={styles.websiteButton}>Discuss your SEO goals <Arrow diagonal /></Link>
+          </div>
+          <figure className={styles.seoFigure}>
+            <div className={styles.seoStage} aria-hidden="true">
+              <div className={styles.seoPanel}>
+                <div className={styles.seoPanelHeader}><strong>Search performance</strong><Arrow diagonal /></div>
+                <p className={styles.seoSmall}>Illustrative performance overview</p>
+                <svg className={styles.seoChart} viewBox="0 0 320 140" focusable="false">
+                  {[20,55,90,125].map(y => <line key={y} x1="0" x2="320" y1={y} y2={y} stroke="#deded9" strokeDasharray="4 4" />)}
+                  <path d="M0 120 C30 120 35 95 60 100 S95 110 115 80 S150 90 175 55 S210 70 240 36 S285 45 320 12 L320 140 H0 Z" fill="#ff6b24" opacity=".09" />
+                  <path className={styles.seoTrend} d="M0 120 C30 120 35 95 60 100 S95 110 115 80 S150 90 175 55 S210 70 240 36 S285 45 320 12" pathLength="1" fill="none" stroke="#d94e0c" strokeWidth="2.5" strokeLinecap="round" />
+                </svg>
+                <div className={styles.seoChecks}>{["Search visibility", "Website structure", "Technical performance"].map(item => <div key={item}><span className={styles.seoCheck}>✓</span>{item}</div>)}</div>
+              </div>
+              <div className={styles.seoSearch}>
+                <div className={styles.seoSearchBar}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span>Find a business</span></div>
+                <p className={styles.seoSmall}>yourbusiness.example</p>
+                <strong>Your business. Easier to discover.</strong>
+                <div className={styles.seoSkeleton}/><div className={styles.seoSkeleton}/>
+              </div>
+            </div>
+            <figcaption className={styles.websiteCaption}><span>Illustrative SEO concept</span><span>Not client results</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
       <div className={`container ${styles.pageContent}`}>
       <div className={styles.serviceList}>
-        {services.filter((service) => service.id !== "design-development").map((service, index) => {
+        {services.filter((service) => service.id === "website-care").map((service, index) => {
           const detail = serviceDetails[service.id];
           return (
             <section key={service.id} id={service.id} tabIndex={-1} className={styles.service} aria-labelledby={`${service.id}-heading`}>
               <div className={styles.serviceHeader}>
                 <div>
-                  <p className={styles.serviceIndex}><span aria-hidden="true">{number(index + 1)}</span> / {legacyServiceLabels[index]}</p>
+                  <p className={styles.serviceIndex}><span aria-hidden="true">{number(index + 2)}</span> / Care</p>
                   <h2 id={`${service.id}-heading`}>{service.title}<span className={styles.period}>.</span></h2>
                 </div>
                 <div className={styles.fit}>
