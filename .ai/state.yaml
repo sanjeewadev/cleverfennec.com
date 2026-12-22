@@ -1,5 +1,5 @@
 schema_version: 1
-last_updated: "2026-12-21"
+last_updated: "2026-12-22"
 
 project:
   name: "Clever Fennec Studio"
@@ -26,12 +26,12 @@ technology:
 business:
   stage: "validation"
   model: "founder-led services studio"
-  current_focus: "website services"
+  current_focus: "websites, SEO and AI/business automation"
   model_validated: false
   public_services:
     - "website design and development"
-    - "website redesign and improvements"
-    - "website care"
+    - "search engine optimisation (SEO)"
+    - "AI and business automation"
   initial_industries:
     - "landscaping and outdoor services"
     - "dental and healthcare practices"
@@ -66,8 +66,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "hero_redesign"
-  summary: "Owner-approved Organic Editorial homepage hero: new Chat 1 static layout complete; Chat 2 premium motion, Chat 3 final polish and QA. Broader launch remains paused."
+  type: "services_page_redesign"
+  summary: "Services hero and website design/development feature completed on dev. Next, plan SEO section; then AI/automation, remaining sections and legacy offer consistency. Homepage footer and broader launch remain parked."
 
 guardrails:
   modify_main_without_explicit_approval: false

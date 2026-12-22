@@ -10,7 +10,7 @@ Founder: **Sanjeewa Vipula Kumara**
 
 Clever Fennec Studio is a founder-led independent digital and technology studio based in Sri Lanka and intended to work internationally.
 
-The current commercial entry point is website work. The studio identity is intentionally broader than a permanent “web design agency” label because the business may later expand into automation, software implementation/integration, applied AI, digital products or other technology-enabled opportunities.
+The current commercial entry point is website work, SEO and practical AI/business automation. The studio identity is intentionally broader than a permanent “web design agency” label because the business may later expand into automation, software implementation/integration, applied AI, digital products or other technology-enabled opportunities.
 
 ## Why it exists
 
@@ -21,11 +21,11 @@ Optimize for learning, commercial evidence and useful client outcomes rather tha
 
 ## Current public promise
 
-- Website design & development.
-- Website redesign & improvements.
-- Website care.
+- Website design & development (including redesign and e-commerce).
+- Search Engine Optimisation (SEO).
+- AI & Business Automation (including custom WhatsApp AI/chatbots).
 
-Do not publicly add future service categories merely because they are possible.
+These are the owner-approved offers for the redesigned website. Ongoing website maintenance is not a standalone offer for now. Other services remain experiments unless approved. Legacy copy and enquiry options are being migrated incrementally; do not interpret them as the intended offer.
 
 ## Current market focus
 

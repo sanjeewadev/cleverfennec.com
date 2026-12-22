@@ -9,18 +9,18 @@
 Founder-led independent studio with low overhead.
 
 Revenue hypothesis:
-1. Win website projects.
-2. Offer redesign/improvement work.
-3. Retain some clients through website care.
+1. Win website design, development and redesign projects.
+2. Offer website SEO work.
+3. Offer scoped AI assistants, WhatsApp chatbots and business automation.
 4. Use direct customer contact to discover recurring operational/software problems worth solving.
 
 ## Current public offers
 
-- Website design & development.
-- Website redesign & improvements.
-- Website care.
+- Website design & development (including redesign and e-commerce).
+- Search Engine Optimisation (SEO).
+- AI & Business Automation (including custom WhatsApp AI/chatbots).
 
-Pricing, hosting, timelines, content scope and support terms are agreed per project. Do not invent fixed prices or guarantees unless explicitly adopted.
+Ongoing website maintenance is not a standalone offer for now. Pricing, hosting, timelines, content scope and support terms are agreed per project. Do not invent fixed prices or guarantees unless explicitly adopted.
 
 ## Initial market experiments
 
@@ -40,7 +40,7 @@ Prefer small measurable experiments over large speculative builds. Useful measur
 
 ## AI and software strategy
 
-Potential future experiments include workflow automation, software implementation/integration, applied AI tied to concrete problems, small digital products, recurring operational tools and technology-enabled non-IT opportunities. These are hypotheses, not current public services.
+Practical AI and workflow automation are now approved service categories, with specific capabilities and integrations agreed per project. Other possibilities such as small digital products, recurring operational tools and technology-enabled non-IT work remain unvalidated hypotheses.
 
 ## Constraints
 

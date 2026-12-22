@@ -37,7 +37,14 @@ The previous ribbon-based direction is superseded by the owner on 2026-12-21, af
 - Chat 2 — pending: restrained organic motion, headline reveal and cursor response with reduced-motion handling.
 - Chat 3 — pending: final visual polish, accessibility, responsive and performance QA.
 
-This is a targeted exception to the completed refinement cycle. No other pages, services, global styles, brand logo, or launch phases are reopened. See `docs/hero-editorial-design.md`.
+This was a targeted exception to the completed refinement cycle at the time; the owner subsequently reopened homepage and Services visual design and approved the new offer (D-019). See `docs/hero-editorial-design.md`.
+
+## Current owner-approved premium redesign
+
+- Homepage: redesigned through the final CTA; footer parked.
+- Services: hero and website design/development feature complete on dev.
+- Next: SEO section, AI & Business Automation section, then remaining Services sections. Keep planning/approval separate from implementation.
+- Before launch: synchronize legacy service content, enquiry options, and other page messaging with the three approved offers, and complete final responsive/consistency QA.
 
 ## Website completion
 
@@ -53,6 +60,6 @@ A future simplification of `sanjeewa.dev` remains a separate project. It should 
 
 ## Commercial next stage
 
-The business is not yet validated. After the bounded owner-approved hero redesign, the next useful decision should be commercial validation or deliberate launch preparation—not more aesthetic iteration.
+The business is not yet validated. After the current owner-approved redesign, prioritize commercial validation or deliberate launch preparation.
 
 Rule: validate before building large solutions.

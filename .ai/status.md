@@ -1,6 +1,6 @@
 # Current Status
 
-**Last updated:** 2026-12-21  
+**Last updated:** 2026-12-22
 **Repository branch for active work:** `dev`
 
 ## Executive summary
@@ -72,12 +72,12 @@ Still pending only if intentionally resumed:
 
 ## Business truth
 
-The current commercial offer remains:
-- website design & development,
-- website redesign & improvements,
-- website care.
+The owner-approved offer for the redesigned website is:
+- Website Design & Development (including redesign and e-commerce),
+- Search Engine Optimisation (SEO),
+- AI & Business Automation (including custom WhatsApp AI/chatbots).
 
-Clever Fennec remains a broader independent digital & technology studio identity. The current public focus is websites.
+Clever Fennec remains an independent digital & technology studio. Ongoing maintenance is not a standalone offer for now. Older website copy and contact options still reflect the previous offers; staged consistency updates are pending.
 
 Current industry experiments remain:
 - landscaping and outdoor services,
@@ -95,4 +95,6 @@ The Contact experience remains browser-side email-draft preparation only. There 
 
 ## Current priority
 
-The owner superseded the folded-ribbon editorial direction with a simpler Organic Editorial homepage hero: right-aligned oversized Syne, warm ivory, generous negative space, functional copy/actions at lower left and a soft orange organic form. The previous design is preserved in Git history and its assets remain available but unused. New Chat 1: static responsive layout implemented. New Chat 2: controlled organic motion, headline reveal and subtle cursor response. New Chat 3: final polish, accessibility, performance and responsive QA. See `docs/hero-editorial-design.md`. Keep all other homepage sections, header, global styling, routes and main unchanged; broader launch remains paused.
+The owner resumed targeted premium page design on dev. The homepage redesign has progressed through its CTA; its footer is parked. The Services page hero is complete, and section 2 now presents Website Design & Development with an editorial two-column layout, four website offerings, a contact CTA and existing Terrain/Forma desktop and mobile screenshots clearly labelled as independent concepts. The old pathways panel and first legacy service block were replaced; both hero anchors remain valid. No new dependencies.
+
+Next: plan and approve the SEO section, then AI & Business Automation, followed by the remaining Services page sections. The legacy redesign/care blocks, old FAQ/process, structured content and enquiry choices are intentionally still pending migration. Review site-wide consistency before launch. No production changes or automatic launch work.

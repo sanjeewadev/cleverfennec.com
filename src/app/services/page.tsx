@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/ui/arrow";
 import { ButtonLink } from "@/components/ui/button-link";
 import { approach, selectedProjects, services } from "@/lib/home-content";
+import { projectDetails } from "@/lib/project-details";
 import { pageMetadata } from "@/lib/page-metadata";
 import { serviceDetails, serviceQuestions } from "@/lib/service-details";
 import { projectPath, routes } from "@/lib/site";
@@ -12,7 +14,13 @@ const description = "From thoughtful websites to search visibility and intellige
 export const metadata = pageMetadata("Services", description);
 
 const number = (index: number) => String(index + 1).padStart(2, "0");
-const serviceLabels = ["Build", "Improve", "Care"] as const;
+const legacyServiceLabels = ["Improve", "Care"] as const;
+const websiteOfferings = [
+  "Custom website design",
+  "Website development",
+  "E-commerce websites",
+  "Website redesign",
+] as const;
 
 export default function ServicesPage() {
   return (
@@ -44,37 +52,53 @@ export default function ServicesPage() {
           <div className={styles.heroLabels}><a href="#design-development">01 / Websites</a><span>02 / SEO</span><span>03 / AI &amp; Automation</span></div>
         </div>
       </header>
-      <div className={`container ${styles.pageContent}`}>
-      <nav id="service-overview" className={styles.pathways} aria-labelledby="pathways-heading">
-        <div className={styles.pathwayHeader}>
-          <h2 id="pathways-heading">Where are you starting?</h2>
-          <p>Build, improve or care for your website.</p>
-        </div>
-        <ul className={styles.pathwayList}>
-          {services.map((service, index) => {
-            const detail = serviceDetails[service.id];
-            return (
-              <li key={service.id}>
-                <a className={styles.pathway} href={`#${service.id}`}>
-                  <span className={styles.pathwayIndex} aria-hidden="true">{number(index)} / {serviceLabels[index]}</span>
-                  <span className={styles.pathwayTitle}>{detail.short}</span>
-                  <span className={styles.pathwayDescription}>{detail.situation}</span>
-                  <span className={styles.pathwayAction}>Explore service <span aria-hidden="true">↓</span></span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+      <div id="service-overview" className={styles.websiteOverview}>
+        <section id="design-development" tabIndex={-1} className={`container ${styles.websiteService}`} aria-labelledby="design-development-heading">
+          <div className={styles.websiteCopy}>
+            <p className={styles.websiteKicker}>Website Design &amp; Development</p>
+            <h2 id="design-development-heading">More than a website. <span>A better digital presence.</span></h2>
+            <p className={styles.websiteDescription}>We design and develop thoughtful, high-performing websites that reflect your business and connect with your customers.</p>
+            <ul className={styles.websiteOfferings}>
+              {websiteOfferings.map((offering) => (
+                <li key={offering}><span aria-hidden="true"><Arrow diagonal /></span>{offering}</li>
+              ))}
+            </ul>
+            <Link href={routes.contact} className={styles.websiteButton}>Discuss your website <Arrow diagonal /></Link>
+          </div>
+          <figure className={styles.websiteFigure}>
+            <div className={styles.websiteShowcase}>
+              {selectedProjects.map((project) => {
+                const mobile = projectDetails[project.id].journey.mobile;
+                return (
+                  <div className={styles.websiteExample} key={project.id}>
+                    <div className={styles.websiteDesktop}>
+                      <div className={styles.websiteBrowser} aria-hidden="true"><i /><i /><i /></div>
+                      <Image src={project.image} alt={project.imageAlt} width={1200} height={750} sizes="(max-width: 900px) 65vw, (max-width: 1440px) 37vw, 490px" />
+                    </div>
+                    <div className={styles.websiteMobile}>
+                      <Image src={mobile.src} alt={mobile.alt} width={mobile.width} height={mobile.height} sizes="(max-width: 900px) 20vw, (max-width: 1440px) 12vw, 140px" />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <figcaption className={styles.websiteCaption}>
+              <span>Terrain Outdoor Co. · Forma Dental Studio</span>
+              <span>Independent concepts</span>
+            </figcaption>
+          </figure>
+        </section>
+      </div>
 
+      <div className={`container ${styles.pageContent}`}>
       <div className={styles.serviceList}>
-        {services.map((service, index) => {
+        {services.filter((service) => service.id !== "design-development").map((service, index) => {
           const detail = serviceDetails[service.id];
           return (
             <section key={service.id} id={service.id} tabIndex={-1} className={styles.service} aria-labelledby={`${service.id}-heading`}>
               <div className={styles.serviceHeader}>
                 <div>
-                  <p className={styles.serviceIndex}><span aria-hidden="true">{number(index)}</span> / {serviceLabels[index]}</p>
+                  <p className={styles.serviceIndex}><span aria-hidden="true">{number(index + 1)}</span> / {legacyServiceLabels[index]}</p>
                   <h2 id={`${service.id}-heading`}>{service.title}<span className={styles.period}>.</span></h2>
                 </div>
                 <div className={styles.fit}>

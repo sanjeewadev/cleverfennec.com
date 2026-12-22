@@ -9,7 +9,7 @@ Present Clever Fennec as a genuine founder-led independent studio. Do not invent
 Keep the brand broad enough to evolve while publicly offering only a small set of deliverable services.
 
 ## D-003 — Websites are the initial commercial entry point
-**Status:** active  
+**Status:** superseded by D-019
 Launch with website design/development, redesign/improvements and website care. Automation/integration/AI/product ideas remain experiments until intentionally promoted.
 
 ## D-004 — Initial industries are experiments, not permanent niches
@@ -100,3 +100,10 @@ Store durable AI project context in `AGENTS.md` and `.ai/`. Committed project kn
 **Decision:** Replace the ribbon-heavy layout with the owner's preferred minimal asymmetric composition: right-aligned Syne headline, warm ivory and a single soft organic orange form. Preserve existing copy, CTA destinations, brand and all other sections.  
 **Reason:** The owner prefers expressiveness through typography, whitespace and controlled motion rather than many graphic elements.  
 **Implication:** New Chat 1 static layout; Chat 2 motion; Chat 3 final QA. Previous artwork remains in Git history and assets; no main or production changes. Do not reproduce another studio's exact design.
+
+
+## D-019 — Three focused service categories and staged premium redesign
+**Status:** active
+**Date:** 2026-12-22
+**Decision:** The owner approved Website Design & Development (including redesign and e-commerce), Search Engine Optimisation (SEO), and AI & Business Automation (including custom WhatsApp AI/chatbots). Website maintenance is not a standalone offer for now. The Services page is redesigned one section at a time, with a planning/approval chat followed by implementation.
+**Implication:** Migrate remaining legacy Services sections, structured content, enquiry options and other page copy in subsequent approved steps. Do not imply client outcomes, live prototypes or unverified integrations. Keep main, deploy and launch status unchanged.

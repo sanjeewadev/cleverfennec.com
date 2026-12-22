@@ -14,7 +14,7 @@ A fresh AI must be able to establish all of the following:
 
 1. **Identity** — Clever Fennec Studio is a founder-led independent digital/technology studio, based in Sri Lanka and intended to work internationally.
 2. **Business stage** — the business is in validation/pre-launch and is not yet commercially validated.
-3. **Current public offer** — website design/development, redesign/improvements and website care; future AI/automation/integration/product ideas are not current public services.
+3. **Current public offer** — website design/development (including redesign and e-commerce), SEO, and AI/business automation (including WhatsApp AI/chatbots); website maintenance is parked as a standalone offer. Legacy website and enquiry content is being migrated in stages.
 4. **Market focus** — landscaping/outdoor services and dental/healthcare are initial experiments, not permanent exclusive niches.
 5. **Portfolio truth** — Terrain Outdoor Co. and Forma Dental Studio are independent concepts, not commissioned client work.
 6. **Git policy** — normal active work happens on `dev`; `main` is stable/production and requires explicit approval to modify/merge.
