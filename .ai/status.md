@@ -100,3 +100,7 @@ The owner resumed targeted premium page design on dev. Homepage redesign is comp
 The owner selected Work as the next page. The centered editorial hero, alternating Selected Projects showcase, charcoal Design Philosophy and orange final CTA are implemented. The six-chat refinement sequence standardized the near-white canvas and spacing, improved project descriptions and focus tags, adjusted previews and concept disclosure, refined philosophy and CTA typography, and added source-level keyboard-focus and narrow-screen safeguards. Unused legacy Work styles were removed. Both concepts remain independent, with existing routes and assets preserved. The owner parked a future hero redesign. Live browser QA, lint and production build remain unverified; do not mark the page release-ready until those checks pass.
 
 Full Services responsive/interaction QA remains pending; the earlier service FAQ changes have been reviewed against the approved offer. Legacy structured service content, enquiry options and other pages still require staged consistency updates. No production changes or automatic launch work.
+
+## Parked case-study redesign
+
+The owner deferred Terrain and Forma individual project pages until prepared. A preliminary reusable case-study direction is recorded in `docs/case-study-redesign-plan.md`; no design or implementation is approved yet. The Work philosophy and final CTA now use full-width backgrounds with contained inner content and no intervening white gap. Runtime verification remains pending.
