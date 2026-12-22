@@ -87,3 +87,5 @@ Rule: validate before building large solutions.
 - Final Contact visual, responsive and interaction QA after all approved sections. Keep the shared footer and any backend/launch work parked.
 
 Contact enquiry UI: approved 45/55 editorial layout, direct contact details, simplified fields and optional multi-select services aligned with approved offers implemented. Browser-only draft preparation, preview, copy and mailto fallback preserved; no backend or automatic sending. Lower next-steps and explore content retained for later redesign. Runtime QA and real submission/security integration pending.
+
+What Happens Next: owner-approved full-width charcoal closing section implemented with three open columns, original decorative SVGs, restrained reduced-motion-aware animations, responsive stacking and approved copy. Redundant Explore section and obsolete Contact layout CSS removed. Hero and enquiry form preserved. All three Contact design sections implemented; real email submission/security and full runtime QA pending.

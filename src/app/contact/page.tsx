@@ -11,10 +11,30 @@ const description = "Tell Clever Fennec Studio about your business and website p
 export const metadata = pageMetadata("Contact", description);
 
 const nextSteps = [
-  { title: "Tell us what you need.", text: "Share a little about your business, your current website and what you hope to achieve." },
-  { title: "Have a conversation.", text: "We'll discuss your needs, ask a few questions and see if the project is a good fit." },
-  { title: "Agree on a plan.", text: "If we move forward, we'll work out scope, timing and costs before starting." },
+  { label: "01 / Connect", title: "Get in touch.", text: "Share a little about your business, your ideas and what you'd like to achieve." },
+  { label: "02 / Understand", title: "Let's talk.", text: "We'll explore your needs, ask the right questions and discuss what's possible." },
+  { label: "03 / Move forward", title: "Find the right direction.", text: "Together, we'll establish a suitable approach, scope and next steps." },
 ] as const;
+
+function StepIllustration({ index }: { index: number }) {
+  return (
+    <svg className={styles.stepIllustration} viewBox="0 0 120 95" fill="none" aria-hidden="true" focusable="false">
+      {index === 0 ? <>
+        <path d="M15 12H84Q87 12 87 15V58Q87 61 84 61H45L28 75V61H15Q12 61 12 58V15Q12 12 15 12Z" stroke="#aaa" strokeWidth="1.2" />
+        <path d="M29 29H70M29 39H60" stroke="#aaa" strokeWidth="1.2" />
+        <circle className={styles.stepAccent} cx="87" cy="61" r="12" fill="#ff6b24" />
+      </> : index === 1 ? <>
+        <circle cx="44" cy="45" r="31" stroke="#aaa" strokeWidth="1.2" />
+        <circle cx="76" cy="45" r="31" stroke="#aaa" strokeWidth="1.2" />
+        <path className={styles.stepAccent} d="M60 18.45A31 31 0 0 1 60 71.55A31 31 0 0 1 60 18.45Z" fill="#ff6b24" />
+      </> : <>
+        <path d="M15 77H45V55H69V33H100M84 17L100 33L84 49" stroke="#aaa" strokeWidth="1.3" strokeLinejoin="round" />
+        <circle cx="15" cy="77" r="5" fill="#aaa" />
+        <circle className={styles.stepAccent} cx="100" cy="33" r="8" fill="#ff6b24" />
+      </>}
+    </svg>
+  );
+}
 
 export default function ContactPage() {
   return (
@@ -58,30 +78,27 @@ export default function ContactPage() {
             <ProjectEnquiryForm email={contactEmail} contactHref={contactHref} fallbackHref={enquiryHref} />
           </div>
         </section>
-        <div>
-            <section className={styles.next} aria-labelledby="next-title">
-              <p className="eyebrow">03 / What happens next</p>
-              <h2 id="next-title">A clear next step, if it fits.</h2>
-              <ol>
-                {nextSteps.map((step, index) => (
-                  <li key={step.title}>
-                    <span className={styles.number} aria-hidden="true">0{index + 1}</span>
-                    <div><h3>{step.title}</h3><p>{step.text}</p></div>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
-        </div>
-
-        <section className={styles.explore} aria-labelledby="explore-title">
-          <div><p className="eyebrow">Before we get started</p><h2 id="explore-title">Still exploring your options?</h2><p>Get a feel for our work and the types of projects we can help with.</p></div>
-          <div className={styles.links}>
-            <Link href={routes.work}>Explore selected work <Arrow /></Link>
-            <Link href={routes.services}>View our services <Arrow /></Link>
-          </div>
-        </section>
       </div>
+      <section className={styles.next} aria-labelledby="next-title">
+        <div className="container">
+          <div className={styles.nextLabel}><p>02 / What happens next</p><span className={styles.dot} aria-hidden="true" /></div>
+          <div className={styles.nextIntro}>
+            <h2 id="next-title">Good things begin with a simple step.</h2>
+            <p>No complicated processes. Just open conversations, thoughtful decisions and a clear way forward.</p>
+          </div>
+          <ol className={styles.steps}>
+            {nextSteps.map((step, index) => (
+              <li key={step.label}>
+                <StepIllustration index={index} />
+                <p className={styles.stepLabel}>{step.label}</p>
+                <h3>{step.title}</h3>
+                <p className={styles.stepText}>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className={styles.nextFoot}><span>Clear communication.</span><span>Thoughtful collaboration.</span></div>
+        </div>
+      </section>
     </main>
   );
 }
