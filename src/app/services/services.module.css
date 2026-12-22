@@ -912,3 +912,28 @@
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .faqContact a:hover svg { transform: translate(2px,-2px); } }
+
+/* Final Services CTA — full-width asymmetric editorial layout */
+.finalContact { background: #ff6b24; color: #171717; padding-block: clamp(2rem,4vw,4rem); }
+.finalContactTop, .finalContactFoot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem; font-size: .75rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+.finalContactTop { border-bottom: 1px solid rgb(23 23 23 / 35%); padding-bottom: 1rem; }
+.finalContactTop svg { width: 26px; height: 26px; }
+.finalContactBody { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); align-items: center; gap: clamp(2rem,5vw,5rem); padding-block: clamp(2.5rem,6vw,6rem); }
+.finalContactBody h2 { font-size: clamp(3.5rem,5.6vw,5rem); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; color: #171717; }
+.finalContactBody h2 span { display: block; color: #fff; }
+.finalContactCopy { min-width: 0; }
+.finalContactCopy > p { max-width: 43ch; font-size: 1rem; line-height: 1.7; }
+.finalContactButton { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 48px; max-width: 100%; padding: .75rem 1.25rem; margin-top: 1.5rem; background: #171717; color: #fff; border-radius: 999px; font-size: .875rem; font-weight: 600; }
+.finalContactButton svg { flex-shrink: 0; }
+.finalContactEmail { margin-top: 1.25rem; font-size: .875rem; }
+.finalContactEmail a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; max-width: 100%; }
+.finalContactFoot { border-top: 1px solid rgb(23 23 23 / 35%); padding-top: 1rem; }
+.finalContactFoot span:last-child { display: flex; align-items: center; gap: .6rem; }
+.finalContactFoot i { width: 6px; height: 6px; border-radius: 50%; background: #171717; flex-shrink: 0; }
+@media (max-width: 760px) { .finalContactBody { grid-template-columns: minmax(0,1fr); } .finalContactBody h2 { font-size: clamp(2.25rem,8vw,3.5rem); } }
+@media (hover: hover) { .finalContactButton:hover { background: #383838; } }
+@media (prefers-reduced-motion: no-preference) {
+  .finalContactButton svg { transition: transform 180ms ease; }
+  @supports (animation-timeline: view()) { .finalContactBody h2 { animation: serviceHeroReveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; } }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .finalContactButton:hover svg { transform: translate(2px,-2px); } }

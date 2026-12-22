@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/ui/arrow";
+import { contactEmail, contactHref } from "@/lib/contact";
 import { selectedProjects } from "@/lib/home-content";
 import { projectDetails } from "@/lib/project-details";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -205,21 +206,20 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <div className={`container ${styles.pageContent}`}>
-      <section className={styles.enquiry} aria-labelledby="services-contact">
-        <div className={styles.enquiryTop}>
-          <p className="eyebrow">Start a conversation</p>
-          <span>Independent by design.</span>
-        </div>
-        <div className={styles.enquiryBody}>
-          <h2 id="services-contact">Not sure where to start?</h2>
-          <div>
-            <p>Tell us about your business, what you want the website to do and where things stand today. We can work out the right next step together.</p>
-            <Link className={styles.enquiryButton} href={routes.contact}>Discuss your project <Arrow diagonal /></Link>
+      <section className={styles.finalContact} aria-labelledby="services-contact">
+        <div className="container">
+          <div className={styles.finalContactTop}><p>06 / Let&apos;s get started</p><Arrow diagonal /></div>
+          <div className={styles.finalContactBody}>
+            <h2 id="services-contact">Your next step. <span>Let&apos;s make it count.</span></h2>
+            <div className={styles.finalContactCopy}>
+              <p>Whether you need a new website, better search visibility or smarter business automation, let&apos;s find the right solution together.</p>
+              <Link className={styles.finalContactButton} href={routes.contact}>Discuss your project <Arrow diagonal /></Link>
+              <div className={styles.finalContactEmail}><p>Prefer email?</p><a href={contactHref}>{contactEmail}</a></div>
+            </div>
           </div>
+          <div className={styles.finalContactFoot}><span>Purpose-driven solutions.</span><span><i aria-hidden="true"/>Open to new projects.</span></div>
         </div>
       </section>
-      </div>
     </main>
   );
 }
