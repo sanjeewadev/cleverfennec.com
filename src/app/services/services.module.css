@@ -604,7 +604,7 @@
 }
 
 .websiteCopy h2 {
-  max-width: 13ch;
+  max-width: 17ch;
   font-size: clamp(2.5rem, 4.1vw, 4rem);
   font-weight: 600;
   line-height: 1.08;
@@ -857,10 +857,10 @@
 @media (max-width: 480px) { .aiLayout { padding-block: 2.75rem; } .aiMessage, .aiReply { padding: .65rem .75rem; } }
 
 /* Services approach — compact editorial process */
-.approachFeature { background: #f8f9f9; padding-block: clamp(3rem,6vw,6rem); }
+.approachFeature { background: #f8f9f9; padding-block: clamp(2.5rem,4.5vw,4.5rem) clamp(1.5rem,2.5vw,2.5rem); }
 .approachTop, .approachFoot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1rem; color: #555957; font-size: .75rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
 .approachTop { border-bottom: 1px solid #d2d5d2; padding-bottom: 1rem; }
-.approachLayout { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(2rem,7vw,7rem); padding-block: clamp(2rem,4vw,4rem); align-items: start; }
+.approachLayout { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(2rem,7vw,7rem); padding-block: clamp(1.5rem,3vw,3rem); align-items: start; }
 .approachIntro h2 { font-size: clamp(2.5rem,4.5vw,4rem); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; text-wrap: balance; }
 .approachIntro h2 span { display: block; color: #707572; }
 .approachIntro > p:not(.approachMotto) { color: #555957; max-width: 46ch; font-size: 1rem; line-height: 1.7; margin-top: 1.25rem; }
@@ -879,9 +879,9 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .approachStages li:hover .approachIcon { transform: translate(2px,-2px); } }
 
 /* Services FAQ — native exclusive accordion */
-.faqFeature { background: #f8f9f9; padding-block: clamp(2.5rem,5vw,5rem); }
-.faqLayout { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: clamp(2rem,6vw,6rem); padding-top: clamp(2rem,4vw,4rem); align-items: start; }
-.faqFeatureIntro h2 { font-size: clamp(2.5rem,4.5vw,4rem); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; }
+.faqFeature { background: #f8f9f9; padding-block: clamp(1.5rem,2.5vw,2.5rem) clamp(2.5rem,5vw,5rem); }
+.faqLayout { display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); gap: clamp(2rem,4vw,4rem); padding-top: clamp(2rem,4vw,4rem); align-items: start; }
+.faqFeatureIntro h2 { font-size: clamp(2.5rem,3.8vw,3.75rem); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; }
 .faqFeatureIntro h2 span { display: block; color: #707572; }
 .faqFeatureIntro > p { margin-top: 1.25rem; color: #555957; max-width: 36ch; line-height: 1.7; }
 .faqContact { margin-top: 2rem; font-size: .9375rem; color: #555957; }
@@ -937,3 +937,10 @@
   @supports (animation-timeline: view()) { .finalContactBody h2 { animation: serviceHeroReveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; } }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .finalContactButton:hover svg { transform: translate(2px,-2px); } }
+
+/* Final Services responsive polish */
+@media (min-width: 901px) { .websiteService .websiteCopy h2 { text-wrap: initial; } }
+@media (min-width: 1100px) { .faqFeatureIntro h2 { white-space: nowrap; } }
+@media (max-width: 900px) { .faqLayout { grid-template-columns: minmax(0,1fr); } }
+.finalContactEmail a { display: inline-block; padding-block: .65rem; }
+.finalContact a:focus-visible { outline: 2px solid #171717; outline-offset: 4px; }

@@ -95,6 +95,6 @@ The Contact experience remains browser-side email-draft preparation only. There 
 
 ## Current priority
 
-The owner resumed targeted premium page design on dev. The homepage redesign has progressed through its CTA; its footer is parked. The Services page hero is complete, and section 2 now presents Website Design & Development with an editorial two-column layout, four website offerings, a contact CTA and existing Terrain/Forma desktop and mobile screenshots clearly labelled as independent concepts. The old pathways panel and first legacy service block were replaced; both hero anchors remain valid. No new dependencies.
+The owner resumed targeted premium page design on dev. Homepage redesign is complete through its CTA; the global footer is parked. All seven Services sections are implemented: hero, website design/development, SEO, AI/business automation, approach, FAQ and final contact CTA. The owner reviewed the desktop screenshot; final source-level refinements address heading wrapping and section spacing. Portfolio and illustrative visuals remain honestly labelled. No new dependencies.
 
-Next: plan and approve the SEO section, then AI & Business Automation, followed by the remaining Services page sections. The legacy redesign/care blocks, old FAQ/process, structured content and enquiry choices are intentionally still pending migration. Review site-wide consistency before launch. No production changes or automatic launch work.
+Runtime lint/build, responsive browser and interaction testing, and AI baseline validation remain pending. Legacy structured service content, enquiry options and other pages still require staged consistency updates. Next page selection requires owner approval. No production changes or automatic launch work.

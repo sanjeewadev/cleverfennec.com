@@ -67,7 +67,7 @@ ai_memory:
 
 current_priority:
   type: "services_page_redesign"
-  summary: "Services hero and website design/development feature completed on dev. Next, plan SEO section; then AI/automation, remaining sections and legacy offer consistency. Homepage footer and broader launch remain parked."
+  summary: "All seven Services sections implemented on dev; screenshot-led refinement complete. Runtime QA and baseline validation pending. Next page requires owner approval; legacy offer consistency, footer and launch remain parked."
 
 guardrails:
   modify_main_without_explicit_approval: false
