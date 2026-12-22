@@ -52,20 +52,33 @@ export default function WorkPage() {
         </p>
       </section>
 
-      <section className={styles.context} aria-labelledby="context-heading">
-        <div>
-          <p className="eyebrow">Behind the work</p>
-          <h2 id="context-heading">Different businesses.<br />Different priorities<span className={styles.period}>.</span></h2>
+      <section className={styles.philosophy} aria-labelledby="context-heading">
+        <div className={styles.philosophyLabel}>
+          <p><span aria-hidden="true" />02 / Behind the work</p><Arrow diagonal />
         </div>
-        <div className={styles.contextCopy}>
-          <p>
-            Terrain needs visual proof, clear services and a simple route to an estimate.
-            Forma needs calm information architecture and an understandable path towards contact.
-            The design changes with the job the website needs to do—not just the colour palette.
-          </p>
-          <Link href={routes.industries} className={styles.textLink}>Explore the industries <Arrow /></Link>
-          <Link href={routes.services} className={styles.textLink}>Explore our services <Arrow /></Link>
+        <div className={styles.philosophyIntro}>
+          <h2 id="context-heading">Good design is intentional. <span>Every detail has a purpose.</span></h2>
+          <p>We believe digital experiences should do more than look good. They should solve problems, communicate clearly and make meaningful connections.</p>
         </div>
+        <ol className={styles.philosophyPrinciples}>
+          {[
+            { title: "Purpose first.", description: "Design begins with understanding what needs to be achieved.", icon: "target" },
+            { title: "Clarity always.", description: "Remove unnecessary complexity. Make every interaction meaningful.", icon: "layers" },
+            { title: "Considered details.", description: "From typography to functionality, every decision matters.", icon: "scan" },
+          ].map((principle, index) => (
+            <li key={principle.icon}>
+              <div className={styles.principleTop}>
+                <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  {principle.icon === "target" ? <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></> : principle.icon === "layers" ? <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></> : <><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" /><rect x="8" y="8" width="8" height="8" /></>}
+                </svg>
+              </div>
+              <h3>{principle.title}</h3>
+              <p>{principle.description}</p>
+            </li>
+          ))}
+        </ol>
+        <div className={styles.philosophyFoot}><span>Independent thinking.</span><span>Intentional design.</span></div>
       </section>
 
       <section className={styles.contact} aria-labelledby="work-contact">

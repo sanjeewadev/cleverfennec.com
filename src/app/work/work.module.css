@@ -372,3 +372,25 @@
 @supports (animation-timeline:view()) { @media (prefers-reduced-motion:no-preference) { .projectLayout { animation:selectedReveal linear both; animation-timeline:view(); animation-range:entry 0% entry 35%; } } }
 @media (max-width:800px) { .selectedIntro,.projectLayout,.projectReverse { grid-template-columns:minmax(0,1fr); } .projectReverse .projectVisual,.projectReverse .projectCopy { grid-column:auto; grid-row:auto; } }
 @media (prefers-reduced-motion:reduce) { .projectDesktop,.projectMobile,.caseLink svg { transition:none; } }
+
+/* Design philosophy — compact charcoal editorial section */
+.philosophy { background:#171717; color:#fff; padding:clamp(1.5rem,4vw,3.5rem); min-width:0; }
+.philosophyLabel,.philosophyFoot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; color:#bbb; font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+.philosophyLabel { border-bottom:1px solid #444; padding-bottom:1rem; }
+.philosophyLabel p { display:flex; align-items:center; gap:.65rem; }
+.philosophyLabel p span { width:7px; height:7px; background:#ff6b24; border-radius:50%; flex-shrink:0; }
+.philosophyIntro { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:end; gap:clamp(1.25rem,4vw,4rem); padding-block:clamp(2rem,4vw,3.5rem); }
+.philosophyIntro h2 { font-size:clamp(2rem,4.3vw,4rem); font-weight:600; line-height:1.1; letter-spacing:-.05em; }
+.philosophyIntro h2 span { display:block; color:#999; }
+.philosophyIntro p,.philosophyPrinciples p { color:#bbb; font-size:1rem; line-height:1.65; max-width:48ch; }
+.philosophyPrinciples { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.25rem,3vw,3rem); list-style:none; padding:0; margin:0; }
+.philosophyPrinciples li { border-top:1px solid #444; padding-top:1rem; min-width:0; }
+.principleTop { display:flex; justify-content:space-between; align-items:center; color:#ff6b24; font-size:.75rem; font-weight:600; margin-bottom:1rem; }
+.principleTop svg { color:#bbb; transition:transform 250ms ease,color 250ms ease; }
+.philosophyPrinciples h3 { font-size:clamp(1.25rem,1.8vw,1.5rem); font-weight:600; line-height:1.25; letter-spacing:-.025em; margin-bottom:.5rem; }
+.philosophyFoot { border-top:1px solid #444; margin-top:clamp(1.5rem,3vw,2.5rem); padding-top:1rem; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .philosophyPrinciples li:hover svg { transform:translateY(-3px); color:#ff6b24; } }
+@keyframes philosophyReveal { from { opacity:.65; translate:0 10px; } to { opacity:1; translate:0 0; } }
+@supports (animation-timeline:view()) { @media (prefers-reduced-motion:no-preference) { .philosophyIntro,.philosophyPrinciples li { animation:philosophyReveal linear both; animation-timeline:view(); animation-range:entry 0% entry 35%; } .philosophyPrinciples li:nth-child(2) { animation-range:entry 5% entry 45%; } .philosophyPrinciples li:nth-child(3) { animation-range:entry 10% entry 55%; } } }
+@media (max-width:800px) { .philosophyIntro,.philosophyPrinciples { grid-template-columns:minmax(0,1fr); } }
+@media (prefers-reduced-motion:reduce) { .principleTop svg { transition:none; } }
