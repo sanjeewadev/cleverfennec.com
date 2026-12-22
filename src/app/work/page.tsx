@@ -56,8 +56,10 @@ export default function WorkPage() {
           <p>Self-initiated studio concepts, not commissioned client projects. The case studies explain the thinking, interface decisions and prototype limitations behind each piece.</p>
         </aside>
       </section>
+      </div>
 
       <section className={styles.philosophy} aria-labelledby="context-heading">
+        <div className="container">
         <div className={styles.philosophyLabel}>
           <p><span aria-hidden="true" />02 / Behind the work</p>
         </div>
@@ -84,9 +86,11 @@ export default function WorkPage() {
           ))}
         </ol>
         <div className={styles.philosophyFoot}><span>Independent thinking.</span><span>Intentional design.</span></div>
+        </div>
       </section>
 
       <section className={styles.finalCta} aria-labelledby="work-contact">
+        <div className="container">
         <div className={styles.finalCtaLabel}>
           <p>03 / Your next project</p>
         </div>
@@ -101,8 +105,8 @@ export default function WorkPage() {
           </div>
         </div>
         <div className={styles.finalCtaFoot}><span>Clever by nature.</span><span>Thoughtful by design.</span></div>
+        </div>
       </section>
-    </div>
     </main>
   );
 }

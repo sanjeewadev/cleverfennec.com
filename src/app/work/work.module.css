@@ -268,7 +268,7 @@
 @media (prefers-reduced-motion:reduce) { .projectDesktop,.projectMobile,.caseLink svg { transition:none; } }
 
 /* Design philosophy — compact charcoal editorial section */
-.philosophy { background:#171717; color:#fff; padding:clamp(1.5rem,4vw,3.5rem); min-width:0; }
+.philosophy { background:#171717; color:#fff; padding-block:clamp(2.5rem,5vw,4.5rem); min-width:0; }
 .philosophyLabel,.philosophyFoot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; color:#bbb; font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
 .philosophyLabel { border-bottom:1px solid #444; padding-bottom:1rem; }
 .philosophyLabel p { display:flex; align-items:center; gap:.65rem; }
@@ -291,7 +291,7 @@
 @media (prefers-reduced-motion:reduce) { .principleTop svg { transition:none; } }
 
 /* Final Work CTA — warm, typography-led close */
-.finalCta { background:#ff6b24; color:#171717; padding:clamp(1.5rem,4vw,3.5rem); min-width:0; }
+.finalCta { background:#ff6b24; color:#171717; padding-block:clamp(2.5rem,5vw,4.5rem); min-width:0; }
 .finalCtaLabel,.finalCtaFoot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
 .finalCtaLabel { padding-bottom:1rem; border-bottom:1px solid rgb(23 23 23 / 30%); }
 .finalCtaFoot { padding-top:1rem; border-top:1px solid rgb(23 23 23 / 30%); }
