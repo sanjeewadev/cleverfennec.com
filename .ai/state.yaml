@@ -67,7 +67,7 @@ ai_memory:
 
 current_priority:
   type: "contact_page_redesign"
-  summary: "Contact design approved; Industries parked. Global footer Concept C implemented for visual testing; Concept B comparison deferred until requested. Next: footer review, real contact submission/security and technical QA. Case studies and hero refinements parked; legacy offer consistency pending."
+  summary: "Contact design approved; Industries parked. Global footer Concept B active for visual testing; Concept C preserved for comparison. Next: footer review, real contact submission/security and technical QA. Case studies and hero refinements parked; legacy offer consistency pending."
 
 guardrails:
   modify_main_without_explicit_approval: false
