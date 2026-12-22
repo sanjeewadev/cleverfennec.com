@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { Arrow } from "@/components/ui/arrow";
-import { buildEnquiryDraft, enquiryServices, enquiryTimelines, type EnquiryDraft } from "@/lib/project-enquiry";
+import { buildEnquiryDraft, enquiryServices, type EnquiryDraft } from "@/lib/project-enquiry";
 import styles from "./project-enquiry-form.module.css";
 
 const subscribe = () => () => {};
@@ -41,7 +41,7 @@ export function ProjectEnquiryForm({ email, contactHref, fallbackHref }: {
     setCopyStatus("");
     setDraft(buildEnquiryDraft(contactHref, {
       name: read("name"), email: read("email"), business: read("business"),
-      website: read("website"), service: read("service"), timeline: read("timeline"),
+      website: "", service: values.getAll("service").map(String).filter(value => enquiryServices.some(service => service === value)).join(", ") || "Not specified", timeline: "",
       message: read("message"),
     }));
   }
@@ -81,49 +81,36 @@ export function ProjectEnquiryForm({ email, contactHref, fallbackHref }: {
           <legend className={styles.legend}>Your details</legend>
           <div className={styles.grid}>
             <div className={styles.field}>
-              <label htmlFor="enquiry-name">Your name <span>(required)</span></label>
+              <label htmlFor="enquiry-name">Your name <span>*</span></label>
               <input id="enquiry-name" name="name" autoComplete="name" placeholder="Full name" required maxLength={80} />
             </div>
             <div className={styles.field}>
-              <label htmlFor="enquiry-email">Email address <span>(required)</span></label>
+              <label htmlFor="enquiry-email">Email address <span>*</span></label>
               <input id="enquiry-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} />
             </div>
             <div className={styles.field}>
-              <label htmlFor="enquiry-business">Business or organisation <span>(optional)</span></label>
+              <label htmlFor="enquiry-business">Business name <span>(optional)</span></label>
               <input id="enquiry-business" name="business" autoComplete="organization" placeholder="Business name" maxLength={100} />
             </div>
-            <div className={styles.field}>
-              <label htmlFor="enquiry-website">Current website <span>(optional)</span></label>
-              <input id="enquiry-website" name="website" type="url" autoComplete="url" placeholder="https://example.com" maxLength={200} />
-            </div>
           </div>
-          <div className={styles.divider} aria-hidden="true" />
-          <p className={styles.subheading}>About your project</p>
-          <div className={styles.grid}>
-            <div className={styles.field}>
-              <label htmlFor="enquiry-service">What do you need? <span>(required)</span></label>
-              <select id="enquiry-service" name="service" defaultValue="" required>
-                <option value="" disabled>Select a service</option>
-                {enquiryServices.map((service) => <option key={service}>{service}</option>)}
-              </select>
-            </div>
-            <div className={styles.field}>
-              <label htmlFor="enquiry-timeline">Preferred timeline <span>(optional)</span></label>
-              <select id="enquiry-timeline" name="timeline" defaultValue="">
-                <option value="">Select a timeframe</option>
-                {enquiryTimelines.map((timeline) => <option key={timeline}>{timeline}</option>)}
-              </select>
-            </div>
-          </div>
+          <fieldset className={styles.serviceGroup}>
+            <legend>What can we help you with? <span>(optional)</span></legend>
+            {enquiryServices.map(service => (
+              <label className={styles.serviceOption} key={service}>
+                <input type="checkbox" name="service" value={service} />
+                <span>{service}</span>
+              </label>
+            ))}
+          </fieldset>
           <div className={styles.field}>
-            <label htmlFor="enquiry-message">Tell us about your project <span>(required)</span></label>
+            <label htmlFor="enquiry-message">Tell us about your project <span>*</span></label>
             <textarea id="enquiry-message" name="message" rows={6} required minLength={15} maxLength={1000}
-              placeholder="What does your business do? What would you like your website to help with?"
+              placeholder="A little about your ideas, goals or requirements..."
               aria-describedby="enquiry-message-note" />
             <p id="enquiry-message-note" className={styles.hint}>15–1,000 characters. Please do not include passwords, payment details or confidential information.</p>
           </div>
           <div className={styles.prepare}>
-            <button className={styles.primary} type="submit">Prepare email draft <Arrow diagonal /></button>
+            <button className={styles.primary} type="submit"><span className={styles.buttonArrow} aria-hidden="true"><Arrow diagonal /></span>Prepare email draft</button>
             <p id="enquiry-note" className={styles.hint}>This prepares an email draft on your device. Nothing is submitted, sent or stored by the website. You review and send it using your email app.</p>
           </div>
         </fieldset>

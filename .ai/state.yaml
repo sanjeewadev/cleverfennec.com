@@ -67,7 +67,7 @@ ai_memory:
 
 current_priority:
   type: "contact_page_redesign"
-  summary: "Owner approved the About page layout, with hero/footer parked. Contact hero implemented and targeted browser QA, lint and build passed. Next: plan enquiry and direct-contact section; keep email-draft behavior unchanged until separately approved. Whole-page About, Work and Services QA and legacy offer consistency remain pending; case studies, Work hero and footer parked."
+  summary: "Contact hero and enquiry UI implemented on dev; enquiry draft behavior preserved. Next: separately approved real submission and security integration, then remaining Contact sections and QA. About, Work and Services whole-page QA and legacy offer consistency pending; case studies, heroes and footer parked."
 
 guardrails:
   modify_main_without_explicit_approval: false

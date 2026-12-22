@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ProjectEnquiryForm } from "@/components/contact/project-enquiry-form";
 import { Arrow } from "@/components/ui/arrow";
-import { BrandMark } from "@/components/ui/brand-logo";
 import { contactEmail, contactHref, enquiryHref } from "@/lib/contact";
 import { pageMetadata } from "@/lib/page-metadata";
 import { routes } from "@/lib/site";
@@ -46,27 +45,20 @@ export default function ContactPage() {
         </div>
       </header>
       <div className={`container ${styles.content}`}>
-        <div className={styles.layout}>
-          <section id="project-enquiry" tabIndex={-1} className={styles.formPanel} aria-labelledby="project-brief-title">
-            <div className={styles.formHeader}>
-              <p className="eyebrow">01 / Project enquiry</p>
-              <h2 id="project-brief-title">A few details to get started.</h2>
-              <p>Not sure of the exact scope yet? That&apos;s fine. Add what you know and this page will prepare an email draft on your device. Nothing is submitted through the website.</p>
+        <section id="project-enquiry" tabIndex={-1} className={styles.enquiry} aria-labelledby="project-brief-title">
+          <div className={styles.enquiryLabel}><p className="eyebrow">01 / Start a conversation</p><span className={styles.dot} aria-hidden="true" /></div>
+          <div className={styles.enquiryGrid}>
+            <div className={styles.enquiryIntro}>
+              <h2 id="project-brief-title">Tell us about <span>your next idea.</span></h2>
+              <p>Big ideas or small beginnings, we&apos;d love to understand what you have in mind.</p>
+              <div className={styles.contactDetail}><p className="eyebrow">Prefer email?</p><a className={styles.directEmail} href={contactHref}>{contactEmail}<Arrow diagonal /></a></div>
+              <div className={styles.contactDetail}><p className="eyebrow">Your point of contact</p><strong>Sanjeewa Vipula Kumara</strong><p>Founder &amp; Developer</p></div>
+              <div className={styles.contactDetail}><p className="eyebrow">Location</p><p>Based in Sri Lanka.<br />Working internationally.</p></div>
             </div>
             <ProjectEnquiryForm email={contactEmail} contactHref={contactHref} fallbackHref={enquiryHref} />
-          </section>
-          <aside className={styles.sidebar} aria-label="Contact information and next steps">
-            <section className={styles.direct} aria-labelledby="direct-title">
-              <div className={styles.directTop}><p className="eyebrow">02 / Direct contact</p><span className={styles.mark} aria-hidden="true"><BrandMark /></span></div>
-              <h2 id="direct-title">Prefer email?</h2>
-              <p>For a project enquiry or a direct question, you can email the studio without using the draft builder.</p>
-              <a className={styles.email} href={contactHref}>{contactEmail}<Arrow diagonal /></a>
-              <div className={styles.founder}>
-                <strong>Sanjeewa Vipula Kumara</strong>
-                <span>Founder &amp; developer</span>
-                <span>Based in Sri Lanka · Working internationally</span>
-              </div>
-            </section>
+          </div>
+        </section>
+        <div>
             <section className={styles.next} aria-labelledby="next-title">
               <p className="eyebrow">03 / What happens next</p>
               <h2 id="next-title">A clear next step, if it fits.</h2>
@@ -79,7 +71,7 @@ export default function ContactPage() {
                 ))}
               </ol>
             </section>
-          </aside>
+
         </div>
 
         <section className={styles.explore} aria-labelledby="explore-title">

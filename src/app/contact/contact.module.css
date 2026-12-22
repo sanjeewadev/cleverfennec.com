@@ -203,3 +203,19 @@
   .heroIntro h1 { font-size: clamp(1.875rem, 6.7vw, 3rem); }
   .heroFoot { font-size: .6875rem; }
 }
+
+/* Editorial enquiry section */
+.page { background: #f8f9f9; }
+.enquiry { min-width: 0; scroll-margin-top: calc(var(--header-height) + 1rem); }
+.enquiryLabel { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #d2d5d2; padding-bottom: 1rem; }
+.enquiryGrid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); padding-top: clamp(1.75rem, 4vw, 3.5rem); align-items: start; }
+.enquiryIntro { display: grid; gap: 1.25rem; min-width: 0; }
+.enquiryIntro h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 600; line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
+.enquiryIntro h2 span { display: block; color: #6b706d; }
+.enquiryIntro > p, .contactDetail > p:not(.eyebrow) { color: #555957; line-height: 1.65; }
+.contactDetail { border-top: 1px solid #d2d5d2; padding-top: 1rem; display: grid; gap: .4rem; }
+.contactDetail .eyebrow { color: #555957; }
+.directEmail { display: flex; align-items: center; gap: .75rem; min-height: 44px; width: fit-content; max-width: 100%; overflow-wrap: anywhere; font-weight: 600; }
+.directEmail svg { flex-shrink: 0; }
+@media (hover: hover) { .directEmail:hover { color: #b94a13; } }
+@media (max-width: 900px) { .enquiryGrid { grid-template-columns: minmax(0, 1fr); } }

@@ -1,8 +1,8 @@
 // Browser-only draft construction. No submission, persistence or network calls.
 export const enquiryServices = [
-  "Website design & development",
-  "Website redesign & improvements",
-  "Website care",
+  "Website Design & Development",
+  "Search Engine Optimisation",
+  "AI & Business Automation",
   "Not sure yet",
 ] as const;
 
@@ -31,13 +31,13 @@ export function buildEnquiryDraft(contactHref: string, details: EnquiryDetails):
   const lines = [
     "Hi Clever Fennec Studio,",
     "",
-    "I'd like to discuss a potential website project.",
+    "I'd like to discuss a potential project.",
     "",
     "Name: " + details.name.trim(),
     "Reply email: " + details.email.trim(),
     ...(details.business.trim() ? ["Business: " + details.business.trim()] : []),
     ...(details.website.trim() ? ["Current website: " + details.website.trim()] : []),
-    "Project type: " + details.service,
+    "Interested services: " + details.service,
     ...(details.timeline ? ["Preferred timeline: " + details.timeline] : []),
     "",
     "About the project:",

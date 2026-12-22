@@ -85,3 +85,5 @@ Rule: validate before building large solutions.
 - Enquiry and direct contact: planning followed by approved development; review the existing email-draft flow and service options separately.
 - What happens next: plan and develop after the enquiry section.
 - Final Contact visual, responsive and interaction QA after all approved sections. Keep the shared footer and any backend/launch work parked.
+
+Contact enquiry UI: approved 45/55 editorial layout, direct contact details, simplified fields and optional multi-select services aligned with approved offers implemented. Browser-only draft preparation, preview, copy and mailto fallback preserved; no backend or automatic sending. Lower next-steps and explore content retained for later redesign. Runtime QA and real submission/security integration pending.
