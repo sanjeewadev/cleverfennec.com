@@ -3,8 +3,6 @@ import Link from "next/link";
 import { AboutHero } from "./about-hero";
 import { CollaborationVisual } from "./collaboration-visual";
 import { Arrow } from "@/components/ui/arrow";
-import { ButtonLink } from "@/components/ui/button-link";
-import { approach } from "@/lib/home-content";
 import { pageMetadata } from "@/lib/page-metadata";
 import { routes } from "@/lib/site";
 import styles from "./about.module.css";
@@ -72,7 +70,7 @@ const expectations = [
 
 export default function AboutPage() {
   return (
-    <main id="main-content" tabIndex={-1} className={styles.aboutPage}>
+    <main id="main-content" tabIndex={-1}>
       <AboutHero />
       <div className={styles.founderBand}>
       <section id="meet-the-studio" tabIndex={-1} className={`container ${styles.founder}`} aria-labelledby="founder-name">
@@ -168,46 +166,25 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className={`container ${styles.aboutContent}`}>
-      <section className={styles.process} aria-labelledby="about-process-title">
-        <div className={styles.sectionHeading}>
-          <div><p className="eyebrow">04 / The process</p><h2 id="about-process-title">A clear path from idea to launch<span className={styles.period}>.</span></h2></div>
-          <p>Each project is different, but the stages stay familiar. We agree on the scope first, review as we go and prepare the right next steps for launch.</p>
-        </div>
-        <ol className={styles.steps}>
-          {approach.map((step, index) => (
-            <li key={step.title}>
-              <div className={styles.stepLabel}><span className={styles.number} aria-hidden="true">0{index + 1}</span><span aria-hidden="true" /></div>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className={styles.workBand} aria-labelledby="about-work-title">
-        <div>
-          <p className="eyebrow">05 / A look at the work</p>
-          <h2 id="about-work-title">See the ideas in practice<span className={styles.period}>.</span></h2>
-          <p>The portfolio includes self-initiated website concepts that explore different audiences and business needs. Each case study explains the design choices and what the concept demonstrates.</p>
-        </div>
-        <div className={styles.workActions}>
-          <ButtonLink href={routes.work}>View selected work</ButtonLink>
-          <Link href={routes.services} className={styles.textLink}>Explore our services <Arrow /></Link>
-        </div>
-      </section>
-
       <section className={styles.contact} aria-labelledby="about-contact-title">
-        <div className={styles.contactLabel}><p className="eyebrow">A conversation to start</p><span>Based in Sri Lanka / Working internationally</span></div>
-        <div className={styles.contactBody}>
-          <h2 id="about-contact-title">Let&apos;s make something useful.</h2>
-          <div>
-            <p>Tell me about your business and where you want to go with your website. We can work out the next step together.</p>
-            <Link href={routes.contact} className={styles.contactButton}>Start a conversation <Arrow diagonal /></Link>
+        <div className="container">
+          <div className={styles.contactLabel}>
+            <p className="eyebrow">04 / Let&apos;s work together</p>
+            <span className={styles.contactDot} aria-hidden="true" />
           </div>
+          <div className={styles.contactBody}>
+            <h2 id="about-contact-title">Good things begin with a conversation.</h2>
+            <div>
+              <p>Whether you have a clear idea or are exploring what&apos;s possible, we&apos;d love to hear about your business.</p>
+              <Link href={routes.contact} className={styles.contactButton}>
+                <span className={styles.contactArrow} aria-hidden="true"><Arrow diagonal /></span>
+                Discuss your project
+              </Link>
+            </div>
+          </div>
+          <div className={styles.contactFoot}><span>Independent by nature.</span><span>Intentional by design.</span></div>
         </div>
       </section>
-      </div>
     </main>
   );
 }
