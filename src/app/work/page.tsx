@@ -2,10 +2,11 @@ import Link from "next/link";
 import { WorkHero } from "./work-hero";
 import { Arrow } from "@/components/ui/arrow";
 import { ButtonLink } from "@/components/ui/button-link";
-import { PortfolioProject } from "@/components/work/portfolio-project";
+import Image from "next/image";
+import { projectDetails } from "@/lib/project-details";
 import { selectedProjects } from "@/lib/home-content";
 import { pageMetadata } from "@/lib/page-metadata";
-import { routes } from "@/lib/site";
+import { projectPath, routes } from "@/lib/site";
 import styles from "./work.module.css";
 
 const description = "Selected independent website concepts showing how thoughtful design and development can respond to different businesses, audiences and customer journeys.";
@@ -18,17 +19,33 @@ export default function WorkPage() {
       <WorkHero />
       <div className={`container ${styles.workContent}`}>
       <section id="selected-work" tabIndex={-1} className={styles.gallery} aria-labelledby="portfolio-heading">
-        <div className={styles.galleryHeader}>
-          <div>
-            <h2 id="portfolio-heading" className="eyebrow">Selected case studies</h2>
-            <span className={styles.count}>{String(selectedProjects.length).padStart(2, "0")} /</span>
-          </div>
-          <span>Independent concepts / Actual interface work</span>
+        <div className={styles.selectedTop}><p>01 / Selected projects</p><Arrow diagonal /></div>
+        <div className={styles.selectedIntro}>
+          <h2 id="portfolio-heading">Different challenges.<span>Considered solutions.</span></h2>
+          <p>Exploring how thoughtful design can respond to different businesses, audiences and digital needs.</p>
         </div>
-        <div className={styles.projects}>
-          {selectedProjects.map((project, index) => (
-            <PortfolioProject key={project.id} project={project} index={index} />
-          ))}
+        <div className={styles.editorialProjects}>
+          {selectedProjects.map((project, index) => {
+            const mobile = projectDetails[project.id].journey.mobile;
+            return (
+              <article key={project.id} className={styles.editorialProject} aria-labelledby={`selected-${project.id}`}>
+                <div className={styles.projectTop}><span>{String(index + 1).padStart(2, "0")} / {project.kind}</span><Arrow diagonal /></div>
+                <div className={`${styles.projectLayout} ${index % 2 ? styles.projectReverse : ""}`}>
+                  <Link href={projectPath(project.id)} className={`${styles.projectVisual} ${index % 2 ? styles.projectIvory : styles.projectSage}`} aria-label={`Explore ${project.name} case study`}>
+                    <div className={styles.projectDesktop}><Image src={project.image} alt={project.imageAlt} width={1200} height={750} sizes="(max-width: 800px) 80vw, 48vw" /></div>
+                    <div className={styles.projectMobile}><Image src={mobile.src} alt={mobile.alt} width={mobile.width} height={mobile.height} sizes="(max-width: 800px) 22vw, 13vw" /></div>
+                  </Link>
+                  <div className={styles.projectCopy}>
+                    <p className={styles.projectCategory}>{project.category}</p>
+                    <h3 id={`selected-${project.id}`}>{project.name}</h3>
+                    <p>{index === 0 ? "A project-led digital experience designed around outdoor spaces and clear customer journeys." : "A welcoming digital experience focused on clarity, treatment information and patient enquiries."}</p>
+                    <Link href={projectPath(project.id)} className={styles.caseLink}>Explore case study <Arrow diagonal /></Link>
+                    <a href={project.href} target="_blank" rel="noopener noreferrer" className={styles.textLink}>{project.linkLabel} <Arrow diagonal /></a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
         <p className={styles.note}>
           Self-initiated studio concepts, not commissioned client projects. The case studies explain the thinking, interface decisions and prototype limitations behind each piece.
