@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { site } from "@/lib/site";
+import { contactEmail, contactHref } from "@/lib/contact";
 import "./globals.css";
 
 const manrope = localFont({
@@ -48,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
-        <Header />
+        <Header contactEmail={contactEmail} contactHref={contactHref} />
         {children}
         <Footer />
       </body>

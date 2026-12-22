@@ -2,21 +2,72 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { site } from "@/lib/site";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { ButtonLink } from "@/components/ui/button-link";
+import { Arrow } from "@/components/ui/arrow";
 import styles from "./header.module.css";
 
-export function Header() {
+const mobileQuery = "(max-width: 1024px)";
+
+function subscribeToMobile(callback: () => void) {
+  const media = window.matchMedia(mobileQuery);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+const getMobileSnapshot = () => window.matchMedia(mobileQuery).matches;
+const getServerSnapshot = () => false;
+
+export function Header({ contactEmail, contactHref }: { contactEmail: string; contactHref: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const closeMenu = () => setOpen(false);
+  const header = useRef<HTMLElement>(null);
+  const navigation = useRef<HTMLElement>(null);
+  const mobile = useSyncExternalStore(subscribeToMobile, getMobileSnapshot, getServerSnapshot);
+  const closeMenu = () => {
+    if (open && navigation.current?.contains(document.activeElement)) {
+      menuButton.current?.focus({ preventScroll: true });
+    }
+    setOpen(false);
+  };
+
+  useEffect(() => {
+    const media = window.matchMedia(mobileQuery);
+    const reset = () => setOpen(false);
+    media.addEventListener("change", reset);
+    window.addEventListener("popstate", reset);
+    return () => {
+      media.removeEventListener("change", reset);
+      window.removeEventListener("popstate", reset);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!open || !mobile) return;
+    const dismiss = (event: PointerEvent) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) {
+        if (navigation.current?.contains(document.activeElement)) {
+          menuButton.current?.focus({ preventScroll: true });
+        }
+        setOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open, mobile]);
 
   return (
     <header
+      ref={header}
       className={styles.header}
+      onBlur={(event) => {
+        if (open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+          setOpen(false);
+        }
+      }}
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           closeMenu();
@@ -28,11 +79,13 @@ export function Header() {
         <style>{`
           @media (max-width: 1024px) {
             header button[aria-controls="site-navigation"] { display: none; }
-            #site-navigation { display: flex; flex-direction: column; align-items: stretch; gap: 1.25rem; }
+            header [data-header-inner] { flex-wrap: wrap; }
+            #site-navigation { position: static; flex-basis: 100%; max-height: none; visibility: visible; opacity: 1; clip-path: none; pointer-events: auto; box-shadow: none; }
+            #site-navigation [data-menu-reveal], #site-navigation > div > a { opacity: 1; transform: none; }
           }
         `}</style>
       </noscript>
-      <div className={`container ${styles.inner}`}>
+      <div className={`container ${styles.inner}`} data-header-inner>
         <Link
           href="/"
           className={styles.wordmark}
@@ -49,7 +102,10 @@ export function Header() {
           aria-controls="site-navigation"
           onClick={() => setOpen((current) => !current)}
         >
-          {open ? "Close" : "Menu"}
+          <span className={styles.menuLabel}>
+            <span aria-hidden={open} data-visible={!open}>Menu</span>
+            <span aria-hidden={!open} data-visible={open}>Close</span>
+          </span>
           <span className={styles.menuIcon} data-open={open} aria-hidden="true">
             <span />
             <span />
@@ -59,25 +115,33 @@ export function Header() {
           id="site-navigation"
           aria-label="Main navigation"
           className={styles.navigation}
+          ref={navigation}
           data-open={open}
+          inert={mobile && !open}
         >
-          <ul className={styles.links}>
-            {[{ label: "Home", href: "/" }, ...[...site.navigation].sort((a, b) => (a.label === "Services" ? 0 : a.label === "Work" ? 1 : 2) - (b.label === "Services" ? 0 : b.label === "Work" ? 1 : 2))].map(({ label, href }) => (
-              <li key={href}>
-                <Link
-                  href={href}
-                  onClick={closeMenu}
-                  aria-current={pathname === href ? "page" : undefined}
-                  data-active={pathname === href || (href !== "/" && pathname.startsWith(href + "/"))}
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <ButtonLink href={site.contact.href} onClick={closeMenu} ariaCurrent={pathname === site.contact.href ? "page" : undefined}>
-            {site.contact.label}
-          </ButtonLink>
+          <div className={`container ${styles.navigationInner}`}>
+            <ul className={styles.links}>
+              {[{ label: "Home", href: "/" }, ...[...site.navigation].sort((a, b) => (a.label === "Services" ? 0 : a.label === "Work" ? 1 : 2) - (b.label === "Services" ? 0 : b.label === "Work" ? 1 : 2))].map(({ label, href }) => (
+                <li key={href} data-menu-reveal>
+                  <Link
+                    href={href}
+                    onClick={closeMenu}
+                    aria-current={pathname === href ? "page" : undefined}
+                    data-active={pathname === href || (href !== "/" && pathname.startsWith(href + "/"))}
+                  >
+                    {label}
+                    <span className={styles.mobileArrow} aria-hidden="true"><Arrow diagonal /></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ButtonLink href={site.contact.href} onClick={closeMenu} ariaCurrent={pathname === site.contact.href ? "page" : undefined}>
+              {site.contact.label}
+            </ButtonLink>
+            <div className={styles.mobileMeta} data-menu-reveal>
+              <a href={contactHref} onClick={closeMenu}>{contactEmail}</a>
+            </div>
+          </div>
         </nav>
       </div>
     </header>
