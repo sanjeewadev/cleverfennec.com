@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BrandLogo } from "@/components/ui/brand-logo";
+import Image from "next/image";
 import { Arrow } from "@/components/ui/arrow";
 import { site } from "@/lib/site";
 import { contactEmail, contactHref } from "@/lib/contact";
@@ -32,8 +32,12 @@ export function Footer() {
         </div>
         <div className={styles.signature}>
           <Link href="/" className={styles.wordmark} aria-label={site.name + " — Home"}>
-            <BrandLogo />
+            <Image src="/brand/clever-fennec-wordmark.svg" alt="" width={247} height={32} unoptimized style={{ width: "100%", height: "auto" }} />
           </Link>
+          <div className={styles.signatureMeta}>
+            <span>Independent digital studio</span>
+            <p>An independent studio by <a href="https://sanjeewa.dev" target="_blank" rel="noopener noreferrer">Sanjeewa <Arrow diagonal /></a></p>
+          </div>
         </div>
         <div className={styles.bottom}>
           <small>© Clever Fennec Studio</small>

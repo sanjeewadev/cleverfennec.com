@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "fingerprint": "git-clean-blob-sha1",
-  "generated_at": "2026-12-22T09:20:36.555Z",
+  "generated_at": "2026-12-22T09:24:28.343Z",
   "reviewed_state_last_updated": "2026-12-22",
-  "git_head": "c5a86273c537e6d2d2665f64aa385235e20b82e2",
+  "git_head": "43185a3325feb3be33354568802e5465f5a9f9c5",
   "files": {
     "AGENTS.md": "00e45c9c496985cebf1f81b611a41b6ec8519418",
     "package.json": "e1ab07dbfe881ffd3386faa57bdb3148794d184f",
@@ -22,8 +22,8 @@
     ".ai/rules.md": "61781525df62ed4b0b189cb6d617f97ead45e984",
     ".ai/architecture.md": "ccf389cd0ab55b2f3b201855b08aec8d4254cdbd",
     ".ai/decisions.md": "07cf67cc1c14136bb080b14858dbc500822f267a",
-    ".ai/roadmap.md": "eb1143cb7b588cdece98193ca2f5e726a7f27999",
-    ".ai/status.md": "b54950d6baa199036465aae5f4c47c3a58238f92",
+    ".ai/roadmap.md": "49d417876f865cd2fbd010aee7efdd2446f17ff6",
+    ".ai/status.md": "6f2a058d29553eca3cee4604399581e5de758f8a",
     ".ai/lessons.md": "be2dbe4915df7e3c5030e3f712a2ed408c5f7c2b",
     ".ai/maintenance.md": "212f33912a2c4e703dcb5345e90d10a27e8dd18a",
     ".ai/fresh-session-test.md": "0a284100e3020983bfc0f8ae252d4ac44b7fc7db",

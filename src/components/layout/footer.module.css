@@ -30,7 +30,7 @@
 }
 .contact a { gap: .5rem; margin-top: .5rem; }
 .contact a svg { flex-shrink: 0; }
-.signature { border-top: 1px solid #d2d5d2; padding-block: clamp(1.5rem, 4vw, 3.5rem); }
+.signature { border-top: 1px solid #d2d5d2; padding-block: clamp(1.25rem, 3vw, 2.5rem); }
 .wordmark { display: block; width: 100%; max-width: 100%; }
 .wordmark img { display: block; width: 100%; height: auto; }
 .bottom {
@@ -60,3 +60,11 @@
   .main { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .navigation ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.signatureMeta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: clamp(.75rem, 2vw, 1.5rem); color: #555957; }
+.signatureMeta > span { font-size: .75rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+.signatureMeta p { font-size: .9375rem; }
+.signatureMeta a { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; color: #171717; font-weight: 600; }
+.signatureMeta a svg { width: 14px; height: 14px; flex-shrink: 0; }
+@media (hover: hover) { .signatureMeta a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-color: #ff6b24; } }
+@media (max-width: 520px) { .signatureMeta { align-items: flex-start; flex-direction: column; gap: .25rem; } }
