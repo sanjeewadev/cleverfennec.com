@@ -67,7 +67,7 @@ ai_memory:
 
 current_priority:
   type: "about_page_redesign"
-  summary: "About hero Concept A and Founder & Studio section implemented on dev; visual refinement and runtime QA pending. Work source refinements complete; case studies, future Work hero and footer parked. Services QA and legacy offer consistency remain pending."
+  summary: "About hero Concept A, Founder & Studio and What We Believe implemented on dev; targeted About build, lint and responsive browser checks passed; final page-level visual review pending. Work source refinements complete; case studies, future Work hero and footer parked. Services QA and legacy offer consistency remain pending."
 
 guardrails:
   modify_main_without_explicit_approval: false

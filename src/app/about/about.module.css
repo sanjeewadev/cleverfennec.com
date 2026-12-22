@@ -9,15 +9,9 @@
   isolation:isolate;
   padding-block:clamp(1rem,2vw,2rem);
 }
-.founder::before {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset-block:calc(-1 * clamp(1.75rem,4vw,3.5rem)) calc(-.5 * clamp(2.5rem,5vw,5rem));
-  inset-inline:0;
-  box-shadow:0 0 0 100vmax #f8f9f9;
-  clip-path:inset(0 -100vmax);
-  background:#f8f9f9;
+.founderBand {
+  background: #f8f9f9;
+  padding-block: clamp(1.75rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 5rem);
 }
 .founderCopy { display:grid; gap:clamp(.85rem,1.5vw,1.25rem); min-width:0; }
 .founderKicker { font-size:.75rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#555957; }
@@ -45,7 +39,6 @@
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) { .portraitFrame:hover .portraitImage { transform:scale(1.025); } }
 
-.principles,
 .process {
   border-top: 1px solid var(--color-border);
   padding-top: clamp(1.5rem, 3vw, 3rem);
@@ -74,7 +67,6 @@
   text-wrap: pretty;
 }
 
-.principleList,
 .steps {
   display: grid;
   margin: 0;
@@ -83,31 +75,23 @@
   border-block: 1px solid var(--color-border);
 }
 
-.principleList {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .steps {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.principleList li,
 .steps li {
   min-width: 0;
   padding: clamp(1.35rem, 2.7vw, 2.4rem) clamp(1rem, 2.6vw, 2.3rem);
 }
 
-.principleList li + li,
 .steps li + li {
   border-left: 1px solid var(--color-border);
 }
 
-.principleList li:first-child,
 .steps li:first-child {
   padding-left: 0;
 }
 
-.principleList li:last-child,
 .steps li:last-child {
   padding-right: 0;
 }
@@ -123,14 +107,12 @@
   font-weight: 700;
 }
 
-.principleList h3,
 .steps h3 {
   font-size: clamp(1.4rem, 2.1vw, 2rem);
   margin-block: 1.25rem 0.8rem;
   text-wrap: balance;
 }
 
-.principleList p,
 .steps p {
   color: var(--color-muted);
   font-size: 1rem;
@@ -353,19 +335,16 @@
 }
 
 @media (max-width: 650px) {
-  .principleList,
   .steps,
   .workBand {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .principleList li:nth-child(n),
   .steps li:nth-child(n) {
     padding-inline: 0;
     border-left: 0;
   }
 
-  .principleList li + li,
   .steps li + li {
     border-top: 1px solid var(--color-border);
   }
@@ -429,3 +408,134 @@
 @media (hover:hover) and (prefers-reduced-motion:no-preference) { .aboutHeroButton:hover span { transform:translateY(2px); } }
 @media (max-width:600px) { .aboutHeroIntro h1 { font-size:clamp(2rem,7.5vw,3rem); } .aboutStage { min-height:12rem; } }
 @media (prefers-reduced-motion:reduce) { .aboutSculpture { transform:none; transition:none; } .aboutHeroButton span { transition:none; } }
+
+/* What we believe — a full-width editorial contrast section. */
+.beliefs {
+  background: var(--color-ink);
+  color: var(--color-white);
+  padding-block: clamp(3rem, 6vw, 6rem);
+}
+
+.beliefsLabel,
+.beliefsFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+}
+
+.beliefsLabel {
+  color: #d1d1ce;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #4a4a47;
+}
+
+.beliefsIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr);
+  align-items: end;
+  gap: 1.25rem clamp(2rem, 7vw, 7rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.beliefsIntro h2 {
+  max-width: 20ch;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.beliefsIntro p,
+.beliefsGrid p {
+  color: #bdbdb9;
+  line-height: 1.7;
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  text-wrap: pretty;
+}
+
+.beliefsIntro p { max-width: 42ch; }
+
+.beliefsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid #4a4a47;
+  border-bottom: 1px solid #4a4a47;
+}
+
+.beliefsGrid li {
+  min-width: 0;
+  padding: clamp(1.75rem, 3.5vw, 3.25rem) clamp(1.25rem, 3.5vw, 3.25rem);
+}
+
+.beliefsGrid li + li { border-left: 1px solid #4a4a47; }
+.beliefsGrid li:first-child { padding-left: 0; }
+.beliefsGrid li:last-child { padding-right: 0; }
+
+.beliefIllustration {
+  width: 140px;
+  height: auto;
+  color: #bdbdb9;
+  stroke-width: 1.15;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.beliefsGrid h3 {
+  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -.035em;
+  margin-bottom: .7rem;
+}
+
+.beliefsGrid p { max-width: 32ch; }
+
+.beliefsFoot {
+  padding-top: 1rem;
+  font-size: .75rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #bdbdb9;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .beliefAccent {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 350ms ease;
+  }
+  @supports (animation-timeline: view()) {
+    .beliefsIntro, .beliefsGrid {
+      animation: aboutReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .beliefsGrid li:hover .beliefAccent { transform: scale(1.12); }
+}
+
+@media (max-width: 900px) {
+  .beliefsIntro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .beliefsGrid { grid-template-columns: minmax(0, 1fr); }
+  .beliefsGrid li { padding-inline: 0; }
+  .beliefsGrid li + li {
+    border-left: 0;
+    border-top: 1px solid #4a4a47;
+  }
+  .beliefIllustration { width: 112px; }
+}

@@ -17,18 +17,50 @@ export const metadata = pageMetadata("About the Studio", description);
 
 const principles = [
   {
-    title: "The business comes first.",
-    description: "Before choosing a layout or technology, I want to understand what you do, who you serve and what your website needs to achieve.",
+    title: "Understand first.",
+    description: "Every meaningful solution starts with understanding the business behind it.",
+    illustration: "understand",
   },
   {
-    title: "Make the essentials work.",
-    description: "Good design is as much about finding information and taking the next step as it is about how a website looks. Clarity and usability guide the decisions.",
+    title: "Make it meaningful.",
+    description: "Design and technology should work together to create genuine value.",
+    illustration: "meaning",
   },
   {
-    title: "Think beyond launch.",
-    description: "A website needs to stay useful. We consider content, maintenance and future improvements from the beginning, rather than adding complexity for its own sake.",
+    title: "Think further.",
+    description: "Build with care today, while considering what comes next.",
+    illustration: "future",
   },
 ] as const;
+
+function BeliefIllustration({ kind }: { kind: (typeof principles)[number]["illustration"] }) {
+  return (
+    <svg className={styles.beliefIllustration} viewBox="0 0 140 112" fill="none" aria-hidden="true" focusable="false">
+      {kind === "understand" && (
+        <>
+          <circle cx="70" cy="56" r="45" stroke="currentColor" />
+          <circle cx="70" cy="56" r="31" stroke="currentColor" />
+          <circle cx="70" cy="56" r="17" stroke="currentColor" />
+          <circle className={styles.beliefAccent} cx="70" cy="56" r="7" fill="var(--color-orange)" />
+        </>
+      )}
+      {kind === "meaning" && (
+        <>
+          <rect x="20" y="14" width="64" height="64" stroke="currentColor" />
+          <rect x="56" y="34" width="64" height="64" stroke="currentColor" />
+          <rect className={styles.beliefAccent} x="56" y="34" width="28" height="44" fill="var(--color-orange)" />
+        </>
+      )}
+      {kind === "future" && (
+        <>
+          <path d="M20 18V94H122" stroke="currentColor" />
+          <path d="M32 80L61 59L81 68L112 25M95 25H112V42" stroke="currentColor" strokeLinejoin="round" />
+          <circle className={styles.beliefAccent} cx="112" cy="25" r="5" fill="var(--color-orange)" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 const expectations = [
   { title: "Direct communication", description: "You work with me, the person designing and developing your website." },
@@ -40,8 +72,8 @@ export default function AboutPage() {
   return (
     <main id="main-content" tabIndex={-1} className={styles.aboutPage}>
       <AboutHero />
-      <div className={`container ${styles.aboutContent}`}>
-      <section id="meet-the-studio" tabIndex={-1} className={styles.founder} aria-labelledby="founder-name">
+      <div className={styles.founderBand}>
+      <section id="meet-the-studio" tabIndex={-1} className={`container ${styles.founder}`} aria-labelledby="founder-name">
         <div className={styles.founderCopy}>
           <p className={styles.founderKicker}>01 / Behind the studio</p>
           <h2 id="founder-name">Good work starts with a genuine connection.</h2>
@@ -81,22 +113,35 @@ export default function AboutPage() {
         </figure>
       </section>
 
-      <section className={styles.principles} aria-labelledby="principles-title">
-        <div className={styles.sectionHeading}>
-          <div><p className="eyebrow">02 / What guides the work</p><h2 id="principles-title">Thoughtful before technical<span className={styles.period}>.</span></h2></div>
-          <p>The aim is not to build the most complicated website. It is to make the right decisions for your business and the people using it.</p>
+      </div>
+
+      <section className={styles.beliefs} aria-labelledby="principles-title">
+        <div className="container">
+          <div className={styles.beliefsLabel}>
+            <p className="eyebrow">02 / What we believe</p>
+            <span className={styles.founderDot} aria-hidden="true" />
+          </div>
+          <div className={styles.beliefsIntro}>
+            <h2 id="principles-title">Good work begins with the right thinking.</h2>
+            <p>We believe the best digital experiences come from understanding people, asking the right questions and making thoughtful decisions.</p>
+          </div>
+          <ul className={styles.beliefsGrid}>
+            {principles.map((principle) => (
+              <li key={principle.title}>
+                <BeliefIllustration kind={principle.illustration} />
+                <h3>{principle.title}</h3>
+                <p>{principle.description}</p>
+              </li>
+            ))}
+          </ul>
+          <div className={styles.beliefsFoot}>
+            <span>Independent thinking.</span>
+            <span>Considered action.</span>
+          </div>
         </div>
-        <ol className={styles.principleList}>
-          {principles.map((principle, index) => (
-            <li key={principle.title}>
-              <span className={styles.number} aria-hidden="true">0{index + 1}</span>
-              <h3>{principle.title}</h3>
-              <p>{principle.description}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
+      <div className={`container ${styles.aboutContent}`}>
       <section className={styles.relationship} aria-labelledby="relationship-title">
         <div className={styles.relationshipIntro}>
           <p className="eyebrow">03 / Working together</p>
