@@ -36,3 +36,7 @@ Raw working-tree bytes are not a portable baseline for text files. Windows CRLF 
 ## L-011 — A fresh-session audit catches semantic drift that schema checks miss
 
 Mechanical validation can pass while two memory documents disagree about what is current. Periodically test whether a source-restricted, zero-context reconstruction produces one coherent project state.
+
+## L-012 — Full-width backgrounds must respect the scrollable viewport
+
+A centered container's decorative pseudo-element expanded with `calc(50% - 50vw)` can include the width of a classic vertical scrollbar and create horizontal scrolling. Put the shared background on a full-width normal-flow ancestor instead; preserve the inner container and avoid globally clipping overflow. Verify `document.documentElement.scrollWidth === document.documentElement.clientWidth` with non-overlay scrollbars as well as narrow layouts.

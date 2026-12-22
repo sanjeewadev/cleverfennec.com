@@ -1,0 +1,4 @@
+/* Full-width homepage canvas without viewport-width overflow. */
+.home {
+  background: #f8f9f9;
+}

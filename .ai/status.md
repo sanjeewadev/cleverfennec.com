@@ -138,3 +138,7 @@ Owner prefers Concept C after comparing Concept B. Restored exact Concept C foot
 Concept C lower signature refinement trial: upper footer unchanged; extracted original lettering and orange dot into separate compact wordmark SVG without fox or STUDIO line; added founder credit linking to sanjeewa.dev. Reduced signature vertical padding. Owner review and runtime QA pending.
 
 Owner approved refined Concept C footer. Added Home as first header navigation item (desktop and mobile); footer links unchanged. Runtime QA pending.
+
+## Horizontal overflow QA
+
+Fixed the homepage's four viewport-width background pseudo-elements by using the full-width homepage canvas; no global overflow clipping, design changes, dependencies or route changes. Local production-build Chromium with classic scrollbars reproduced 8px horizontal overflow before the fix and verified zero after it at 320, 390, 600, 768, 900, 1024, 1025, 1100, 1280, 1440 and 1920px across the public routes (including parked industry redirects). Mobile menu, keyboard skip link, homepage service accordion, scrolling animations, footer back-to-top and Services FAQ checks passed. Lint and build passed. This is a targeted bug fix, not a change to launch priorities.

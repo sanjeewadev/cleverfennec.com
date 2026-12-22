@@ -4,10 +4,11 @@ import { Services } from "@/components/home/services";
 import { Studio } from "@/components/home/studio";
 import { Approach } from "@/components/home/approach";
 import { Contact } from "@/components/home/contact";
+import styles from "./page.module.css";
 
 export default function Home() {
   return (
-    <main id="main-content" tabIndex={-1}>
+    <main id="main-content" tabIndex={-1} className={styles.home}>
       <div className="container">
         <Hero />
         <Services />

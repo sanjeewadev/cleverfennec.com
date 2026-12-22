@@ -3,13 +3,6 @@
   isolation: isolate;
   padding-block: clamp(2.5rem, 5vw, 5rem) var(--section-space);
 }
-.section::before {
-  content: "";
-  position: absolute;
-  inset: 0 calc(50% - 50vw);
-  background: #f8f9f9;
-  z-index: -1;
-}
 .eyebrow {
   color: #555957;
   font-size: .75rem;
