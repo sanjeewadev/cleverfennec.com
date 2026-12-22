@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { WorkHero } from "./work-hero";
 import { Arrow } from "@/components/ui/arrow";
-import { ButtonLink } from "@/components/ui/button-link";
 import Image from "next/image";
 import { projectDetails } from "@/lib/project-details";
 import { selectedProjects } from "@/lib/home-content";
@@ -81,18 +80,21 @@ export default function WorkPage() {
         <div className={styles.philosophyFoot}><span>Independent thinking.</span><span>Intentional design.</span></div>
       </section>
 
-      <section className={styles.contact} aria-labelledby="work-contact">
-        <div className={styles.contactLabel}>
-          <p className="eyebrow">Your next project</p>
-          <span>Independent by design.</span>
+      <section className={styles.finalCta} aria-labelledby="work-contact">
+        <div className={styles.finalCtaLabel}>
+          <p>03 / Your next project</p><Arrow diagonal />
         </div>
-        <div className={styles.contactBody}>
-          <div>
-            <h2 id="work-contact">Have a website challenge of your own?</h2>
-            <p>Tell us about your business, what the website needs to do and where the current experience falls short.</p>
+        <div className={styles.finalCtaBody}>
+          <h2 id="work-contact">Your idea.<span>Our next challenge.</span></h2>
+          <div className={styles.finalCtaCopy}>
+            <p>Let&apos;s create something thoughtful, purposeful and genuinely right for your business.</p>
+            <Link href={routes.contact} className={styles.finalCtaLink}>
+              <span className={styles.finalCtaArrow}><Arrow diagonal /></span>
+              Discuss your project
+            </Link>
           </div>
-          <ButtonLink href={routes.contact}>Discuss your project</ButtonLink>
         </div>
+        <div className={styles.finalCtaFoot}><span>Clever by nature.</span><span>Thoughtful by design.</span></div>
       </section>
     </div>
     </main>
