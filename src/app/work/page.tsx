@@ -88,7 +88,7 @@ export default function WorkPage() {
 
       <section className={styles.finalCta} aria-labelledby="work-contact">
         <div className={styles.finalCtaLabel}>
-          <p>03 / Your next project</p><Arrow diagonal />
+          <p>03 / Your next project</p>
         </div>
         <div className={styles.finalCtaBody}>
           <h2 id="work-contact">Your idea.<span>Our next challenge.</span></h2>

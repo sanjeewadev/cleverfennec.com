@@ -401,19 +401,19 @@
 .finalCtaLabel,.finalCtaFoot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; font-size:.75rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
 .finalCtaLabel { padding-bottom:1rem; border-bottom:1px solid rgb(23 23 23 / 30%); }
 .finalCtaFoot { padding-top:1rem; border-top:1px solid rgb(23 23 23 / 30%); }
-.finalCtaBody { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:center; gap:clamp(1.5rem,4vw,4rem); padding-block:clamp(2rem,5vw,4.5rem); }
-.finalCtaBody h2 { font-size:clamp(2.25rem,4.5vw,4rem); line-height:1.1; font-weight:600; letter-spacing:-.05em; }
+.finalCtaBody { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); align-items:center; gap:clamp(1.25rem,3vw,3rem); padding-block:clamp(2rem,4vw,3.75rem); }
+.finalCtaBody h2 { font-size:clamp(2rem,4vw,3.75rem); line-height:1.12; font-weight:600; letter-spacing:-.045em; }
 .finalCtaBody h2 span { display:block; }
-.finalCtaCopy { display:grid; justify-items:start; gap:1.25rem; min-width:0; }
-.finalCtaCopy p { font-size:1rem; line-height:1.65; max-width:42ch; }
-.finalCtaLink { display:inline-flex; align-items:center; gap:.7rem; min-height:48px; max-width:100%; padding:.5rem 1.2rem .5rem .5rem; border-radius:999px; background:#171717; color:#fff; font-size:.875rem; font-weight:600; overflow-wrap:anywhere; }
+.finalCtaCopy { display:grid; justify-items:start; gap:1rem; min-width:0; }
+.finalCtaCopy p { font-size:clamp(1rem,.96rem + .25vw,1.125rem); line-height:1.6; max-width:42ch; }
+.finalCtaLink { display:inline-flex; align-items:center; gap:.7rem; min-height:48px; max-width:100%; padding:.5rem 1.2rem .5rem .5rem; border-radius:999px; background:#171717; color:#fff; font-size:.9375rem; line-height:1.4; font-weight:600; overflow-wrap:anywhere; }
 .finalCtaArrow { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#fff; color:#171717; flex-shrink:0; }
 .finalCtaArrow svg { transition:transform 200ms ease; }
 .finalCtaLink:focus-visible { outline:2px solid #171717; outline-offset:4px; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) { .finalCtaLink:hover svg { transform:translate(2px,-2px); } }
 @keyframes finalCtaReveal { from { opacity:.8; translate:0 10px; } to { opacity:1; translate:0 0; } }
 @supports (animation-timeline:view()) { @media (prefers-reduced-motion:no-preference) { .finalCtaBody h2,.finalCtaCopy { animation:finalCtaReveal linear both; animation-timeline:view(); animation-range:entry 0% entry 35%; } .finalCtaCopy { animation-range:entry 5% entry 45%; } } }
-@media (max-width:800px) { .finalCtaBody { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:900px) { .finalCtaBody { grid-template-columns:minmax(0,1fr); gap:1.25rem; } }
 @media (prefers-reduced-motion:reduce) { .finalCtaArrow svg { transition:none; } }
 
 /* Work page refinement — route-scoped canvas and section rhythm. */
