@@ -18,7 +18,7 @@ export default function WorkPage() {
       <WorkHero />
       <div className={`container ${styles.workContent}`}>
       <section id="selected-work" tabIndex={-1} className={styles.gallery} aria-labelledby="portfolio-heading">
-        <div className={styles.selectedTop}><p>01 / Selected projects</p><Arrow diagonal /></div>
+        <div className={styles.selectedTop}><p>01 / Selected projects</p></div>
         <div className={styles.selectedIntro}>
           <h2 id="portfolio-heading">Different challenges.<span>Considered solutions.</span></h2>
           <p>Exploring how thoughtful design can respond to different businesses, audiences and digital needs.</p>
@@ -28,7 +28,7 @@ export default function WorkPage() {
             const mobile = projectDetails[project.id].journey.mobile;
             return (
               <article key={project.id} className={styles.editorialProject} aria-labelledby={`selected-${project.id}`}>
-                <div className={styles.projectTop}><span>{String(index + 1).padStart(2, "0")} / {project.kind}</span><Arrow diagonal /></div>
+                <div className={styles.projectTop}><span>{String(index + 1).padStart(2, "0")} / {project.kind}</span></div>
                 <div className={`${styles.projectLayout} ${index % 2 ? styles.projectReverse : ""}`}>
                   <Link href={projectPath(project.id)} className={`${styles.projectVisual} ${index % 2 ? styles.projectIvory : styles.projectSage}`} aria-label={`Explore ${project.name} case study`}>
                     <div className={styles.projectDesktop}><Image src={project.image} alt={project.imageAlt} width={1200} height={750} sizes="(max-width: 800px) 80vw, 48vw" /></div>
@@ -38,17 +38,23 @@ export default function WorkPage() {
                     <p className={styles.projectCategory}>{project.category}</p>
                     <h3 id={`selected-${project.id}`}>{project.name}</h3>
                     <p>{index === 0 ? "A project-led digital experience designed around outdoor spaces and clear customer journeys." : "A welcoming digital experience focused on clarity, treatment information and patient enquiries."}</p>
-                    <Link href={projectPath(project.id)} className={styles.caseLink}>Explore case study <Arrow diagonal /></Link>
-                    <a href={project.href} target="_blank" rel="noopener noreferrer" className={styles.textLink}>{project.linkLabel} <Arrow diagonal /></a>
+                    <ul className={styles.projectFocus} aria-label="Design focus">
+                      {project.focus.map((focus) => <li key={focus}>{focus}</li>)}
+                    </ul>
+                    <div className={styles.projectActions}>
+                      <Link href={projectPath(project.id)} className={styles.caseLink} aria-label={`Explore case study: ${project.name}`}>Explore case study <Arrow diagonal /></Link>
+                      <a href={project.href} target="_blank" rel="noopener noreferrer" className={styles.textLink} aria-label={`${project.linkLabel}: ${project.name} (opens in a new tab)`}>{project.linkLabel} <Arrow diagonal /></a>
+                    </div>
                   </div>
                 </div>
               </article>
             );
           })}
         </div>
-        <p className={styles.note}>
-          Self-initiated studio concepts, not commissioned client projects. The case studies explain the thinking, interface decisions and prototype limitations behind each piece.
-        </p>
+        <aside className={styles.conceptNote} aria-label="About these projects">
+          <span>About these projects</span>
+          <p>Self-initiated studio concepts, not commissioned client projects. The case studies explain the thinking, interface decisions and prototype limitations behind each piece.</p>
+        </aside>
       </section>
 
       <section className={styles.philosophy} aria-labelledby="context-heading">
