@@ -62,7 +62,7 @@ export function Header() {
           data-open={open}
         >
           <ul className={styles.links}>
-            {[{ label: "Home", href: "/" }, ...site.navigation].map(({ label, href }) => (
+            {[{ label: "Home", href: "/" }, ...[...site.navigation].sort((a, b) => (a.label === "Services" ? 0 : a.label === "Work" ? 1 : 2) - (b.label === "Services" ? 0 : b.label === "Work" ? 1 : 2))].map(({ label, href }) => (
               <li key={href}>
                 <Link
                   href={href}

@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
   "fingerprint": "git-clean-blob-sha1",
-  "generated_at": "2026-12-22T09:27:38.763Z",
+  "generated_at": "2026-12-22T09:29:05.281Z",
   "reviewed_state_last_updated": "2026-12-22",
-  "git_head": "1adedc75a12d889798fb04e02fc3cb4b856e098f",
+  "git_head": "22f4de835976177da6359da0a5573b3cebe41304",
   "files": {
     "AGENTS.md": "00e45c9c496985cebf1f81b611a41b6ec8519418",
     "package.json": "e1ab07dbfe881ffd3386faa57bdb3148794d184f",
