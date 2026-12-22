@@ -282,8 +282,8 @@
 
 .workContent {
   display: grid;
-  gap: clamp(2.5rem, 5vw, 5rem);
-  padding-block: clamp(1.75rem, 4vw, 3.5rem) var(--section-space);
+  gap: var(--work-section-gap);
+  padding-block: var(--work-section-gap) var(--work-section-gap);
   min-width: 0;
 }
 
@@ -414,3 +414,16 @@
 @supports (animation-timeline:view()) { @media (prefers-reduced-motion:no-preference) { .finalCtaBody h2,.finalCtaCopy { animation:finalCtaReveal linear both; animation-timeline:view(); animation-range:entry 0% entry 35%; } .finalCtaCopy { animation-range:entry 5% entry 45%; } } }
 @media (max-width:800px) { .finalCtaBody { grid-template-columns:minmax(0,1fr); } }
 @media (prefers-reduced-motion:reduce) { .finalCtaArrow svg { transition:none; } }
+
+/* Work page refinement — route-scoped canvas and section rhythm. */
+.workPage {
+  --work-section-gap: clamp(2.5rem, 5vw, 5rem);
+  background: #f8f9f9;
+}
+.workContent > section { min-width: 0; }
+.selectedTop, .projectTop, .philosophyLabel, .finalCtaLabel {
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .08em;
+}

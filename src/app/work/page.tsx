@@ -14,7 +14,7 @@ export const metadata = pageMetadata("Work", description);
 
 export default function WorkPage() {
   return (
-    <main id="main-content" tabIndex={-1}>
+    <main id="main-content" tabIndex={-1} className={styles.workPage}>
       <WorkHero />
       <div className={`container ${styles.workContent}`}>
       <section id="selected-work" tabIndex={-1} className={styles.gallery} aria-labelledby="portfolio-heading">
