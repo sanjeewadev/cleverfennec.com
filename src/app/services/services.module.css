@@ -855,3 +855,25 @@
 @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .aiFigure { animation: serviceHeroReveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; } .aiMessages > p { animation: serviceHeroReveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; } .aiNode:not(:last-child)::after { animation: aiConnection linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; } } }
 @media (max-width: 900px) { .aiLayout { grid-template-columns: minmax(0,1fr); gap: 2rem; } .aiFigure { width: min(100%,42rem); } }
 @media (max-width: 480px) { .aiLayout { padding-block: 2.75rem; } .aiMessage, .aiReply { padding: .65rem .75rem; } }
+
+/* Services approach — compact editorial process */
+.approachFeature { background: #f8f9f9; padding-block: clamp(3rem,6vw,6rem); }
+.approachTop, .approachFoot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1rem; color: #555957; font-size: .75rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+.approachTop { border-bottom: 1px solid #d2d5d2; padding-bottom: 1rem; }
+.approachLayout { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: clamp(2rem,7vw,7rem); padding-block: clamp(2rem,4vw,4rem); align-items: start; }
+.approachIntro h2 { font-size: clamp(2.5rem,4.5vw,4rem); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; text-wrap: balance; }
+.approachIntro h2 span { display: block; color: #707572; }
+.approachIntro > p:not(.approachMotto) { color: #555957; max-width: 46ch; font-size: 1rem; line-height: 1.7; margin-top: 1.25rem; }
+.approachMotto { display: flex; align-items: center; gap: .65rem; margin-top: 2rem; font-size: .75rem; color: #555957; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.approachMotto span { width: 7px; height: 7px; flex-shrink: 0; background: #ff6b24; border-radius: 50%; }
+.approachStages { list-style: none; margin: 0; padding: 0; }
+.approachStages li { border-bottom: 1px solid #d2d5d2; padding-block: 1.25rem; }
+.approachStages li:first-child { padding-top: 0; }
+.approachStageTop { display: flex; align-items: center; justify-content: space-between; color: #555957; font-size: .75rem; margin-bottom: .65rem; }
+.approachIcon { display: grid; place-items: center; color: #171717; transition: transform 180ms ease; }
+.approachStages h3 { font-size: clamp(1.4rem,2.2vw,1.85rem); font-weight: 600; letter-spacing: -.035em; }
+.approachStages li p { color: #555957; font-size: .9375rem; line-height: 1.65; margin-top: .5rem; max-width: 55ch; }
+.approachFoot { border-top: 1px solid #d2d5d2; padding-top: 1rem; }
+@media (max-width: 760px) { .approachLayout { grid-template-columns: minmax(0,1fr); } .approachIntro h2 { font-size: clamp(2rem,7vw,3rem); } }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .approachStages li { animation: serviceHeroReveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; } } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .approachStages li:hover .approachIcon { transform: translate(2px,-2px); } }

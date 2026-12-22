@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/ui/arrow";
-import { ButtonLink } from "@/components/ui/button-link";
-import { approach, selectedProjects } from "@/lib/home-content";
+import { selectedProjects } from "@/lib/home-content";
 import { projectDetails } from "@/lib/project-details";
 import { pageMetadata } from "@/lib/page-metadata";
 import { serviceQuestions } from "@/lib/service-details";
-import { projectPath, routes } from "@/lib/site";
+import { routes } from "@/lib/site";
 import styles from "./services.module.css";
 
 const description = "From thoughtful websites to search visibility and intelligent automation, we create digital solutions with a clear purpose.";
@@ -159,45 +158,33 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <div className={`container ${styles.pageContent}`}>
-      <aside className={styles.workBand} aria-labelledby="services-work">
-        <div className={styles.workBandIntro}>
-          <p className="eyebrow">In practice / Studio concepts</p>
-          <h2 id="services-work">See the thinking behind the work.</h2>
-          <p>Two independent concepts show how the same process adapts to different businesses, content and customer journeys.</p>
+      <section className={styles.approachFeature} aria-labelledby="services-process">
+        <div className="container">
+          <div className={styles.approachTop}><p>04 / How we work</p><Arrow diagonal /></div>
+          <div className={styles.approachLayout}>
+            <div className={styles.approachIntro}>
+              <h2 id="services-process">Less complexity. <span>More clarity.</span></h2>
+              <p>Every business is different. We keep our process flexible, collaborative and focused on finding the right solution for yours.</p>
+              <p className={styles.approachMotto}><span aria-hidden="true"/>Purpose before technology.</p>
+            </div>
+            <ol className={styles.approachStages}>
+              {[
+                {title:"Understand.",description:"We listen, explore your challenges and understand what your business needs."},
+                {title:"Define.",description:"We agree on the right solution, project scope, cost and timeline."},
+                {title:"Make it happen.",description:"We create, refine and deliver with clear communication throughout."}
+              ].map((stage,index)=><li key={stage.title}>
+                <div className={styles.approachStageTop}><span aria-hidden="true">{number(index)}</span><span className={styles.approachIcon} aria-hidden="true">
+                  {index===0 ? <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d="M3 4h15v11H8l-5 4z"/><path d="M18 8h3v12l-4-3h-6"/></svg> : index===1 ? <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg> : <Arrow diagonal />}
+                </span></div>
+                <h3>{stage.title}</h3><p>{stage.description}</p>
+              </li>)}
+            </ol>
+          </div>
+          <div className={styles.approachFoot}><span>Direct collaboration.</span><span>Clear expectations.</span></div>
         </div>
-        <div className={styles.workProjects}>
-          {selectedProjects.map((project, index) => (
-            <Link key={project.id} href={projectPath(project.id)} className={styles.workProject}>
-              <span className={styles.workProjectIndex}>{number(index)} / Independent concept</span>
-              <strong>{project.name}</strong>
-              <span>{project.category}</span>
-              <span className={styles.workProjectArrow} aria-hidden="true"><Arrow /></span>
-            </Link>
-          ))}
-        </div>
-        <div className={styles.workBandAction}>
-          <ButtonLink href={routes.work} variant="secondary">Explore all work</ButtonLink>
-        </div>
-      </aside>
-
-      <section className={styles.process} aria-labelledby="services-process">
-        <p className="eyebrow">How projects work</p>
-        <div className={styles.sectionIntro}>
-          <h2 id="services-process">A clear path forward<span className={styles.period}>.</span></h2>
-          <p>We agree on the work, scope and timeline before we begin. You work directly with the person designing and building your website.</p>
-        </div>
-        <ol className={styles.steps}>
-          {approach.map((step, index) => (
-            <li key={step.title}>
-              <span className={styles.stepNumber} aria-hidden="true">{number(index)}</span>
-              <h3>{step.title}</h3>
-              <p>{step.description}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
+      <div className={`container ${styles.pageContent}`}>
       <section className={styles.faq} aria-labelledby="services-faq">
         <div className={styles.faqIntro}>
           <p className="eyebrow">Before we start</p>
