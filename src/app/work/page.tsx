@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WorkHero } from "./work-hero";
+import { FinalCtaMotion } from "./final-cta-motion";
 import { PhilosophyMotion } from "./philosophy-motion";
 import { SelectedProjectsMotion } from "./selected-projects-motion";
 import { Arrow } from "@/components/ui/arrow";
@@ -95,6 +96,7 @@ export default function WorkPage() {
       </section>
 
       <section className={styles.finalCta} aria-labelledby="work-contact">
+        <FinalCtaMotion />
         <div className="container">
         <div className={styles.finalCtaLabel}>
           <p>03 / Your next project</p>
