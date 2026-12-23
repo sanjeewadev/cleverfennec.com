@@ -887,3 +887,78 @@
     animation: none; transform: none; translate: none; scale: none; transition: none;
   }
 }
+
+/* Why work with us / stage 1: kinetic editorial choreography. */
+@keyframes aboutCollaborationType {
+  from { clip-path: inset(100% -5% -18% -5%); translate: 0 10px; }
+  to { clip-path: inset(-18% -5% -18% -5%); translate: 0 0; }
+}
+@keyframes aboutCollaborationRise {
+  from { opacity: .65; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes aboutCollaborationRule {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .collaboration .collaborationIntro, .collaboration .collaborationBenefits { animation: none; }
+    .collaboration .collaborationLabel, .collaboration .collaborationFoot,
+    .collaboration .collaborationCaption, .collaboration .collaborationBenefits li {
+      position: relative; border-color: transparent;
+      view-timeline-name: --about-collaboration-row;
+    }
+    .collaboration .collaborationLabel::after, .collaboration .collaborationBenefits li::after,
+    .collaboration .collaborationFoot::before, .collaboration .collaborationCaption::before {
+      content: ""; position: absolute; left: 0; right: 0; height: 1px;
+      background: #d2d5d2; transform-origin: left; pointer-events: none;
+      animation: aboutCollaborationRule linear both;
+      animation-timeline: --about-collaboration-row;
+      animation-range: entry 0% entry 80%;
+    }
+    .collaboration .collaborationLabel::after, .collaboration .collaborationBenefits li::after { bottom: -1px; }
+    .collaboration .collaborationFoot::before, .collaboration .collaborationCaption::before { top: -1px; }
+    .collaboration .collaborationCaption::before { background: #c8c4bb; }
+    .collaboration .collaborationLabel p, .collaboration .collaborationIntro h2,
+    .collaboration .collaborationIntro h2 span {
+      animation: aboutCollaborationType linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 60%;
+    }
+    .collaboration .collaborationIntro h2 span { animation-range: entry 5% entry 70%; }
+    .collaboration .collaborationIntro > p, .collaboration .collaborationStage {
+      animation: aboutCollaborationRise linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 55%;
+    }
+    .collaboration .collaborationNumber, .collaboration .collaborationBenefits h3 {
+      animation: aboutCollaborationType linear both;
+      animation-timeline: --about-collaboration-row; animation-range: entry 0% entry 45%;
+    }
+    .collaboration .collaborationBenefits h3 { animation-range: entry 5% entry 55%; }
+    .collaboration .collaborationBenefits p {
+      animation: aboutCollaborationRise linear both;
+      animation-timeline: --about-collaboration-row; animation-range: entry 10% entry 65%;
+    }
+    .collaboration .collaborationCaption > span, .collaboration .collaborationFoot > span,
+    .collaboration .collaborationLabel .founderDot {
+      animation: aboutCollaborationRise linear both;
+      animation-timeline: --about-collaboration-row; animation-range: entry 0% entry 65%;
+    }
+    .collaboration .collaborationFoot > span:last-child { animation-range: entry 10% entry 80%; }
+  }
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .collaboration .collaborationIntro h2, .collaboration .collaborationIntro h2 span,
+    .collaboration .collaborationBenefits h3, .collaboration .collaborationBenefits p {
+      animation-timeline: view(); animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .collaboration .collaborationIntro, .collaboration .collaborationBenefits { animation: none; }
+  .collaboration .collaborationSculpture { transform: none; transition: none; }
+}
+@media (forced-colors: active) {
+  .collaboration .collaborationLabel, .collaboration .collaborationFoot,
+  .collaboration .collaborationCaption, .collaboration .collaborationBenefits li { border-color: CanvasText; }
+  .collaboration .founderDot { background: CanvasText; }
+}
