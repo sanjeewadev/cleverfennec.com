@@ -346,6 +346,21 @@
   box-shadow: 0 8px 28px rgb(23 23 23 / 8%), inset 0 0 0 1px rgb(23 23 23 / 7%);
   backdrop-filter: blur(12px);
 }
+@media (min-width: 1025px) {
+  .header[data-scroll-mode] {
+    min-height: 4.5rem;
+  }
+  .header[data-scroll-mode] .inner {
+    transition: width var(--nav-motion), max-width var(--nav-motion),
+      padding var(--nav-motion), min-height var(--nav-motion),
+      border-radius var(--nav-motion), background-color var(--nav-motion),
+      box-shadow var(--nav-motion), backdrop-filter var(--nav-motion);
+  }
+  .header[data-scroll-mode="floating"] .inner {
+    min-height: 4.25rem;
+    padding-block: 0.375rem;
+  }
+}
 @media (max-width: 1024px) {
   .header[data-scroll-mode="floating"] .inner {
     width: calc(100% - 1.5rem);
