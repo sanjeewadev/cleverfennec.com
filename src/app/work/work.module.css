@@ -618,3 +618,70 @@
   .gallery .projectLayout { animation: none; }
   .gallery .selectedTop, .gallery .projectTop { border-color: CanvasText; }
 }
+
+/* Work selected projects / stage 2: cinematic aperture and layered device depth. */
+@keyframes workProjectAperture {
+  from { clip-path: inset(8% 16% 8% 16% round 3px); }
+  to { clip-path: inset(0 round 3px); }
+}
+@keyframes workDesktopReveal {
+  from { clip-path: inset(0 0 100% 0 round 4px); scale: .97; }
+  to { clip-path: inset(0 round 4px); scale: 1; }
+}
+@keyframes workMobileReveal {
+  from { clip-path: inset(100% 0 0 0 round 12px); scale: .96; }
+  to { clip-path: inset(0 round 12px); scale: 1; }
+}
+@keyframes workDesktopScroll {
+  from { translate: 0 7px; }
+  to { translate: 0 -7px; }
+}
+@keyframes workMobileScroll {
+  from { translate: 0 12px; }
+  to { translate: 0 -12px; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .gallery .projectVisual {
+      view-timeline-name: --work-project-visual;
+      animation: workProjectAperture linear both;
+      animation-timeline: --work-project-visual;
+      animation-range: entry 0% entry 45%;
+    }
+    .gallery .projectDesktop {
+      animation: workDesktopReveal linear both;
+      animation-timeline: --work-project-visual;
+      animation-range: entry 8% entry 65%;
+    }
+    .gallery .projectMobile {
+      animation: workMobileReveal linear both;
+      animation-timeline: --work-project-visual;
+      animation-range: entry 20% entry 80%;
+    }
+    .gallery .projectVisual:focus-visible,
+    .gallery .projectVisual:focus-visible .projectDesktop,
+    .gallery .projectVisual:focus-visible .projectMobile { animation: none; }
+  }
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .gallery .projectDesktop {
+      animation: workDesktopReveal linear both, workDesktopScroll linear both;
+      animation-timeline: --work-project-visual, --work-project-visual;
+      animation-range: entry 8% entry 65%, cover 0% cover 100%;
+    }
+    .gallery .projectMobile {
+      animation: workMobileReveal linear both, workMobileScroll linear both;
+      animation-timeline: --work-project-visual, --work-project-visual;
+      animation-range: entry 20% entry 80%, cover 0% cover 100%;
+    }
+    .gallery .projectVisual:focus-visible .projectDesktop,
+    .gallery .projectVisual:focus-visible .projectMobile { animation: none; }
+  }
+  @media (max-width: 800px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .gallery .projectVisual { animation-range: entry 0% entry 25%; }
+    .gallery .projectDesktop { animation-range: entry 0% entry 35%; }
+    .gallery .projectMobile { animation-range: entry 8% entry 45%; }
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .gallery .projectVisual, .gallery .projectDesktop, .gallery .projectMobile { animation: none; }
+}
