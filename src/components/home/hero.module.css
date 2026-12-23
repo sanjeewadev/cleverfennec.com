@@ -53,12 +53,11 @@
   from {
     clip-path: inset(100% -5% -20% -5%);
     transform: translateY(.32em) scaleY(1.045);
-    letter-spacing: -.035em;
+    /* Keep text metrics stable during the reveal. */
   }
   to {
     clip-path: inset(-20% -5% -20% -5%);
     transform: translateY(0) scaleY(1);
-    letter-spacing: -.055em;
   }
 }
 @keyframes editorial-accent {
@@ -186,7 +185,7 @@
   --entrance-y: 8%;
   animation: portfolio-layer 1200ms 480ms var(--motion-editorial) backwards;
 }
-.stage:focus-within, .stage:focus-within > a { animation: none; }
+.stage:has(:focus-visible), .stage:has(:focus-visible) > a { animation: none; }
 @media (max-width: 600px) {
   .intro { padding-top: 2.75rem; }
   .stage { animation-duration: 850ms; animation-delay: 100ms; }
@@ -212,7 +211,7 @@
     .intro {
       animation: hero-scroll-type linear both;
       animation-timeline: --hero-scroll;
-      animation-range: exit 0% exit 65%;
+      animation-range: exit 0% exit 35%;
       transform-origin: center bottom;
     }
     .stage {
@@ -235,10 +234,10 @@
       animation-timeline: --portfolio-scroll;
       animation-range: entry 0% cover 65%;
     }
-    .stage:focus-within, .stage:focus-within > a { animation: none; }
-    .hero:focus-within .intro { animation: none; }
+    .stage:has(:focus-visible), .stage:has(:focus-visible) > a { animation: none; }
+    .hero:has(:focus-visible) .intro { animation: none; }
     @media (hover: hover) {
-      .desktop:hover, .backScreen:hover, .phone:hover { translate: 0 -4px; }
+      .desktop:hover, .backScreen:hover, .phone:hover { filter: brightness(1.025); }
     }
   }
 }
@@ -273,14 +272,14 @@
   }
   .stage img { transition: transform 420ms var(--motion-editorial); }
   .stage[data-pointer-active="true"]::after {
-    content: "View project ↗";
+    content: "View project ↗" / "";
     position: absolute;
     z-index: 10;
     left: var(--cursor-x, 50%);
     top: var(--cursor-y, 50%);
     translate: -50% -50%;
-    width: 76px;
-    height: 76px;
+    width: 68px;
+    height: 68px;
     display: grid;
     place-items: center;
     border-radius: 50%;
@@ -296,3 +295,11 @@
   from { scale: .75; opacity: 0; }
   to { scale: 1; opacity: 1; }
 }
+
+@media (max-width: 600px) {
+  .hero { --motion-headline: 780ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desktop:hover, .backScreen:hover, .phone:hover { transform: none; }
+}
+.actions a:focus-visible { translate: none; }
