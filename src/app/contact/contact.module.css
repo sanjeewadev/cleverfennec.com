@@ -263,11 +263,11 @@
 }
 @keyframes contactCueArrow {
   0%, 100% { translate: 0 0; }
-  50% { translate: 0 3px; }
+  50% { translate: 0 2px; }
 }
 @keyframes contactHeroExit {
   from { translate: 0 0; opacity: 1; }
-  to { translate: 0 -8px; opacity: .85; }
+  to { translate: 0 -4px; opacity: .95; }
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .hero .heroArrow::before {
@@ -283,7 +283,7 @@
       contactCueOrbit 850ms cubic-bezier(.22,1,.36,1) 420ms both;
   }
   .hero .heroArrow svg {
-    animation: contactCueArrow 1100ms ease-in-out 1250ms 2;
+    animation: contactCueArrow 1100ms ease-in-out 1250ms 1;
   }
   .hero .heroArrow:focus-visible::before { animation: none; opacity: 1; }
   .hero .heroArrow:focus-visible svg { animation: none; translate: none; transform: none; }
@@ -317,7 +317,7 @@
   .hero { position: relative; isolation: isolate; }
   .hero::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse 300px 210px at var(--hero-light-x,50%) var(--hero-light-y,50%), rgb(255 107 36 / .065), transparent);
+    background: radial-gradient(ellipse 300px 210px at var(--hero-light-x,50%) var(--hero-light-y,50%), rgb(255 107 36 / .04), transparent);
     opacity: 0; transition: opacity 400ms ease;
   }
   .hero[data-lit="true"]::before { opacity: 1; }
@@ -327,12 +327,30 @@
   }
   .hero .heroArrow[data-magnetic="true"] { background: #fff4eb; border-color: #d65a20; }
   .hero .heroArrow[data-magnetic="true"]::before { border-color: #d65a20; }
-  .hero .heroArrow[data-magnetic="true"] svg { animation: none; transform: translateY(3px); }
+  .hero .heroArrow[data-magnetic="true"] svg { animation: none; transform: translateY(2px); }
   .hero .arrowDot { transition: box-shadow 300ms ease; }
-  .hero .heroArrow[data-magnetic="true"] .arrowDot { box-shadow: 0 0 0 4px #fff4eb, 0 0 0 6px rgb(255 107 36 / .12); }
+  .hero .heroArrow[data-magnetic="true"] .arrowDot { box-shadow: 0 0 0 4px #fff4eb, 0 0 0 6px rgb(255 107 36 / .08); }
   .hero .heroArrow:focus-visible { transform: none; }
   .hero:focus-within::before { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .hero .heroArrow, .hero .heroArrow svg { transform: none; transition: none; }
+}
+
+/* Contact hero / stage 4: final timing, focus and narrow-screen polish. */
+@media (max-width: 400px) {
+  .hero .heroIntro h1 { font-size: clamp(1.75rem, 7.4vw, 1.875rem); }
+  .hero .heroKicker { font-size: .6875rem; letter-spacing: .08em; }
+  .hero .heroFoot { gap: .4rem .75rem; overflow-wrap: anywhere; }
+}
+.hero .heroArrow:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hero:focus-within .heroArrow::before { animation: none; opacity: 1; }
+  .hero:focus-within .arrowDot { animation: none; transform: none; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .hero .heroArrow:hover svg { transform: none; }
+}
+@media (forced-colors: active) {
+  .hero .heroArrow:focus-visible { outline-color: Highlight; }
 }
