@@ -21,6 +21,7 @@ export function Studio() {
     const reset = () => {
       cancelAnimationFrame(frame);
       frame = 0;
+      if (!section.hasAttribute("data-lit")) return;
       section.removeAttribute("data-lit");
       for (const key of ["--light-x", "--light-y", "--portrait-x", "--portrait-y", "--arrow-x", "--arrow-y"]) section.style.removeProperty(key);
     };
@@ -31,6 +32,7 @@ export function Studio() {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
+        if (!media.matches || document.hidden) { reset(); return; }
         const rect = section.getBoundingClientRect();
         if (!rect.width || !rect.height || x < rect.left || x > rect.right || y < rect.top || y > rect.bottom) { reset(); return; }
         section.style.setProperty("--light-x", `${x - rect.left}px`);
@@ -54,6 +56,7 @@ export function Studio() {
     window.addEventListener("blur", reset);
     window.addEventListener("scroll", reset, { passive: true });
     window.addEventListener("resize", reset);
+    document.addEventListener("visibilitychange", reset);
     return () => {
       reset();
       section.removeEventListener("pointermove", move);
@@ -63,6 +66,7 @@ export function Studio() {
       window.removeEventListener("blur", reset);
       window.removeEventListener("scroll", reset);
       window.removeEventListener("resize", reset);
+      document.removeEventListener("visibilitychange", reset);
     };
   }, []);
   return (
