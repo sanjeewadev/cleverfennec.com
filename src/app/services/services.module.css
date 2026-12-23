@@ -1844,3 +1844,45 @@
 @media (forced-colors: active) {
   .approachFeature .approachStages li { animation: none; border-color: CanvasText; }
 }
+
+/* Services approach / stage 2: local stage progress and natural sticky introduction. */
+@keyframes servicesApproachActivate {
+  from { color: #555957; }
+  to { color: #a84316; }
+}
+@keyframes servicesApproachIconActivate {
+  from { color: #171717; }
+  to { color: #a84316; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .approachFeature .approachStages li { border-bottom-color: #d2d5d2; }
+    .approachFeature .approachStages li::after {
+      background: #ff6b24;
+      animation: servicesApproachRule linear both;
+      animation-timeline: --services-approach-stage;
+      animation-range: entry 25% entry 100%;
+    }
+    .approachFeature .approachStageTop > span:first-child {
+      animation: servicesApproachType linear both, servicesApproachActivate linear both;
+      animation-timeline: --services-approach-stage, --services-approach-stage;
+      animation-range: entry 0% entry 45%, entry 30% entry 75%;
+    }
+    .approachFeature .approachIcon {
+      animation: servicesApproachRise linear both, servicesApproachIconActivate linear both;
+      animation-timeline: --services-approach-stage, --services-approach-stage;
+      animation-range: entry 15% entry 65%, entry 30% entry 75%;
+    }
+    .approachFeature:has(:focus-visible) .approachStages li::after { animation: none; transform: none; }
+  }
+  @media (min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+    .approachFeature .approachIntro {
+      position: sticky;
+      top: calc(var(--header-height, 5rem) + 1.5rem);
+      align-self: start;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .approachFeature .approachStages li::after { display: none; }
+}
