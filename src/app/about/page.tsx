@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AboutHero } from "./about-hero";
 import { FounderMotion } from "./founder-motion";
 import { BeliefsMotion } from "./beliefs-motion";
+import { AboutContactMotion } from "./about-contact-motion";
 import { CollaborationVisual } from "./collaboration-visual";
 import { Arrow } from "@/components/ui/arrow";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -269,6 +270,7 @@ export default function AboutPage() {
       </section>
 
       <section className={styles.contact} aria-labelledby="about-contact-title">
+        <AboutContactMotion />
         <div className="container">
           <div className={styles.contactLabel}>
             <p className="eyebrow">04 / Let&apos;s work together</p>
