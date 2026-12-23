@@ -258,3 +258,41 @@
   from { transform: translateY(8px); }
   to { transform: translateY(0); }
 }
+
+/* Pointer interaction is independent of entrance and scroll transforms. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .actions a {
+    translate: var(--magnet-x, 0px) var(--magnet-y, 0px);
+    transition: translate 320ms var(--motion-editorial), background var(--transition-fast), color var(--transition-fast);
+  }
+  .actions a svg { transition: transform 320ms var(--motion-editorial); }
+  .actions a:hover svg { transform: translateX(3px); }
+  .stage[data-pointer-active="true"] .screen img,
+  .stage[data-pointer-active="true"] > a > img {
+    transform: scale(1.025) translate(var(--art-x, 0px), var(--art-y, 0px));
+  }
+  .stage img { transition: transform 420ms var(--motion-editorial); }
+  .stage[data-pointer-active="true"]::after {
+    content: "View project ↗";
+    position: absolute;
+    z-index: 10;
+    left: var(--cursor-x, 50%);
+    top: var(--cursor-y, 50%);
+    translate: -50% -50%;
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #171717;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    pointer-events: none;
+    animation: cursor-appear 220ms var(--motion-editorial) both;
+  }
+}
+@keyframes cursor-appear {
+  from { scale: .75; opacity: 0; }
+  to { scale: 1; opacity: 1; }
+}
