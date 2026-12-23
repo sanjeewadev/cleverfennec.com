@@ -535,3 +535,86 @@
   .workHero .workHeroButton { border: 1px solid ButtonText; }
   .workHero .workAccent { background: CanvasText; }
 }
+
+/* Work selected projects / stage 1: editorial entrances and independent rules. */
+@keyframes workSelectedType {
+  from { clip-path: inset(100% -5% -18% -5%); translate: 0 12px; }
+  to { clip-path: inset(-18% -5% -18% -5%); translate: 0 0; }
+}
+@keyframes workSelectedRise {
+  from { translate: 0 8px; }
+  to { translate: 0 0; }
+}
+@keyframes workSelectedRule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .gallery .projectLayout { animation: none; }
+    .gallery .selectedTop, .gallery .projectTop {
+      position: relative;
+      border-color: transparent;
+      view-timeline-name: --work-selected-rule;
+    }
+    .gallery .selectedTop::after, .gallery .projectTop::after {
+      content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 1px;
+      background: #d2d5d2; transform-origin: left; pointer-events: none;
+      animation: workSelectedRule linear both;
+      animation-timeline: --work-selected-rule;
+      animation-range: entry 0% entry 85%;
+    }
+    .gallery .selectedTop > *, .gallery .projectTop > * {
+      animation: workSelectedRise linear both;
+      animation-timeline: --work-selected-rule;
+      animation-range: entry 0% entry 60%;
+    }
+    .gallery .selectedIntro { view-timeline-name: --work-selected-intro; }
+    .gallery .selectedIntro h2, .gallery .selectedIntro h2 span {
+      animation: workSelectedType linear both;
+      animation-timeline: --work-selected-intro;
+      animation-range: entry 0% entry 55%;
+    }
+    .gallery .selectedIntro h2 span { animation-range: entry 12% entry 70%; }
+    .gallery .selectedIntro > p {
+      animation: workSelectedRise linear both;
+      animation-timeline: --work-selected-intro;
+      animation-range: entry 20% entry 80%;
+    }
+    .gallery .projectCopy { view-timeline-name: --work-selected-copy; }
+    .gallery .projectCopy h3 {
+      animation: workSelectedType linear both;
+      animation-timeline: --work-selected-copy;
+      animation-range: entry 0% entry 50%;
+    }
+    .gallery .projectCategory, .gallery .projectCopy > p:not(.projectCategory),
+    .gallery .projectFocus li, .gallery .projectActions {
+      animation: workSelectedRise linear both;
+      animation-timeline: --work-selected-copy;
+      animation-range: entry 10% entry 65%;
+    }
+    .gallery .projectFocus li:nth-child(2) { animation-range: entry 18% entry 73%; }
+    .gallery .projectFocus li:nth-child(3) { animation-range: entry 26% entry 81%; }
+    .gallery .projectActions { animation-range: entry 30% entry 85%; }
+    .gallery .projectVisual, .gallery .conceptNote {
+      animation: workSelectedRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .gallery:has(:focus-visible) *, .gallery:has(:focus-visible) .selectedTop::after,
+    .gallery:has(:focus-visible) .projectTop::after { animation: none; }
+  }
+  @media (max-width: 800px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .gallery .selectedIntro h2, .gallery .selectedIntro h2 span,
+    .gallery .selectedIntro > p, .gallery .projectCopy h3,
+    .gallery .projectCategory, .gallery .projectCopy > p:not(.projectCategory),
+    .gallery .projectFocus li, .gallery .projectActions {
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .gallery .projectLayout { animation: none; }
+  .gallery .selectedTop, .gallery .projectTop { border-color: CanvasText; }
+}
