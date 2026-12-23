@@ -339,7 +339,7 @@
 }
 .header[data-scroll-mode="floating"] .inner {
   width: calc(100% - 2rem);
-  max-width: 64rem;
+  max-width: 68rem;
   padding-inline: clamp(1rem, 2.5vw, 2rem);
   background-color: rgb(255 255 255 / 94%);
   border-radius: 999px;
@@ -360,11 +360,11 @@
     transition: width var(--nav-motion);
   }
   .header[data-scroll-mode="floating"] .inner {
-    min-height: 3.875rem;
-    padding-block: 0.375rem;
+    min-height: 3.5rem;
+    padding-block: 0.25rem;
   }
   .header[data-scroll-mode="floating"] .wordmark {
-    width: 10rem;
+    width: 9.5rem;
   }
 }
 @media (max-width: 1024px) {
