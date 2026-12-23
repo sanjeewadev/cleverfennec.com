@@ -1160,3 +1160,34 @@
   .contact .contactButton { border: 1px solid ButtonText; }
   .contact .contactButton:focus-visible { outline-color: Highlight; }
 }
+
+/* Let's work together / stage 2: magnetic contact and responsive ambient light. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .contact { position: relative; isolation: isolate; }
+  .contact::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 380px 280px at var(--about-light-x,50%) var(--about-light-y,50%), rgb(255 224 190 / .23), transparent);
+    opacity: 0; transition: opacity 350ms ease;
+  }
+  .contact[data-lit="true"]::after { opacity: 1; }
+  .contact .contactButton {
+    transform: translate(var(--about-contact-x,0px),var(--about-contact-y,0px));
+    transition: transform 300ms cubic-bezier(.22,1,.36,1), background-color 240ms ease;
+  }
+  .contact .contactArrow {
+    transition: transform 300ms cubic-bezier(.22,1,.36,1), background-color 240ms ease;
+  }
+  .contact .contactButton[data-magnetic="true"] .contactArrow {
+    transform: scale(1.06);
+    background-color: #fff5e9;
+  }
+  .contact .contactButton[data-magnetic="true"] .contactArrow svg { transform: translate(2px,-2px); }
+  .contact .contactDot { transition: box-shadow 300ms ease; }
+  .contact[data-lit="true"] .contactDot { box-shadow: 0 0 0 4px rgb(23 23 23 / .09); }
+  .contact .contactButton:focus-visible { transform: none; }
+  .contact .contactButton:focus-visible .contactArrow, .contact .contactButton:focus-visible svg { transform: none; }
+  .contact:focus-within::after { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .contact .contactButton, .contact .contactArrow, .contact .contactArrow svg { transform: none; transition: none; }
+}
