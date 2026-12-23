@@ -1,5 +1,5 @@
 schema_version: 1
-last_updated: "2026-12-22"
+last_updated: "2026-12-23"
 
 project:
   name: "Clever Fennec Studio"
@@ -66,8 +66,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "contact_page_redesign"
-  summary: "Contact design approved; Industries parked. Global footer Concept C restored at owner request after comparison with Concept B; further polishing pending. Next: footer review, real contact submission/security and technical QA. Case studies and hero refinements parked; legacy offer consistency pending."
+  type: "smart_floating_navigation"
+  summary: "Owner-approved Option A Chat 1 foundation implemented on dev: original top header, hide on downward scroll, light floating header on upward scroll. Next: owner visual review and Chat 2 motion/spacing refinement; browser QA remains pending. Existing contact backend, launch work, case-study/hero refinements and offer consistency remain parked/pending."
 
 guardrails:
   modify_main_without_explicit_approval: false

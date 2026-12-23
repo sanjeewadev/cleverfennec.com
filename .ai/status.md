@@ -1,6 +1,6 @@
 # Current Status
 
-**Last updated:** 2026-12-22
+**Last updated:** 2026-12-23
 **Repository branch for active work:** `dev`
 
 ## Executive summary
@@ -146,3 +146,10 @@ Fixed the homepage's four viewport-width background pseudo-elements by using the
 ## Shared mobile navigation
 
 Owner-approved mobile/tablet menu polish implemented on dev: a non-modal overlay below the header (no document reflow or body scroll lock), animated Menu/Close control, staggered Manrope links, active orange arrow, existing contact CTA and canonical email. Desktop layout and routes retained; no new dependencies. Local production Chromium verified open/close without layout shift or horizontal overflow at 320–1024px, keyboard and Escape dismissal, focus leaving the header, outside clicks, route selection, breakpoint changes, short viewport scrolling, reduced motion and no-JavaScript fallback. Desktop and mobile screenshots reviewed. Rechecked all public routes at 11 viewport widths with classic scrollbars; no horizontal overflow or browser errors. Lint and build passed. Owner visual approval on their own device remains pending.
+
+
+## Smart floating navigation — Chat 1
+
+Owner approved Option A: preserve the current navbar at the top, hide it while scrolling downward, and reveal a light compact floating navbar on upward scroll. Implemented the shared header foundation on `dev` using a single progressively enhanced sticky header, scroll-direction states, a bounded white capsule with subtle shadow, and an aligned floating mobile overlay. Preserved existing logo, links, CTA, mobile menu, no-JavaScript fallback and flow height. The open mobile menu stays visible; keyboard focus reveals a hidden header; reduced-motion styling is included. No dependencies, route, launch or unrelated page changes.
+
+Scroll-state logic checks passed (top, down/up, small reversals, overscroll, restored scroll position and short page). Lint and production build passed. Local Chromium was unavailable, and the cloud browser could not reach the local preview; live visual, mobile interaction, layout-shift and accessibility QA are not verified for this change. Next: owner visual review, then Chat 2 premium motion/spacing refinement, followed by Chat 3 full runtime QA. The footer remains approved; broader launch work remains paused.

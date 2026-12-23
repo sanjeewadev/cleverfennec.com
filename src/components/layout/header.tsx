@@ -7,9 +7,43 @@ import { site } from "@/lib/site";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Arrow } from "@/components/ui/arrow";
+import { nextScrollState, type ScrollMode } from "./scroll-navigation";
 import styles from "./header.module.css";
 
 const mobileQuery = "(max-width: 1024px)";
+
+function useScrollMode(pathname: string) {
+  // Keep the server-rendered/no-JavaScript header in its original position.
+  const [mode, setMode] = useState<ScrollMode>();
+
+  useEffect(() => {
+    let frame: number | undefined;
+    let state: ReturnType<typeof nextScrollState> = {};
+
+    const update = () => {
+      frame = undefined;
+      const maxY = document.documentElement.scrollHeight - window.innerHeight;
+      const next = nextScrollState(state, window.scrollY, maxY);
+      if (next.mode !== state.mode) setMode(next.mode);
+      state = next;
+    };
+
+    const schedule = () => {
+      if (frame === undefined) frame = window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+
+  return mode;
+}
 
 function subscribeToMobile(callback: () => void) {
   const media = window.matchMedia(mobileQuery);
@@ -23,6 +57,9 @@ const getServerSnapshot = () => false;
 export function Header({ contactEmail, contactHref }: { contactEmail: string; contactHref: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const scrollMode = useScrollMode(pathname);
+  // The existing mobile overlay must never disappear while it is open.
+  const visibleMode = open && scrollMode === "hidden" ? "floating" : scrollMode;
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const navigation = useRef<HTMLElement>(null);
@@ -63,6 +100,7 @@ export function Header({ contactEmail, contactHref }: { contactEmail: string; co
     <header
       ref={header}
       className={styles.header}
+      data-scroll-mode={visibleMode}
       onBlur={(event) => {
         if (open && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
           setOpen(false);

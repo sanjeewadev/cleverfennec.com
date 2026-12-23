@@ -109,3 +109,10 @@ Store durable AI project context in `AGENTS.md` and `.ai/`. Committed project kn
 **Implication:** Migrate remaining legacy Services sections, structured content, enquiry options and other page copy in subsequent approved steps. Do not imply client outcomes, live prototypes or unverified integrations. Keep main, deploy and launch status unchanged.
 
 Owner decision: Industries is parked, not deleted. Removed from shared header/mobile/footer navigation; temporary redirects send /industries and its descendants to /services. Existing industry source, assets, route inventory and market research remain intact. Do not restore or redesign without owner approval. Runtime redirect/navigation checks pending.
+
+
+## D-020 — Smart floating navigation, Option A
+**Status:** active
+**Date:** 2026-12-23
+**Decision:** Keep the existing navbar design at the top of each page. On meaningful downward scrolling, hide it; on upward scrolling, reveal a light rounded floating version using the same brand, links and CTA. Restore the existing header near the page top. Keep the existing responsive mobile menu usable while open.
+**Implication:** Three scoped steps: foundation, premium motion/spacing refinement, then end-to-end QA. Preserve the original top design, accessibility, routes, no-JavaScript fallback and document flow. Do not add dependencies or modify `main`, `deploy`, or launch status.

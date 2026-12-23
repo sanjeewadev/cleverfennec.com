@@ -99,3 +99,12 @@ Footer Concept B now active on dev for comparison: charcoal background, bold stu
 Owner prefers Concept C after comparing Concept B. Restored exact Concept C footer component and CSS from ab5fbc5d5ea53b868212758f2adcfb69e5c45d55; Concept B remains available in history at c5a86273c537e6d2d2665f64aa385235e20b82e2. Further polishing to be discussed before implementation; runtime QA pending.
 
 Concept C lower signature refinement trial: upper footer unchanged; extracted original lettering and orange dot into separate compact wordmark SVG without fox or STUDIO line; added founder credit linking to sanjeewa.dev. Reduced signature vertical padding. Owner review and runtime QA pending.
+
+
+## Smart floating navigation — owner-approved Option A
+
+- Chat 1 — implemented on `dev`: preserve existing top design; shared sticky header, scroll direction, floating capsule and mobile overlay. State-logic checks, lint and production build passed; live browser/visual verification pending because the runtime browser was unavailable.
+- Chat 2 — pending: owner screenshot/visual feedback, controlled entrance/exit motion, width/spacing/shadow tuning, small-scroll behavior and menu/route interactions.
+- Chat 3 — pending: all-route and viewport runtime checks, keyboard/accessibility, reduced motion, layout shifts, performance, lint/build and final memory review.
+
+No automatic launch or production changes.

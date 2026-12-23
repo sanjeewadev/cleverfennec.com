@@ -74,3 +74,8 @@ Semantic business/architecture decisions are never inferred and rewritten automa
 `.ai/fresh-session-test.md` defines the semantic onboarding assertions a zero-context AI should satisfy. It complements mechanical validation; it is not a substitute for `ai:check`.
 
 Owner decision: Industries is parked, not deleted. Removed from shared header/mobile/footer navigation; temporary redirects send /industries and its descendants to /services. Existing industry source, assets, route inventory and market research remain intact. Do not restore or redesign without owner approval. Runtime redirect/navigation checks pending.
+
+
+## Shared smart floating navigation
+
+`src/components/layout/header.tsx` retains a single client-side header and its existing mobile overlay. The `scroll-navigation.ts` pure state helper classifies top, hidden and floating modes with a small directional threshold and clamps overscroll. A passive scroll listener batches updates with `requestAnimationFrame` and reinitializes on pathname change. CSS Modules progressively apply sticky positioning and state-dependent transforms/capsule styling only after JavaScript initializes, so the server/no-JavaScript header remains in normal flow. The existing menu state pins a visible header while open; keyboard focus can reveal it while hidden. No new library or global layout change. Live runtime QA for this foundation is pending.
