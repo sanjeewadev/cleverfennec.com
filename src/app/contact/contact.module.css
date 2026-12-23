@@ -519,7 +519,7 @@
     .next .steps { position: relative; view-timeline-name: --contact-steps; }
     .next .steps::before, .next .steps::after {
       content: ""; position: absolute; left: 0; right: 0; height: 1px;
-      background: #ff6b24; opacity: .55; pointer-events: none; transform-origin: left;
+      background: #ff6b24; opacity: .4; pointer-events: none; transform-origin: left;
       animation: contactStepRule linear both;
       animation-timeline: --contact-steps; animation-range: entry 0% entry 85%;
     }
@@ -569,7 +569,7 @@
   .next .steps li { position: relative; isolation: isolate; }
   .next .steps li::after {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse 230px 180px at var(--step-x,50%) var(--step-y,50%), rgb(255 107 36 / .08), transparent);
+    background: radial-gradient(ellipse 230px 180px at var(--step-x,50%) var(--step-y,50%), rgb(255 107 36 / .05), transparent);
     opacity: 0; transition: opacity 350ms ease;
   }
   .next .steps li[data-lit="true"]::after { opacity: 1; }
@@ -578,15 +578,32 @@
     transition: transform 350ms cubic-bezier(.22,1,.36,1);
   }
   .next .steps li[data-lit="true"] .stepIllustration {
-    transform: perspective(500px) rotateX(var(--step-tilt-x,0deg)) rotateY(var(--step-tilt-y,0deg)) translateY(-3px);
+    transform: perspective(500px) rotateX(var(--step-tilt-x,0deg)) rotateY(var(--step-tilt-y,0deg)) translateY(-2px);
   }
   .next .steps .stepAccent { transition: transform 300ms ease, filter 300ms ease; }
-  .next .steps li[data-lit="true"] .stepAccent { transform: scale(1.08); filter: drop-shadow(0 0 5px rgb(255 107 36 / .25)); }
+  .next .steps li[data-lit="true"] .stepAccent { transform: scale(1.05); filter: drop-shadow(0 0 5px rgb(255 107 36 / .15)); }
   .next .steps h3 { transition: transform 300ms cubic-bezier(.22,1,.36,1); }
-  .next .steps li[data-lit="true"] h3 { transform: translateX(3px); }
+  .next .steps li[data-lit="true"] h3 { transform: translateX(2px); }
   .next .steps li + li::before { transition: opacity 250ms ease; }
-  .next .steps li[data-lit="true"]::before { opacity: .8; }
+  .next .steps li[data-lit="true"]::before { opacity: .6; }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .next .stepIllustration, .next .steps .stepAccent, .next .steps h3 { transform: none; transition: none; filter: none; }
+}
+
+/* What happens next / stage 4: restrained motion and responsive finishing. */
+@media (max-width: 400px) {
+  .next .nextIntro h2 { font-size: clamp(1.8rem, 8vw, 2rem); }
+  .next .nextIntro { gap: 1rem; }
+  .next .nextFoot { gap: .5rem 1rem; font-size: .6875rem; overflow-wrap: anywhere; }
+  .next .steps li { gap: .65rem; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .next .steps li, .next .steps .stepAccent, .next .steps h3 { animation: none; translate: none; transform: none; }
+  .next .steps li:hover .stepAccent { transform: none; }
+}
+@media (forced-colors: active) {
+  .next .stepIllustration [stroke] { stroke: CanvasText; }
+  .next .stepIllustration [fill]:not([fill="none"]) { fill: CanvasText; }
+  .next .stepLabel { color: CanvasText; }
 }
