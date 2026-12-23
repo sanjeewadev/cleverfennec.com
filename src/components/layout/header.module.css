@@ -313,51 +313,48 @@
 }
 
 
-/* Smart floating navigation: one sticky header keeps its original flow space. */
+/* Smart floating navigation: preserve flow height and animate the same header. */
 .header[data-scroll-mode] {
   position: sticky;
   top: 0;
   z-index: 8;
-  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-motion: 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(0);
+  transition: transform var(--nav-motion), background-color var(--nav-motion);
 }
-
-.header[data-scroll-mode="floating"],
-.header[data-scroll-mode="hidden"] {
-  background: transparent;
+.header[data-scroll-mode] .inner {
+  width: 100%;
+  max-width: var(--container-max);
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: 0 0 0 transparent, inset 0 0 0 1px transparent;
+  transition: width var(--nav-motion), max-width var(--nav-motion),
+    padding-inline var(--nav-motion), border-radius var(--nav-motion),
+    background-color var(--nav-motion), box-shadow var(--nav-motion),
+    backdrop-filter var(--nav-motion);
 }
-
 .header[data-scroll-mode="floating"] {
-  transform: translateY(10px);
+  background-color: transparent;
+  transform: translateY(12px);
 }
-
-.header[data-scroll-mode="hidden"] {
-  transform: translateY(calc(-100% - 16px));
-  pointer-events: none;
-}
-
-/* A keyboard user can still reach and reveal the same navigation landmarks. */
-.header[data-scroll-mode="hidden"]:has(:focus-visible) {
-  transform: translateY(10px);
-  pointer-events: auto;
-  transition: none;
-}
-
-.header:is([data-scroll-mode="floating"], [data-scroll-mode="hidden"]) .inner {
+.header[data-scroll-mode="floating"] .inner {
   width: calc(100% - 2rem);
   max-width: 72rem;
   padding-inline: clamp(1rem, 2.5vw, 2rem);
-  background: #fff;
+  background-color: rgb(255 255 255 / 94%);
   border-radius: 999px;
-  box-shadow: 0 8px 28px rgb(23 23 23 / 9%), inset 0 0 0 1px rgb(23 23 23 / 7%);
+  box-shadow: 0 8px 28px rgb(23 23 23 / 8%), inset 0 0 0 1px rgb(23 23 23 / 7%);
+  backdrop-filter: blur(12px);
 }
-
 @media (max-width: 1024px) {
-  .header:is([data-scroll-mode="floating"], [data-scroll-mode="hidden"]) .inner {
+  .header[data-scroll-mode="floating"] .inner {
     width: calc(100% - 1.5rem);
     padding-inline: 1rem;
+    /* Keep the existing absolute mobile overlay anchored to the header. */
+    backdrop-filter: none;
+    background-color: #fff;
   }
-
-  .header:is([data-scroll-mode="floating"], [data-scroll-mode="hidden"]) .navigation {
+  .header[data-scroll-mode="floating"] .navigation {
     inset-inline: 0.75rem;
     top: calc(100% + 0.375rem);
     max-height: calc(100vh - 5.75rem);
@@ -366,15 +363,14 @@
     border-radius: 1.25rem;
     box-shadow: 0 12px 32px rgb(23 23 23 / 12%);
   }
-
-  .header:is([data-scroll-mode="floating"], [data-scroll-mode="hidden"]) .navigationInner {
+  .header[data-scroll-mode="floating"] .navigationInner {
     padding-inline: 1.25rem;
     padding-top: 1rem;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .header[data-scroll-mode] {
+  .header[data-scroll-mode],
+  .header[data-scroll-mode] .inner {
     transition: none;
   }
 }
