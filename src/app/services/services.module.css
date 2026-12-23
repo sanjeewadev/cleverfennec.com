@@ -1288,3 +1288,87 @@
   .websiteService .websiteCaption { animation: none; }
   .websiteService .websiteButton { border: 1px solid ButtonText; }
 }
+
+/* SEO feature / stage 1: precise editorial entrance, scoped to SEO only. */
+@keyframes seoFeatureType {
+  from { clip-path: inset(100% -5% -18% -5%); translate: 0 12px; }
+  to { clip-path: inset(-18% -5% -18% -5%); translate: 0 0; }
+}
+@keyframes seoFeatureRise {
+  from { translate: 0 10px; }
+  to { translate: 0 0; }
+}
+@keyframes seoFeatureRule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .seoLayout .websiteCopy { view-timeline-name: --seo-copy; }
+    .seoLayout .websiteKicker {
+      animation: seoFeatureRise linear both;
+      animation-timeline: --seo-copy;
+      animation-range: entry 0% entry 30%;
+    }
+    .seoLayout .websiteCopy h2, .seoLayout .websiteCopy h2 span {
+      animation: seoFeatureType linear both;
+      animation-timeline: --seo-copy;
+      animation-range: entry 0% entry 40%;
+    }
+    .seoLayout .websiteCopy h2 span { animation-range: entry 8% entry 50%; }
+    .seoLayout .websiteDescription {
+      animation: seoFeatureRise linear both;
+      animation-timeline: --seo-copy;
+      animation-range: entry 15% entry 55%;
+    }
+    .seoLayout .websiteOfferings {
+      position: relative;
+      border-top-color: transparent;
+      view-timeline-name: --seo-offers;
+    }
+    .seoLayout .websiteOfferings::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      background: #c9c4bc;
+      transform-origin: left;
+      animation: seoFeatureRule linear both;
+      animation-timeline: --seo-offers;
+      animation-range: entry 0% entry 40%;
+    }
+    .seoLayout .websiteOfferings li {
+      animation: seoFeatureRise linear both;
+      animation-timeline: --seo-offers;
+      animation-range: entry 0% entry 40%;
+    }
+    .seoLayout .websiteOfferings li:nth-child(2) { animation-range: entry 10% entry 50%; }
+    .seoLayout .websiteOfferings li:nth-child(3) { animation-range: entry 20% entry 60%; }
+    .seoLayout .websiteOfferings li:nth-child(4) { animation-range: entry 30% entry 70%; }
+    .seoLayout .websiteButton, .seoLayout .websiteCaption {
+      animation: seoFeatureRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .seoSection:focus .websiteCopy *,
+    .seoSection:has(:focus-visible) .websiteCopy *,
+    .seoSection:focus .websiteOfferings::before,
+    .seoSection:has(:focus-visible) .websiteOfferings::before { animation: none; }
+  }
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .seoLayout .websiteCopy h2, .seoLayout .websiteCopy h2 span,
+    .seoLayout .websiteKicker, .seoLayout .websiteDescription { animation: none; }
+    .seoLayout .websiteOfferings li:nth-child(n) {
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+.seoLayout .websiteButton:focus-visible { outline: 2px solid #171717; outline-offset: 4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .seoLayout .websiteOfferings li span { transition: color 220ms ease, transform 260ms cubic-bezier(.22,1,.36,1); }
+  .seoLayout .websiteOfferings li:hover span { color: #a84316; transform: translate(2px,-2px); }
+}
+@media (forced-colors: active) {
+  .seoLayout .websiteButton:focus-visible { outline-color: Highlight; }
+}
