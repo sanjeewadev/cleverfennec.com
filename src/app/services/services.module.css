@@ -2027,3 +2027,51 @@
   .faqFeature .approachTop, .faqFeature .faqAccordion,
   .faqFeature .faqAccordion details { border-color: CanvasText; }
 }
+
+/* Services FAQ / stage 2: native accordion choreography and active-state progress. */
+@keyframes servicesFaqAnswerReveal {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); translate: 0 -5px; }
+  to { opacity: 1; clip-path: inset(0); translate: 0 0; }
+}
+.faqFeature .faqAccordion details[open] .faqNumber { color: #a84316; }
+.faqFeature .faqAccordion details[open] .faqToggle { border-color: #a84316; }
+.faqFeature .faqAccordion summary:focus-visible { outline: 2px solid #a84316; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .faqFeature .faqAccordion details { position: relative; }
+  .faqFeature .faqAccordion details::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: #ff6b24;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 360ms cubic-bezier(.22,1,.36,1);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .faqFeature .faqAccordion details[open]::before { transform: scaleX(1); }
+  .faqFeature .faqAccordion details[open] .faqAnswer > p {
+    animation: servicesFaqAnswerReveal 340ms cubic-bezier(.22,1,.36,1) both;
+  }
+  .faqFeature .faqNumber { transition: color 240ms ease; }
+  .faqFeature .faqToggle {
+    transition: background 260ms ease, color 260ms ease, border-color 260ms ease;
+  }
+  .faqFeature .faqToggle::after { transition: transform 320ms cubic-bezier(.22,1,.36,1); }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .faqFeature .faqAccordion details::details-content {
+      transition: block-size 360ms cubic-bezier(.22,1,.36,1), content-visibility 360ms allow-discrete;
+    }
+  }
+  .faqFeature .faqAccordion details:focus-within .faqAnswer > p { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faqFeature .faqAccordion details[open] { border-bottom-color: #a84316; }
+}
+@media (forced-colors: active) {
+  .faqFeature .faqAccordion details::before { display: none; }
+  .faqFeature .faqAccordion details[open] .faqToggle { border-color: Highlight; }
+  .faqFeature .faqAccordion summary:focus-visible { outline-color: Highlight; }
+  .faqFeature .faqAccordion details[open] .faqAnswer > p { animation: none; }
+}
