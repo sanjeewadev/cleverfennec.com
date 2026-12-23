@@ -354,3 +354,66 @@
 @media (forced-colors: active) {
   .hero .heroArrow:focus-visible { outline-color: Highlight; }
 }
+
+/* Start a conversation / stage 1: editorial typography and contact details. */
+@keyframes enquiryEditorialType {
+  from { clip-path: inset(100% -6% -18% -6%); translate: 0 10px; }
+  to { clip-path: inset(-18% -6% -18% -6%); translate: 0 0; }
+}
+@keyframes enquiryEditorialRise {
+  from { opacity: .7; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes enquiryEditorialRule {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .enquiry .enquiryLabel, .enquiry .contactDetail {
+      position: relative; border-color: transparent;
+      view-timeline-name: --enquiry-editorial-row;
+    }
+    .enquiry .enquiryLabel::after, .enquiry .contactDetail::before {
+      content: ""; position: absolute; left: 0; right: 0; height: 1px;
+      background: #d2d5d2; transform-origin: left; pointer-events: none;
+      animation: enquiryEditorialRule linear both;
+      animation-timeline: --enquiry-editorial-row;
+      animation-range: entry 0% entry 65%;
+    }
+    .enquiry .enquiryLabel::after { bottom: -1px; }
+    .enquiry .contactDetail::before { top: -1px; }
+    .enquiry .enquiryLabel > p, .enquiry .enquiryIntro h2, .enquiry .enquiryIntro h2 span {
+      animation: enquiryEditorialType linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 55%;
+    }
+    .enquiry .enquiryIntro h2 span { animation-range: entry 5% entry 65%; }
+    .enquiry .enquiryIntro > p {
+      animation: enquiryEditorialRise linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 55%;
+    }
+    .enquiry .enquiryLabel .dot {
+      animation: contactHeroAccent linear both;
+      animation-timeline: --enquiry-editorial-row; animation-range: entry 0% entry 65%;
+    }
+    .enquiry .contactDetail > p:first-child {
+      animation: enquiryEditorialType linear both;
+      animation-timeline: --enquiry-editorial-row; animation-range: entry 0% entry 40%;
+    }
+    .enquiry .contactDetail > strong, .enquiry .contactDetail > p:not(:first-child), .enquiry .directEmail {
+      animation: enquiryEditorialRise linear both;
+      animation-timeline: --enquiry-editorial-row; animation-range: entry 5% entry 55%;
+    }
+    .enquiry:focus-within .enquiryLabel > *, .enquiry:focus-within .enquiryIntro *,
+    .enquiry:focus-within .enquiryLabel::after, .enquiry:focus-within .contactDetail::before { animation: none; }
+  }
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .enquiry .enquiryIntro h2, .enquiry .enquiryIntro h2 span, .enquiry .enquiryIntro > p { animation-range: entry 0% entry 40%; }
+  }
+}
+.enquiry .directEmail:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (forced-colors: active) {
+  .enquiry .enquiryLabel, .enquiry .contactDetail { border-color: CanvasText; }
+  .enquiry .enquiryLabel .dot { background: CanvasText; }
+  .enquiry .directEmail:focus-visible { outline-color: Highlight; }
+}
