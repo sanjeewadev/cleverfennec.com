@@ -742,3 +742,86 @@
   .beliefs .beliefsLabel, .beliefs .beliefsGrid, .beliefs .beliefsGrid li + li { border-color: CanvasText; }
   .beliefs .founderDot { background: CanvasText; }
 }
+
+/* What we believe / stage 2: independent geometric storytelling. */
+@keyframes aboutBeliefRing {
+  from { scale: .76; opacity: .25; }
+  to { scale: 1; opacity: 1; }
+}
+@keyframes aboutBeliefLayer {
+  from { translate: var(--belief-layer-x,0px) var(--belief-layer-y,0px); opacity: .3; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes aboutBeliefDraw {
+  from { stroke-dashoffset: 240; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes aboutBeliefActivate {
+  from { scale: .35; opacity: 0; }
+  to { scale: 1; opacity: 1; }
+}
+@keyframes aboutBeliefTitle {
+  from { color: #bdbdb9; }
+  to { color: var(--color-white, #fff); }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .beliefs .beliefsGrid { position: relative; view-timeline-name: --about-beliefs-grid; }
+    .beliefs .beliefsGrid::before, .beliefs .beliefsGrid::after {
+      content: ""; position: absolute; left: 0; right: 0; height: 1px;
+      background: #ff6b24; opacity: .65; transform-origin: left; pointer-events: none;
+      animation: aboutBeliefsRule linear both;
+      animation-timeline: --about-beliefs-grid;
+    }
+    .beliefs .beliefsGrid::before { top: -1px; animation-range: entry 0% entry 65%; }
+    .beliefs .beliefsGrid::after { bottom: -1px; animation-range: exit 0% exit 70%; }
+    .beliefs .beliefIllustration > circle, .beliefs .beliefIllustration > rect {
+      transform-box: fill-box; transform-origin: center;
+    }
+    .beliefs .beliefsGrid li:nth-child(1) .beliefIllustration > circle:not(.beliefAccent) {
+      animation: aboutBeliefRing linear both;
+      animation-timeline: --about-belief-card;
+      animation-range: entry 5% entry 30%;
+    }
+    .beliefs .beliefsGrid li:nth-child(1) .beliefIllustration > circle:nth-child(2) { animation-range: entry 12% entry 37%; }
+    .beliefs .beliefsGrid li:nth-child(1) .beliefIllustration > circle:nth-child(3) { animation-range: entry 19% entry 44%; }
+    .beliefs .beliefsGrid li:nth-child(2) .beliefIllustration > rect:not(.beliefAccent) {
+      --belief-layer-x: -9px; --belief-layer-y: -6px;
+      animation: aboutBeliefLayer linear both;
+      animation-timeline: --about-belief-card;
+      animation-range: entry 12% entry 38%;
+    }
+    .beliefs .beliefsGrid li:nth-child(2) .beliefIllustration > rect:nth-child(2) {
+      --belief-layer-x: 9px; --belief-layer-y: 6px;
+      animation-range: entry 20% entry 46%;
+    }
+    .beliefs .beliefsGrid li:nth-child(3) .beliefIllustration > path {
+      stroke-dasharray: 240;
+      animation: aboutBeliefDraw linear both;
+      animation-timeline: --about-belief-card;
+      animation-range: entry 18% entry 43%;
+    }
+    .beliefs .beliefsGrid li:nth-child(3) .beliefIllustration > path:nth-child(2) { animation-range: entry 27% entry 58%; }
+    .beliefs .beliefIllustration > .beliefAccent {
+      animation: aboutBeliefActivate linear both;
+      animation-timeline: --about-belief-card;
+      animation-range: entry 38% entry 55%;
+    }
+    .beliefs .beliefsGrid li:nth-child(2) .beliefAccent { animation-range: entry 42% entry 60%; }
+    .beliefs .beliefsGrid li:nth-child(3) .beliefAccent { animation-range: entry 55% entry 70%; }
+    .beliefs .beliefsGrid h3 {
+      animation: aboutBeliefsType linear both, aboutBeliefTitle linear both;
+      animation-timeline: --about-belief-card, --about-belief-card;
+      animation-range: entry 10% entry 55%, entry 35% entry 65%;
+    }
+    .beliefs .beliefsGrid li:nth-child(2) h3 { animation-range: entry 18% entry 63%, entry 42% entry 72%; }
+    .beliefs .beliefsGrid li:nth-child(3) h3 { animation-range: entry 26% entry 71%, entry 49% entry 79%; }
+  }
+  @media (max-width: 700px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .beliefs .beliefsGrid::before, .beliefs .beliefsGrid::after { animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .beliefs .beliefsGrid li:nth-child(n) h3 { animation-timeline: view(), view(); animation-range: entry 0% entry 45%, entry 0% entry 60%; }
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .beliefs .beliefIllustration > * { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
+}
