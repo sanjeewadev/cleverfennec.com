@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WorkHero } from "./work-hero";
+import { SelectedProjectsMotion } from "./selected-projects-motion";
 import { Arrow } from "@/components/ui/arrow";
 import Image from "next/image";
 import { projectDetails } from "@/lib/project-details";
@@ -18,6 +19,7 @@ export default function WorkPage() {
       <WorkHero />
       <div className={`container ${styles.workContent}`}>
       <section id="selected-work" tabIndex={-1} className={styles.gallery} aria-labelledby="portfolio-heading">
+        <SelectedProjectsMotion />
         <div className={styles.selectedTop}><p>01 / Selected projects</p></div>
         <div className={styles.selectedIntro}>
           <h2 id="portfolio-heading">Different challenges.{" "}<span>Considered solutions.</span></h2>
@@ -33,6 +35,7 @@ export default function WorkPage() {
                   <Link href={projectPath(project.id)} className={`${styles.projectVisual} ${index % 2 ? styles.projectIvory : styles.projectSage}`} aria-label={`Explore ${project.name} case study`}>
                     <div className={styles.projectDesktop}><Image src={project.image} alt={project.imageAlt} width={1200} height={750} sizes="(max-width: 800px) 80vw, 48vw" /></div>
                     <div className={styles.projectMobile}><Image src={mobile.src} alt={mobile.alt} width={mobile.width} height={mobile.height} sizes="(max-width: 800px) 18vw, 11vw" /></div>
+                    <span className={styles.projectCursor} aria-hidden="true">View project</span>
                   </Link>
                   <div className={styles.projectCopy}>
                     <p className={styles.projectCategory}>{project.category}</p>
