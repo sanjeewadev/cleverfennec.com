@@ -75,3 +75,82 @@
 @media (prefers-reduced-motion: reduce) {
   .frame:hover .image, .studioLink:hover svg { transform: none; }
 }
+
+/* Atmospheric entrance, scoped to the studio section. Static fallback remains
+   fully visible; the dark canvas never changes the document's geometry. */
+.section { position: relative; isolation: isolate; }
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(180deg, #302a27 0%, #171717 65%);
+      animation: studio-canvas linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .label { animation: studio-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    .statement { view-timeline-name: --studio-statement; }
+    .statement h2 {
+      animation: studio-type linear both;
+      animation-timeline: --studio-statement;
+      animation-range: entry 0% entry 45%;
+    }
+    .statement h2 span {
+      animation: studio-type linear both;
+      animation-timeline: --studio-statement;
+      animation-range: entry 12% entry 55%;
+    }
+    .copy p, .studioLink {
+      animation: studio-rise linear both;
+      animation-timeline: --studio-statement;
+      animation-range: entry 25% entry 70%;
+    }
+    .copy p:nth-child(2) { animation-range: entry 35% entry 80%; }
+    .studioLink { animation-range: entry 45% entry 90%; }
+    .portrait { view-timeline-name: --studio-portrait; }
+    .frame {
+      animation: studio-frame-entry linear both;
+      animation-timeline: --studio-portrait;
+      animation-range: entry 0% entry 85%;
+    }
+    .portrait figcaption { animation: studio-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .footer { position: relative; border-top-color: transparent; }
+    .footer::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      background: #424242;
+      transform-origin: left;
+      animation: studio-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    .section:has(:focus-visible) .statement h2,
+    .section:has(:focus-visible) .statement h2 span,
+    .section:has(:focus-visible) .copy p,
+    .section:has(:focus-visible) .studioLink { animation: none; }
+  }
+}
+@keyframes studio-canvas { from { opacity: 1; } to { opacity: 0; } }
+@keyframes studio-type {
+  from { clip-path: inset(100% -3% -12% -3%); translate: 0 14px; }
+  to { clip-path: inset(-12% -3% -12% -3%); translate: 0 0; }
+}
+@keyframes studio-rise { from { translate: 0 12px; } to { translate: 0 0; } }
+@keyframes studio-frame-entry {
+  from { clip-path: inset(5% 8% 5% 8% round 3px); scale: .985; }
+  to { clip-path: inset(0 round 3px); scale: 1; }
+}
+@keyframes studio-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 760px) {
+  .statement h2, .statement h2 span, .copy p, .studioLink, .label, .portrait figcaption { animation: none; }
+  .frame { animation-range: entry 0% entry 65%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .image, .studioLink, .studioLink svg { transition: none; }
+}
