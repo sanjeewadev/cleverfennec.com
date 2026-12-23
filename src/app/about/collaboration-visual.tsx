@@ -34,9 +34,9 @@ export function CollaborationVisual() {
         active.style.setProperty("--collab-light-x", `${x - rect.left}px`);
         active.style.setProperty("--collab-light-y", `${y - rect.top}px`);
         if (active === stage) {
-          active.style.setProperty("--collab-x", `${((x - rect.left) / rect.width - .5) * 8}px`);
-          active.style.setProperty("--collab-y", `${((y - rect.top) / rect.height - .5) * 5}px`);
-          active.style.setProperty("--collab-tilt", `${((x - rect.left) / rect.width - .5) * 3}deg`);
+          active.style.setProperty("--collab-x", `${((x - rect.left) / rect.width - .5) * 5}px`);
+          active.style.setProperty("--collab-y", `${((y - rect.top) / rect.height - .5) * 3}px`);
+          active.style.setProperty("--collab-tilt", `${((x - rect.left) / rect.width - .5) * 2}deg`);
         }
       });
     };
