@@ -43,7 +43,7 @@ export function BeliefsMotion() {
         }
         active.style.setProperty("--belief-x", `${x - rect.left}px`);
         active.style.setProperty("--belief-y", `${y - rect.top}px`);
-        active.style.setProperty("--belief-tilt", `${((x - rect.left) / rect.width - .5) * 4}deg`);
+        active.style.setProperty("--belief-tilt", `${((x - rect.left) / rect.width - .5) * 2.5}deg`);
       });
     };
     grid.addEventListener("pointermove", move);
