@@ -25,11 +25,11 @@ export function FounderMotion() {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        if (!media.matches || document.hidden) { reset(); return; }
+        if (!media.matches || document.hidden || section?.querySelector(":focus-visible")) { reset(); return; }
         const rect = portrait.getBoundingClientRect();
         if (!rect.width || !rect.height || x < rect.left || x > rect.right || y < rect.top || y > rect.bottom) { reset(); return; }
-        portrait.style.setProperty("--portrait-x", `${((x - rect.left) / rect.width - .5) * 6}px`);
-        portrait.style.setProperty("--portrait-y", `${((y - rect.top) / rect.height - .5) * 4}px`);
+        portrait.style.setProperty("--portrait-x", `${((x - rect.left) / rect.width - .5) * 4}px`);
+        portrait.style.setProperty("--portrait-y", `${((y - rect.top) / rect.height - .5) * 3}px`);
         portrait.style.setProperty("--portrait-light-x", `${x - rect.left}px`);
         portrait.style.setProperty("--portrait-light-y", `${y - rect.top}px`);
         if (!lit) { lit = true; portrait.setAttribute("data-lit", "true"); }
