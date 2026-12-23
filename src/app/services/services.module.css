@@ -1166,3 +1166,76 @@
   .websiteService .websiteOfferings::before { display: none; }
   .websiteService .websiteButton:focus-visible { outline-color: Highlight; }
 }
+
+/* Website feature / stage 2: independent device entrances and scroll depth.
+   Individual translate leaves the existing hover transform available. */
+@keyframes websiteDeviceAperture {
+  from { clip-path: inset(7% 12% 7% 12% round 5px); scale: .98; }
+  to { clip-path: inset(0 round 5px); scale: 1; }
+}
+@keyframes websitePhoneAperture {
+  from { clip-path: inset(12% 0 12% 0 round 8px); scale: .97; }
+  to { clip-path: inset(0 round 8px); scale: 1; }
+}
+@keyframes websiteDesktopDepth {
+  from { translate: 0 8px; }
+  to { translate: 0 -8px; }
+}
+@keyframes websiteMobileDepth {
+  from { translate: 0 13px; }
+  to { translate: 0 -13px; }
+}
+@keyframes websiteShowcaseAperture {
+  from { clip-path: inset(3% 8% 3% 8%); }
+  to { clip-path: inset(0); }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .websiteService .websiteFigure { animation: none; }
+    .websiteService .websiteShowcase {
+      animation: websiteShowcaseAperture linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .websiteService .websiteExample { view-timeline-name: --website-device; }
+    .websiteService .websiteDesktop {
+      animation: websiteDeviceAperture linear both;
+      animation-timeline: --website-device;
+      animation-range: entry 0% entry 65%;
+    }
+    .websiteService .websiteMobile {
+      animation: websitePhoneAperture linear both;
+      animation-timeline: --website-device;
+      animation-range: entry 12% entry 80%;
+    }
+  }
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+    .websiteService .websiteDesktop {
+      animation: websiteDeviceAperture linear both, websiteDesktopDepth linear both;
+      animation-timeline: --website-device, --website-device;
+      animation-range: entry 0% entry 65%, cover 0% cover 100%;
+    }
+    .websiteService .websiteMobile {
+      animation: websitePhoneAperture linear both, websiteMobileDepth linear both;
+      animation-timeline: --website-device, --website-device;
+      animation-range: entry 12% entry 80%, cover 0% cover 100%;
+    }
+  }
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .websiteService .websiteShowcase { animation: none; }
+    .websiteService .websiteDesktop { animation-range: entry 0% entry 40%; }
+    .websiteService .websiteMobile { animation-range: entry 5% entry 50%; }
+  }
+  .websiteService:focus .websiteShowcase,
+  .websiteService:focus .websiteDesktop,
+  .websiteService:focus .websiteMobile,
+  .websiteService:has(:focus-visible) .websiteShowcase,
+  .websiteService:has(:focus-visible) .websiteDesktop,
+  .websiteService:has(:focus-visible) .websiteMobile { animation: none; }
+}
+@media (forced-colors: active) {
+  .websiteService .websiteFigure,
+  .websiteService .websiteShowcase,
+  .websiteService .websiteDesktop,
+  .websiteService .websiteMobile { animation: none; }
+}
