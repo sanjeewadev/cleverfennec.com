@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { routes } from "@/lib/site";
@@ -17,6 +17,49 @@ const offers = [
 
 export function Services() {
   const [active, setActive] = useState(0);
+  const previewRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const preview = previewRef.current;
+    if (!preview) return;
+    const media = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      preview.style.removeProperty("--preview-x");
+      preview.style.removeProperty("--preview-y");
+    };
+    const move = (event: PointerEvent) => {
+      if (!media.matches || event.pointerType !== "mouse") return;
+      x = event.clientX;
+      y = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const rect = preview.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        preview.style.setProperty("--preview-x", `${Math.max(-1, Math.min(1, (x - rect.left) / rect.width * 2 - 1)) * 6}px`);
+        preview.style.setProperty("--preview-y", `${Math.max(-1, Math.min(1, (y - rect.top) / rect.height * 2 - 1)) * 5}px`);
+      });
+    };
+    preview.addEventListener("pointermove", move);
+    preview.addEventListener("pointerleave", reset);
+    preview.addEventListener("pointercancel", reset);
+    media.addEventListener("change", reset);
+    window.addEventListener("blur", reset);
+    window.addEventListener("scroll", reset, { passive: true });
+    return () => {
+      reset();
+      preview.removeEventListener("pointermove", move);
+      preview.removeEventListener("pointerleave", reset);
+      preview.removeEventListener("pointercancel", reset);
+      media.removeEventListener("change", reset);
+      window.removeEventListener("blur", reset);
+      window.removeEventListener("scroll", reset);
+    };
+  }, []);
   return (
     <section id="services" tabIndex={-1} className={styles.section} aria-labelledby="services-heading">
       <p className={styles.eyebrow}>01 / What we do</p>
@@ -46,7 +89,7 @@ export function Services() {
           <Link href={routes.contact} className={styles.contact}>Discuss your project <Arrow /></Link>
         </div>
         <figure className={styles.figure}>
-          <div className={styles.visual} data-service={active}>
+          <div ref={previewRef} className={styles.visual} data-service={active}>
             <div className={styles.artwork} key={active}>
             {active === 0 ? (
               <div className={styles.website}>
