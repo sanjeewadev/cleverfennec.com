@@ -188,3 +188,28 @@
   from { translate: 0 8px; }
   to { translate: 0 0; }
 }
+
+/* Restrained warm light and local pointer response, independent of scroll motion. */
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 420px 340px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 107 36 / .085), transparent 100%);
+    opacity: 0;
+    transition: opacity 450ms ease;
+  }
+  .section[data-lit="true"]::after { opacity: 1; }
+  .frame:hover .image {
+    transform: translate(var(--portrait-x, 0px), var(--portrait-y, 0px)) scale(1.06);
+  }
+  .studioLink { transition: background 240ms ease; }
+  .studioLink svg { transition: transform 350ms cubic-bezier(.22,1,.36,1); }
+  .studioLink:hover svg {
+    transform: translate(calc(2px + var(--arrow-x, 0px)), calc(-2px + var(--arrow-y, 0px)));
+  }
+  .studioLink:focus-visible svg { transform: none; }
+}
+.studioLink:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
