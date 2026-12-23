@@ -22,16 +22,16 @@ export function CollaborationVisual() {
           <linearGradient id="collab-orange" x1="190" y1="30" x2="355" y2="220" gradientUnits="userSpaceOnUse"><stop stopColor="#FF9A60"/><stop offset="1" stopColor="#E65316"/></linearGradient>
           <radialGradient id="collab-shadow"><stop stopColor="#34281D" stopOpacity=".2"/><stop offset="1" stopColor="#34281D" stopOpacity="0"/></radialGradient>
         </defs>
-        <ellipse cx="220" cy="239" rx="165" ry="22" fill="url(#collab-shadow)"/>
-        <g transform="rotate(-32 170 130)">
+        <ellipse className={styles.collaborationShadow} cx="220" cy="239" rx="165" ry="22" fill="url(#collab-shadow)"/>
+        <g className={styles.collaborationIvory} transform="rotate(-32 170 130)">
           <ellipse cx="176" cy="136" rx="67" ry="93" stroke="#B7AEA0" strokeWidth="34"/>
           <ellipse cx="170" cy="130" rx="67" ry="93" stroke="url(#collab-ivory)" strokeWidth="28"/>
         </g>
-        <g transform="rotate(32 270 130)">
+        <g className={styles.collaborationOrange} transform="rotate(32 270 130)">
           <ellipse cx="276" cy="136" rx="67" ry="93" stroke="#B83E12" strokeWidth="34"/>
           <ellipse cx="270" cy="130" rx="67" ry="93" stroke="url(#collab-orange)" strokeWidth="28"/>
         </g>
-        <g transform="rotate(-32 170 130)">
+        <g className={styles.collaborationIvory} transform="rotate(-32 170 130)">
           <path d="M237 130 A67 93 0 0 1 170 223" stroke="#B7AEA0" strokeWidth="34" transform="translate(6 6)"/>
           <path d="M237 130 A67 93 0 0 1 170 223" stroke="url(#collab-ivory)" strokeWidth="28"/>
         </g>
