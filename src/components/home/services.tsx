@@ -35,16 +35,19 @@ export function Services() {
                   <span className={styles.arrow} aria-hidden="true"><Arrow /></span>
                 </button>
               </h3>
-              <div id={`home-offer-${index}`} hidden={active !== index} className={styles.description}>
-                <p>{offer.description}</p>
-                <p className={styles.tags}>{offer.tags}</p>
+              <div id={`home-offer-${index}`} aria-hidden={active !== index} data-open={active === index} className={styles.description}>
+                <div className={styles.descriptionInner}>
+                  <p>{offer.description}</p>
+                  <p className={styles.tags}>{offer.tags}</p>
+                </div>
               </div>
             </div>
           ))}
           <Link href={routes.contact} className={styles.contact}>Discuss your project <Arrow /></Link>
         </div>
         <figure className={styles.figure}>
-          <div className={styles.visual} key={active}>
+          <div className={styles.visual} data-service={active}>
+            <div className={styles.artwork} key={active}>
             {active === 0 ? (
               <div className={styles.website}>
                 <div className={styles.browser} aria-hidden="true"><i/><i/><i/></div>
@@ -63,6 +66,7 @@ export function Services() {
                 <div className={styles.message}>Type a message… <span>↗</span></div>
               </div>
             )}
+            </div>
           </div>
           <figcaption>{active === 0 ? "Terrain Outdoor Co. / Independent concept" : active === 1 ? "Search optimisation / Illustrative concept" : "AI messaging / Illustrative concept"}</figcaption>
         </figure>
