@@ -1105,7 +1105,7 @@
     .contact { position: relative; isolation: isolate; view-timeline-name: --about-contact; }
     .contact::before {
       content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-      background: #ff985f;
+      background: #ff8545;
       animation: aboutContactCanvas linear both;
       animation-timeline: --about-contact;
       animation-range: entry 0% entry 65%;
@@ -1166,7 +1166,7 @@
   .contact { position: relative; isolation: isolate; }
   .contact::after {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse 380px 280px at var(--about-light-x,50%) var(--about-light-y,50%), rgb(255 224 190 / .23), transparent);
+    background: radial-gradient(ellipse 380px 280px at var(--about-light-x,50%) var(--about-light-y,50%), rgb(255 224 190 / .15), transparent);
     opacity: 0; transition: opacity 350ms ease;
   }
   .contact[data-lit="true"]::after { opacity: 1; }
@@ -1178,16 +1178,30 @@
     transition: transform 300ms cubic-bezier(.22,1,.36,1), background-color 240ms ease;
   }
   .contact .contactButton[data-magnetic="true"] .contactArrow {
-    transform: scale(1.06);
+    transform: scale(1.035);
     background-color: #fff5e9;
   }
-  .contact .contactButton[data-magnetic="true"] .contactArrow svg { transform: translate(2px,-2px); }
+  .contact .contactButton[data-magnetic="true"] .contactArrow svg { transform: translate(1.5px,-1.5px); }
   .contact .contactDot { transition: box-shadow 300ms ease; }
-  .contact[data-lit="true"] .contactDot { box-shadow: 0 0 0 4px rgb(23 23 23 / .09); }
+  .contact[data-lit="true"] .contactDot { box-shadow: 0 0 0 4px rgb(23 23 23 / .06); }
   .contact .contactButton:focus-visible { transform: none; }
   .contact .contactButton:focus-visible .contactArrow, .contact .contactButton:focus-visible svg { transform: none; }
   .contact:focus-within::after { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .contact .contactButton, .contact .contactArrow, .contact .contactArrow svg { transform: none; transition: none; }
+}
+
+/* Let's work together / stage 3: final motion balance and accessible narrow layouts. */
+@media (max-width: 400px) {
+  .contact .contactBody h2 { font-size: clamp(1.85rem, 8vw, 2rem); }
+  .contact .contactFoot { font-size: .65rem; gap: .5rem; }
+  .contact .contactButton { white-space: normal; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .contact .contactButton:hover svg { transform: none; }
+  .contact .contactButton { transition: none; }
+}
+@media (forced-colors: active) {
+  .contact .contactArrow { border: 1px solid ButtonText; }
 }
