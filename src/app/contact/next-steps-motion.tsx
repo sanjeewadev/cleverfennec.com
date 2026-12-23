@@ -35,9 +35,9 @@ export function NextStepsMotion() {
         const py = (y - rect.top) / rect.height;
         active.style.setProperty("--step-x", `${px * 100}%`);
         active.style.setProperty("--step-y", `${py * 100}%`);
-        active.style.setProperty("--step-tilt-x", `${(.5 - py) * 3}deg`);
-        active.style.setProperty("--step-tilt-y", `${(px - .5) * 3}deg`);
-        active.setAttribute("data-lit", "true");
+        active.style.setProperty("--step-tilt-x", `${(.5 - py) * 2}deg`);
+        active.style.setProperty("--step-tilt-y", `${(px - .5) * 2}deg`);
+        if (!active.hasAttribute("data-lit")) active.setAttribute("data-lit", "true");
       });
     };
     grid.addEventListener("pointermove", move);
