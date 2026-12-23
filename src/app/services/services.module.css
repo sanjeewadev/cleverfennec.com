@@ -2153,7 +2153,7 @@
       background: #f8f9f9;
       animation: servicesContactCanvas linear both;
       animation-timeline: --services-contact;
-      animation-range: entry 0% entry 45%;
+      animation-range: entry 0% entry 25%;
     }
     .finalContact .finalContactTop, .finalContact .finalContactFoot {
       position: relative;
@@ -2221,7 +2221,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(ellipse 360px 250px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 255 255 / .12), transparent 100%);
+    background: radial-gradient(ellipse 360px 250px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 255 255 / .08), transparent 100%);
     opacity: 0;
     transition: opacity 380ms ease;
   }
@@ -2231,7 +2231,7 @@
     transition: transform 280ms cubic-bezier(.22,1,.36,1), background 220ms ease;
   }
   .finalContact .finalContactButton svg { transition: transform 280ms cubic-bezier(.22,1,.36,1); }
-  .finalContact .finalContactButton:hover svg { transform: translate(3px,-3px); }
+  .finalContact .finalContactButton:hover svg { transform: translate(3px,-2px); }
   .finalContact .finalContactButton:focus-visible, .finalContact .finalContactButton:focus-visible svg { transform: none; }
   .finalContact .finalContactEmail a {
     text-decoration-color: currentColor;
@@ -2242,3 +2242,22 @@
   .finalContact .finalContactFoot i { transition: transform 280ms cubic-bezier(.22,1,.36,1); }
   .finalContact .finalContactFoot span:last-child:hover i { transform: scale(1.2); }
 }
+
+/* Final Services CTA / stage 3: stable contrast, narrow layouts and accessible motion. */
+@media (max-width: 400px) {
+  .finalContact .finalContactBody { gap: 1.5rem; padding-block: 2rem; }
+  .finalContact .finalContactBody h2 { font-size: clamp(2rem, 8vw, 2.5rem); }
+  .finalContact .finalContactButton { gap: .75rem; }
+  .finalContact .finalContactEmail a { overflow-wrap: anywhere; }
+  .finalContact .finalContactFoot { gap: .5rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finalContact .finalContactBody h2, .finalContact .finalContactButton,
+  .finalContact .finalContactButton svg, .finalContact .finalContactEmail a { animation: none; transition: none; }
+}
+@media (forced-colors: active) {
+  .finalContact .finalContactBody h2 span { color: CanvasText; }
+  .finalContact .finalContactButton { border: 1px solid ButtonText; }
+  .finalContact .finalContactFoot i { background: CanvasText; }
+}
+.finalContact:has(:focus-visible)::after { opacity: 0; }
