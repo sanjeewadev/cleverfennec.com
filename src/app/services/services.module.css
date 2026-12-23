@@ -2075,3 +2075,26 @@
   .faqFeature .faqAccordion summary:focus-visible { outline-color: Highlight; }
   .faqFeature .faqAccordion details[open] .faqAnswer > p { animation: none; }
 }
+
+/* Services FAQ / stage 3: restrained cursor lighting and stable interactive targets. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .faqFeature .faqAccordion details {
+    background-image: radial-gradient(ellipse 200px 110px at var(--faq-x, 50%) var(--faq-y, 50%), transparent, transparent);
+  }
+  .faqFeature .faqAccordion details[data-lit="true"] {
+    background-image: radial-gradient(ellipse 200px 110px at var(--faq-x, 50%) var(--faq-y, 50%), rgb(255 107 36 / .045), transparent 100%);
+  }
+  .faqFeature .faqAccordion summary > span:nth-child(2) {
+    transition: transform 280ms cubic-bezier(.22,1,.36,1);
+  }
+  .faqFeature .faqAccordion summary:hover > span:nth-child(2) { transform: translateX(2px); }
+  .faqFeature .faqToggle {
+    transition: background 260ms ease, color 260ms ease, border-color 260ms ease, transform 300ms cubic-bezier(.22,1,.36,1);
+  }
+  .faqFeature .faqAccordion summary:hover .faqToggle { transform: rotate(-8deg) scale(1.06); border-color: #a84316; }
+  .faqFeature .faqAccordion details[open] summary:hover .faqToggle { transform: scale(1.06); }
+  .faqFeature .faqAccordion summary:focus-visible > span { transform: none; }
+  .faqFeature .faqContact a svg { transition: transform 300ms cubic-bezier(.22,1,.36,1); }
+  .faqFeature .faqContact a:hover svg { transform: translate(3px,-3px); }
+  .faqFeature .faqContact a:focus-visible svg { transform: none; }
+}
