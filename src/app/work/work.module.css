@@ -854,11 +854,11 @@
   to { opacity: 1; scale: 1; }
 }
 @keyframes workLayerAlign {
-  from { opacity: .15; translate: 0 4px; }
+  from { opacity: .25; translate: 0 3px; }
   to { opacity: 1; translate: 0 0; }
 }
 @keyframes workScanCorners {
-  from { opacity: .2; scale: 1.16; }
+  from { opacity: .3; scale: 1.1; }
   to { opacity: 1; scale: 1; }
 }
 @keyframes workScanCenter {
@@ -927,16 +927,37 @@
   .philosophy .philosophyPrinciples li { position: relative; isolation: isolate; }
   .philosophy .philosophyPrinciples li::after {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse 180px 130px at var(--principle-x,50%) var(--principle-y,50%), rgb(255 107 36 / .09), transparent 100%);
+    background: radial-gradient(ellipse 180px 130px at var(--principle-x,50%) var(--principle-y,50%), rgb(255 107 36 / .055), transparent 100%);
     opacity: 0; transition: opacity 320ms ease;
   }
   .philosophy .philosophyPrinciples li[data-lit="true"]::after { opacity: 1; }
   .philosophy .philosophyPrinciples h3 { transition: transform 280ms cubic-bezier(.22,1,.36,1); }
-  .philosophy .philosophyPrinciples li[data-lit="true"] h3 { transform: translateX(3px); }
+  .philosophy .philosophyPrinciples li[data-lit="true"] h3 { transform: translateX(2px); }
   .philosophy .principleTop svg { transition: transform 300ms cubic-bezier(.22,1,.36,1), color 250ms ease; }
-  .philosophy .philosophyPrinciples li[data-lit="true"] svg { transform: translateY(-2px) scale(1.06); }
-  .philosophy .philosophyPrinciples li:nth-child(2)[data-lit="true"] svg { transform: translateY(-2px) rotate(-4deg) scale(1.04); }
-  .philosophy .philosophyPrinciples li:nth-child(3)[data-lit="true"] svg { transform: scale(1.08); }
+  .philosophy .philosophyPrinciples li[data-lit="true"] svg { transform: translateY(-1px) scale(1.035); }
+  .philosophy .philosophyPrinciples li:nth-child(2)[data-lit="true"] svg { transform: translateY(-1px) rotate(-3deg) scale(1.025); }
+  .philosophy .philosophyPrinciples li:nth-child(3)[data-lit="true"] svg { transform: scale(1.04); }
   .philosophy .principleTop > span { transition: transform 280ms ease; }
   .philosophy .philosophyPrinciples li[data-lit="true"] .principleTop > span { transform: translateX(2px); }
+}
+
+/* Behind the work / stage 4: final responsive and accessible motion defaults. */
+@media (max-width: 400px) {
+  .philosophy .philosophyIntro h2 { font-size: clamp(1.75rem, 8vw, 2rem); }
+  .philosophy .philosophyPrinciples { gap: 1.25rem; }
+  .philosophy .philosophyFoot { gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .philosophy .philosophyIntro h2, .philosophy .philosophyIntro h2 span,
+  .philosophy .philosophyIntro > p, .philosophy .principleTop,
+  .philosophy .principleTop > span, .philosophy .philosophyPrinciples h3,
+  .philosophy .philosophyPrinciples li > p, .philosophy .philosophyLabel p,
+  .philosophy .philosophyFoot > span { animation: none; transition: none; }
+  .philosophy .philosophyPrinciples li::after { display: none; }
+}
+@media (forced-colors: active) {
+  .philosophy .philosophyLabel, .philosophy .philosophyFoot,
+  .philosophy .philosophyPrinciples li { border-color: CanvasText; }
+  .philosophy .philosophyLabel p span { background: CanvasText; }
+  .philosophy .principleTop, .philosophy .principleTop svg { color: CanvasText; }
 }
