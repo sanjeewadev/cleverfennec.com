@@ -432,12 +432,12 @@
   to { clip-path: inset(0); scale: 1; }
 }
 @keyframes workTerrainDepth {
-  from { translate: 0 8px; }
-  to { translate: 0 -8px; }
+  from { translate: 0 5px; }
+  to { translate: 0 -5px; }
 }
 @keyframes workFormaDepth {
-  from { translate: 0 13px; }
-  to { translate: 0 -13px; }
+  from { translate: 0 9px; }
+  to { translate: 0 -9px; }
 }
 @keyframes workAccentArrival {
   from { scale: 0; }
@@ -486,7 +486,7 @@
 @media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .workHero .workStage::before {
     content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
-    background: radial-gradient(ellipse 340px 220px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 255 255 / .48), transparent 100%);
+    background: radial-gradient(ellipse 340px 220px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 255 255 / .32), transparent 100%);
     opacity: 0; transition: opacity 350ms ease;
   }
   .workHero .workStage[data-lit="true"]::before { opacity: 1; }
@@ -498,17 +498,40 @@
     transform: perspective(1400px) translate(calc(var(--work-x, 0px) * -.65), calc(var(--work-y, 0px) * -.65 + 6px)) rotate(4deg) rotateX(calc(var(--work-rx, 0deg) * -.65)) rotateY(calc(var(--work-ry, 0deg) * -.65));
   }
   .workHero .workPreview:hover {
-    transform: perspective(1400px) translate(var(--work-x, 0px), var(--work-y, 0px)) rotate(-2deg) rotateX(var(--work-rx, 0deg)) rotateY(var(--work-ry, 0deg)) scale(1.025);
+    transform: perspective(1400px) translate(var(--work-x, 0px), var(--work-y, 0px)) rotate(-2deg) rotateX(var(--work-rx, 0deg)) rotateY(var(--work-ry, 0deg)) scale(1.018);
     box-shadow: 0 16px 34px rgb(23 23 23 / 17%);
   }
   .workHero .workPreview + .workPreview:hover {
-    transform: perspective(1400px) translate(calc(var(--work-x, 0px) * -.65), calc(var(--work-y, 0px) * -.65)) rotate(2deg) rotateX(calc(var(--work-rx, 0deg) * -.65)) rotateY(calc(var(--work-ry, 0deg) * -.65)) scale(1.025);
+    transform: perspective(1400px) translate(calc(var(--work-x, 0px) * -.65), calc(var(--work-y, 0px) * -.65)) rotate(2deg) rotateX(calc(var(--work-rx, 0deg) * -.65)) rotateY(calc(var(--work-ry, 0deg) * -.65)) scale(1.018);
   }
   .workHero .workPreviewLabel svg { transition: transform 280ms cubic-bezier(.22,1,.36,1); }
   .workHero .workPreview:hover .workPreviewLabel svg { transform: translate(2px,-2px); }
   .workHero .workAccent { transform: translate(calc(var(--work-x, 0px) * .5), calc(var(--work-y, 0px) * .5)); transition: transform 320ms ease; }
   .workHero .workHeroButton { transform: translate(var(--magnet-x, 0px), var(--magnet-y, 0px)); transition: transform 280ms cubic-bezier(.22,1,.36,1), background 220ms ease; }
   .workHero .workHeroButton:focus-visible { transform: none; }
-  .workHero .workPreview:focus-visible { transform: none; }
+  .workHero .workPreview:focus-visible { transform: translateY(-6px) rotate(-4deg); }
+  .workHero .workPreview + .workPreview:focus-visible { transform: translateY(6px) rotate(4deg); }
 }
 .workHero .workHeroButton:focus-visible, .workHero .workBreadcrumb a:focus-visible { outline: 2px solid #171717; outline-offset: 4px; }
+
+/* Work hero / stage 4: stable focus, mobile readability and motion fallbacks. */
+@media (max-width: 400px) {
+  .workHero .workTitle { font-size: clamp(1.875rem, 8vw, 2.25rem); }
+  .workHero .workStage { padding: 1rem 5%; }
+  .workHero .workPreviewLabel { padding: .5rem; overflow-wrap: anywhere; }
+  .workHero .workHeroFoot { gap: .5rem; }
+}
+.workHero .workPreview:focus-visible { outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) {
+  .workHero .workHeroIntro, .workHero .workPreviews, .workHero .workStage,
+  .workHero .workPreview, .workHero .workPreview + .workPreview,
+  .workHero .workTitle, .workHero .workTitle span, .workHero .workHeroButton,
+  .workHero .workHeroButton span, .workHero .workAccent { animation: none; transition: none; }
+}
+@media (forced-colors: active) {
+  .workHero .workPreview { border-color: CanvasText; box-shadow: none; }
+  .workHero .workPreview:focus-visible, .workHero .workHeroButton:focus-visible,
+  .workHero .workBreadcrumb a:focus-visible { outline-color: Highlight; }
+  .workHero .workHeroButton { border: 1px solid ButtonText; }
+  .workHero .workAccent { background: CanvasText; }
+}
