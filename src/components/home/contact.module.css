@@ -122,6 +122,8 @@
       animation-timeline: view();
       animation-range: entry 0% entry 80%;
     }
+    .section:focus-visible .button,
+    .section:focus-visible .email,
     .section:focus-visible .intro h2,
     .section:focus-visible .intro h2 span,
     .section:has(:focus-visible) .intro h2,
@@ -161,7 +163,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(ellipse 360px 260px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 240 211 / .15), transparent 100%);
+    background: radial-gradient(ellipse 360px 260px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 240 211 / .10), transparent 100%);
     opacity: 0;
     transition: opacity 350ms ease;
   }
@@ -171,7 +173,7 @@
     transition: transform 260ms cubic-bezier(.22,1,.36,1), background 220ms ease;
   }
   .button svg { transition: transform 300ms cubic-bezier(.22,1,.36,1); }
-  .button:hover svg { transform: translate(4px,-3px); }
+  .button:hover svg { transform: translate(3px,-2px); }
   .button:focus-visible, .button:focus-visible svg { transform: none; }
   .email { transition: text-decoration-color 220ms ease; }
 }
@@ -179,4 +181,15 @@
 @media (forced-colors: active) {
   .section::after { display: none; }
   .button:focus-visible, .email:focus-visible { outline-color: Highlight; }
+}
+
+@media (max-width: 400px) {
+  .intro h2 { font-size: clamp(1.875rem, 8.5vw, 2.15rem); }
+  .intro { padding-block: 2.25rem; }
+  .button { max-width: 100%; gap: .85rem; }
+  .email { text-align: center; }
+}
+@media (forced-colors: active) {
+  .button { border: 1px solid ButtonText; }
+  .button, .button svg { transform: none !important; }
 }
