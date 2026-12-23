@@ -39,15 +39,15 @@ export function AboutHero() {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        if (!media.matches || document.hidden) { reset(); return; }
+        if (!media.matches || document.hidden || hero.querySelector(":focus-visible")) { reset(); return; }
         const rect = stage.getBoundingClientRect();
         if (rect.width && rect.height && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
           const nx = (x - rect.left) / rect.width - .5;
           const ny = (y - rect.top) / rect.height - .5;
-          stage.style.setProperty("--about-x", `${nx * 10}px`);
-          stage.style.setProperty("--about-y", `${ny * 6}px`);
-          stage.style.setProperty("--about-rx", `${-ny * 2}deg`);
-          stage.style.setProperty("--about-ry", `${nx * 2.5}deg`);
+          stage.style.setProperty("--about-x", `${nx * 7}px`);
+          stage.style.setProperty("--about-y", `${ny * 4}px`);
+          stage.style.setProperty("--about-rx", `${-ny * 1.4}deg`);
+          stage.style.setProperty("--about-ry", `${nx * 1.8}deg`);
           stage.style.setProperty("--about-light-x", `${x - rect.left}px`);
           stage.style.setProperty("--about-light-y", `${y - rect.top}px`);
           if (!lit) { lit = true; stage.setAttribute("data-lit", "true"); }
@@ -59,8 +59,8 @@ export function AboutHero() {
         const dy = y - b.top + (matrix?.m42 ?? 0) - b.height / 2;
         if (Math.abs(dx) <= b.width / 2 + 12 && Math.abs(dy) <= b.height / 2 + 12) {
           magnetic = true;
-          button.style.setProperty("--about-magnet-x", `${Math.max(-4, Math.min(4, dx * .07))}px`);
-          button.style.setProperty("--about-magnet-y", `${Math.max(-3, Math.min(3, dy * .12))}px`);
+          button.style.setProperty("--about-magnet-x", `${Math.max(-3, Math.min(3, dx * .06))}px`);
+          button.style.setProperty("--about-magnet-y", `${Math.max(-2, Math.min(2, dy * .09))}px`);
         } else resetButton();
       });
     };
