@@ -626,19 +626,19 @@
 }
 @keyframes workDesktopReveal {
   from { clip-path: inset(0 0 100% 0 round 4px); scale: .97; }
-  to { clip-path: inset(0 round 4px); scale: 1; }
+  to { clip-path: inset(-18% round 4px); scale: 1; }
 }
 @keyframes workMobileReveal {
   from { clip-path: inset(100% 0 0 0 round 12px); scale: .96; }
-  to { clip-path: inset(0 round 12px); scale: 1; }
+  to { clip-path: inset(-18% round 12px); scale: 1; }
 }
 @keyframes workDesktopScroll {
-  from { translate: 0 7px; }
-  to { translate: 0 -7px; }
+  from { translate: 0 5px; }
+  to { translate: 0 -5px; }
 }
 @keyframes workMobileScroll {
-  from { translate: 0 12px; }
-  to { translate: 0 -12px; }
+  from { translate: 0 8px; }
+  to { translate: 0 -8px; }
 }
 @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -692,19 +692,19 @@
   .gallery .projectVisual { isolation: isolate; }
   .gallery .projectVisual::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse 260px 190px at var(--cursor-x,50%) var(--cursor-y,50%), rgb(255 255 255 / .35), transparent);
+    background: radial-gradient(ellipse 260px 190px at var(--cursor-x,50%) var(--cursor-y,50%), rgb(255 255 255 / .24), transparent);
     opacity: 0; transition: opacity 300ms ease;
   }
   .gallery .projectVisual[data-lit="true"]::before { opacity: 1; }
   .gallery .projectVisual:hover .projectDesktop {
-    transform: perspective(1400px) translate(var(--project-x,0px),var(--project-y,0px)) rotateX(var(--project-rx,0deg)) rotateY(var(--project-ry,0deg)) scale(1.025);
+    transform: perspective(1400px) translate(var(--project-x,0px),var(--project-y,0px)) rotateX(var(--project-rx,0deg)) rotateY(var(--project-ry,0deg)) scale(1.018);
   }
   .gallery .projectVisual:hover .projectMobile {
     transform: perspective(1200px) translate(calc(var(--project-x,0px) * -1.4),calc(var(--project-y,0px) * -1.4 - 3px)) rotateX(calc(var(--project-rx,0deg) * -.8)) rotateY(calc(var(--project-ry,0deg) * -.8));
   }
   .gallery .projectCursor {
     display: grid; place-items: center; position: absolute; z-index: 3;
-    left: var(--cursor-x,50%); top: var(--cursor-y,50%); width: 68px; height: 68px;
+    left: var(--cursor-x,50%); top: var(--cursor-y,50%); width: 64px; height: 64px;
     border-radius: 50%; background: #ff6b24; color: #171717; font-size: .7rem;
     font-weight: 600; text-align: center; padding: .5rem; pointer-events: none;
     opacity: 0; transform: translate(-50%,-50%) scale(.8);
@@ -719,3 +719,31 @@
   .gallery .projectVisual:focus-visible .projectDesktop, .gallery .projectVisual:focus-visible .projectMobile, .gallery .caseLink:focus-visible { transform: none; }
 }
 .gallery .projectVisual:focus-visible, .gallery .caseLink:focus-visible, .gallery .textLink:focus-visible { outline: 2px solid #171717; outline-offset: 4px; }
+
+/* Work selected projects / stage 4: final motion and accessibility refinements. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .gallery:has(:focus-visible) .projectVisual,
+    .gallery:has(:focus-visible) .projectDesktop,
+    .gallery:has(:focus-visible) .projectMobile { animation: none; }
+  }
+}
+@media (max-width: 400px) {
+  .gallery .selectedIntro h2 { font-size: clamp(2rem, 9vw, 2.5rem); }
+  .gallery .projectCopy h3 { font-size: clamp(1.75rem, 8vw, 2rem); }
+  .gallery .projectActions { flex-wrap: wrap; }
+  .gallery .projectMobile { border-width: 3px; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .gallery .projectVisual, .gallery .projectDesktop, .gallery .projectMobile,
+  .gallery .caseLink, .gallery .caseLink svg, .gallery .textLink svg { animation: none; transition: none; }
+  .gallery .projectVisual:hover .projectDesktop,
+  .gallery .projectVisual:hover .projectMobile,
+  .gallery .caseLink:hover svg { transform: none; }
+  .gallery .projectCursor { display: none; }
+}
+@media (forced-colors: active) {
+  .gallery .projectVisual:focus-visible, .gallery .caseLink:focus-visible,
+  .gallery .textLink:focus-visible { outline-color: Highlight; }
+  .gallery .projectDesktop, .gallery .projectMobile, .gallery .caseLink { border: 1px solid CanvasText; box-shadow: none; }
+}
