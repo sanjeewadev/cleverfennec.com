@@ -380,3 +380,44 @@
   .selectedIntro h2 { font-size: clamp(1.875rem, 7.5vw, 2.5rem); }
   .projectCopy h3 { font-size: clamp(1.75rem, 7vw, 2rem); }
 }
+
+/* Work hero / stage 1: editorial kinetic entrance, independent of project transforms. */
+@keyframes workHeroType {
+  from { clip-path: inset(100% -5% -18% -5%); translate: 0 16px; }
+  to { clip-path: inset(-18% -5% -18% -5%); translate: 0 0; }
+}
+@keyframes workHeroRise {
+  from { opacity: 0; translate: 0 9px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes workHeroRule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .workHero .workHeroIntro, .workHero .workPreviews { animation: none; }
+  .workHero .workBreadcrumb { animation: workHeroRise 480ms cubic-bezier(.22,1,.36,1) backwards; }
+  .workHero .workKicker { animation: workHeroRise 550ms cubic-bezier(.22,1,.36,1) 80ms backwards; }
+  .workHero .workTitle { animation: workHeroType 760ms cubic-bezier(.22,1,.36,1) 100ms backwards; }
+  .workHero .workTitle span { animation: workHeroType 760ms cubic-bezier(.22,1,.36,1) 210ms backwards; }
+  .workHero .workDescription { animation: workHeroRise 600ms cubic-bezier(.22,1,.36,1) 300ms backwards; }
+  .workHero .workHeroButton { animation: workHeroRise 600ms cubic-bezier(.22,1,.36,1) 380ms backwards; }
+  .workHero .workStage { animation: workHeroRise 720ms cubic-bezier(.22,1,.36,1) 220ms backwards; }
+  .workHero .workHeroFoot { position: relative; border-color: transparent; }
+  .workHero .workHeroFoot::before {
+    content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 1px;
+    background: #d2d5d2; transform-origin: left; pointer-events: none;
+    animation: workHeroRule 800ms cubic-bezier(.22,1,.36,1) 450ms backwards;
+  }
+  .workHero .workHeroFoot > * { animation: workHeroRise 550ms cubic-bezier(.22,1,.36,1) 520ms backwards; }
+  .workHero:has(:focus-visible) *, .workHero:has(:focus-visible) .workHeroFoot::before { animation: none; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .workHero .workTitle, .workHero .workTitle span { animation-duration: 550ms; animation-delay: 60ms; }
+  .workHero .workDescription, .workHero .workHeroButton, .workHero .workStage { animation-delay: 120ms; animation-duration: 480ms; }
+  .workHero .workHeroFoot > *, .workHero .workHeroFoot::before { animation-delay: 0ms; }
+}
+@media (forced-colors: active) {
+  .workHero .workHeroIntro, .workHero .workPreviews { animation: none; }
+  .workHero .workHeroFoot { border-color: CanvasText; }
+}
