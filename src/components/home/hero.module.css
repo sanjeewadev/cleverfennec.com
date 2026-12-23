@@ -1,4 +1,6 @@
 .hero {
+  --motion-editorial: cubic-bezier(.22, 1, .36, 1);
+  --motion-headline: 1100ms;
   container-type: inline-size;
   position: relative;
   isolation: isolate;
@@ -7,8 +9,6 @@
 .intro {
   text-align: center;
   padding: clamp(2.75rem, 5cqi, 4.75rem) 0 clamp(1.75rem, 3cqi, 2.75rem);
-  --motion-editorial: cubic-bezier(.22, 1, .36, 1);
-  --motion-headline: 1100ms;
 }
 .kicker {
   font-size: .75rem;
@@ -103,7 +103,7 @@
   aspect-ratio: 2.55;
   background: linear-gradient(135deg, #e7e3da, #f2f0ea 48%, #c7c2b6);
   border-radius: 4px;
-  animation: reveal 850ms ease-out both;
+  animation: portfolio-aperture 1250ms 260ms var(--motion-editorial) backwards;
 }
 .sculpture {
   position: absolute;
@@ -163,9 +163,34 @@
   .secondary:hover { text-decoration: underline; }
   .desktop:hover, .backScreen:hover, .phone:hover { transform: translateY(-4px); }
 }
-@keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+/* Entrance uses individual transform properties so existing hover transforms remain independent. */
+@keyframes portfolio-aperture {
+  from { clip-path: inset(14% 19% 14% 19% round 4px); scale: .97; }
+  to { clip-path: inset(0 round 4px); scale: 1; }
+}
+@keyframes portfolio-layer {
+  from { translate: var(--entrance-x, 0px) var(--entrance-y, 0px); scale: var(--entrance-scale, .98); }
+  to { translate: 0 0; scale: 1; }
+}
+.backScreen {
+  --entrance-x: 3%;
+  --entrance-y: 3%;
+  animation: portfolio-layer 1150ms 330ms var(--motion-editorial) backwards;
+}
+.desktop {
+  --entrance-y: 5%;
+  animation: portfolio-layer 1200ms 390ms var(--motion-editorial) backwards;
+}
+.phone {
+  --entrance-x: 7%;
+  --entrance-y: 8%;
+  animation: portfolio-layer 1200ms 480ms var(--motion-editorial) backwards;
+}
+.stage:focus-within, .stage:focus-within > a { animation: none; }
 @media (max-width: 600px) {
   .intro { padding-top: 2.75rem; }
+  .stage { animation-duration: 850ms; animation-delay: 100ms; }
+  .desktop, .backScreen, .phone { animation: none; }
   .heading { font-size: clamp(1.8rem, 7.4cqi, 2.75rem); }
   .stage { aspect-ratio: 1.45; }
   .desktop { width: 76%; left: 4%; top: 15%; bottom: 16%; }
@@ -174,6 +199,6 @@
   .caption, .detail { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .intro, .stage, .heading span { animation: none; }
+  .intro, .stage, .heading span, .desktop, .backScreen, .phone { animation: none; }
   .heading span:last-child::after { display: none; }
 }
