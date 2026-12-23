@@ -961,3 +961,83 @@
   .philosophy .philosophyLabel p span { background: CanvasText; }
   .philosophy .principleTop, .philosophy .principleTop svg { color: CanvasText; }
 }
+
+/* Final Work CTA / stage 1: cinematic orange reveal and kinetic editorial entrance. */
+@keyframes workContactCanvas {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(0 0 100% 0); }
+}
+@keyframes workContactType {
+  from { clip-path: inset(100% -5% -18% -5%); translate: 0 12px; }
+  to { clip-path: inset(-18% -5% -18% -5%); translate: 0 0; }
+}
+@keyframes workContactRise {
+  from { translate: 0 8px; }
+  to { translate: 0 0; }
+}
+@keyframes workContactRule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .finalCta { position: relative; isolation: isolate; view-timeline-name: --work-contact-canvas; }
+    .finalCta::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: #171717;
+      animation: workContactCanvas linear both;
+      animation-timeline: --work-contact-canvas;
+      animation-range: entry 0% entry 25%;
+    }
+    .finalCta .finalCtaCopy { animation: none; }
+    .finalCta .finalCtaLabel, .finalCta .finalCtaFoot {
+      position: relative; border-color: transparent;
+      view-timeline-name: --work-contact-rule;
+    }
+    .finalCta .finalCtaLabel::after, .finalCta .finalCtaFoot::before {
+      content: ""; position: absolute; left: 0; right: 0; height: 1px;
+      background: rgb(23 23 23 / 30%); transform-origin: left; pointer-events: none;
+      animation: workContactRule linear both;
+      animation-timeline: --work-contact-rule;
+      animation-range: entry 0% entry 80%;
+    }
+    .finalCta .finalCtaLabel::after { bottom: -1px; }
+    .finalCta .finalCtaFoot::before { top: -1px; }
+    .finalCta .finalCtaLabel > p, .finalCta .finalCtaFoot > span {
+      animation: workContactRise linear both;
+      animation-timeline: --work-contact-rule;
+      animation-range: entry 0% entry 65%;
+    }
+    .finalCta .finalCtaBody { view-timeline-name: --work-contact-body; }
+    .finalCta .finalCtaBody h2, .finalCta .finalCtaBody h2 span {
+      animation: workContactType linear both;
+      animation-timeline: --work-contact-body;
+      animation-range: entry 0% entry 55%;
+    }
+    .finalCta .finalCtaBody h2 span { animation-range: entry 10% entry 70%; }
+    .finalCta .finalCtaCopy p, .finalCta .finalCtaLink {
+      animation: workContactRise linear both;
+      animation-timeline: --work-contact-body;
+      animation-range: entry 15% entry 65%;
+    }
+    .finalCta .finalCtaLink { animation-range: entry 25% entry 80%; }
+    .finalCta:has(:focus-visible)::before { display: none; }
+    .finalCta:has(:focus-visible) *, .finalCta:has(:focus-visible) .finalCtaLabel::after,
+    .finalCta:has(:focus-visible) .finalCtaFoot::before { animation: none; }
+  }
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .finalCta::before { display: none; }
+    .finalCta .finalCtaBody h2, .finalCta .finalCtaBody h2 span,
+    .finalCta .finalCtaCopy p, .finalCta .finalCtaLink {
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .finalCta .finalCtaBody h2, .finalCta .finalCtaCopy { animation: none; }
+}
+@media (forced-colors: active) {
+  .finalCta .finalCtaLabel, .finalCta .finalCtaFoot { border-color: CanvasText; }
+  .finalCta .finalCtaLink:focus-visible { outline-color: Highlight; }
+}
