@@ -5,6 +5,7 @@ import { contactEmail, contactHref, enquiryHref } from "@/lib/contact";
 import { pageMetadata } from "@/lib/page-metadata";
 import { routes } from "@/lib/site";
 import styles from "./contact.module.css";
+import { ContactHeroMotion } from "./contact-hero-motion";
 
 const description = "Tell Clever Fennec Studio about your business and website project. Get in touch about website design, development, improvements or ongoing website care.";
 
@@ -40,6 +41,7 @@ export default function ContactPage() {
   return (
     <main id="main-content" tabIndex={-1} className={styles.page}>
       <header className={styles.hero} aria-labelledby="contact-title">
+        <ContactHeroMotion />
         <div className="container">
           <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
             <ol>
