@@ -12,6 +12,7 @@ export function AboutContactMotion() {
     const media = window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
     let frame = 0, x = 0, y = 0, lit = false;
     const clearButton = () => {
+      if (!button.hasAttribute("data-magnetic")) return;
       button.removeAttribute("data-magnetic");
       button.style.removeProperty("--about-contact-x");
       button.style.removeProperty("--about-contact-y");
@@ -38,13 +39,14 @@ export function AboutContactMotion() {
         section.style.setProperty("--about-light-x", `${x - rect.left}px`);
         section.style.setProperty("--about-light-y", `${y - rect.top}px`);
         if (!lit) { lit = true; section.setAttribute("data-lit", "true"); }
+        if (!button.matches(":hover") && !button.hasAttribute("data-magnetic")) return;
         const b = button.getBoundingClientRect();
         const transform = getComputedStyle(button).transform;
         const matrix = transform === "none" ? null : new DOMMatrixReadOnly(transform);
         const left = b.left - (matrix?.m41 ?? 0), top = b.top - (matrix?.m42 ?? 0);
         if (!b.width || !b.height || x < left || x > left + b.width || y < top || y > top + b.height) { clearButton(); return; }
-        button.style.setProperty("--about-contact-x", `${((x - left) / b.width - .5) * 10}px`);
-        button.style.setProperty("--about-contact-y", `${((y - top) / b.height - .5) * 6}px`);
+        button.style.setProperty("--about-contact-x", `${((x - left) / b.width - .5) * 6}px`);
+        button.style.setProperty("--about-contact-y", `${((y - top) / b.height - .5) * 4}px`);
         button.setAttribute("data-magnetic", "true");
       });
     };
