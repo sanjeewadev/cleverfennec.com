@@ -1861,7 +1861,7 @@
       background: #ff6b24;
       animation: servicesApproachRule linear both;
       animation-timeline: --services-approach-stage;
-      animation-range: entry 25% entry 100%;
+      animation-range: entry 20% entry 85%;
     }
     .approachFeature .approachStageTop > span:first-child {
       animation: servicesApproachType linear both, servicesApproachActivate linear both;
@@ -1896,15 +1896,47 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(ellipse 190px 100px at var(--step-x, 50%) var(--step-y, 50%), rgb(255 107 36 / .065), transparent 100%);
+    background: radial-gradient(ellipse 190px 100px at var(--step-x, 50%) var(--step-y, 50%), rgb(255 107 36 / .045), transparent 100%);
     opacity: 0;
     transition: opacity 350ms ease;
   }
   .approachFeature .approachStages li[data-lit="true"]::before { opacity: 1; }
   .approachFeature .approachStages h3 { transition: transform 320ms cubic-bezier(.22,1,.36,1); }
-  .approachFeature .approachStages li:hover h3 { transform: translateX(3px); }
+  .approachFeature .approachStages li:hover h3 { transform: translateX(2px); }
   .approachFeature .approachIcon { transition: transform 320ms cubic-bezier(.22,1,.36,1); }
-  .approachFeature .approachStages li:hover .approachIcon { transform: translate(2px,-2px) rotate(-5deg) scale(1.05); }
+  .approachFeature .approachStages li:hover .approachIcon { transform: translate(2px,-2px) rotate(-3deg) scale(1.03); }
   .approachFeature .approachMotto span { transition: transform 320ms cubic-bezier(.22,1,.36,1); }
   .approachFeature .approachMotto:hover span { transform: scale(1.25); }
+}
+
+/* Services approach / stage 4: stable rules, accessible fallback and compact layouts. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .approachFeature .approachTop { view-timeline-name: --services-approach-top; }
+    .approachFeature .approachFoot { view-timeline-name: --services-approach-foot; }
+    .approachFeature .approachTop::after { animation-timeline: --services-approach-top; }
+    .approachFeature .approachFoot::before { animation-timeline: --services-approach-foot; }
+    .approachFeature:has(:focus-visible) .approachTop::after,
+    .approachFeature:has(:focus-visible) .approachFoot::before { animation: none; transform: none; }
+  }
+  @media (min-width: 901px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .approachFeature .approachIntro h2, .approachFeature .approachIntro h2 span,
+    .approachFeature .approachIntro > p { animation-timeline: view(); }
+  }
+}
+@media (max-width: 400px) {
+  .approachFeature .approachLayout { gap: 1.5rem; }
+  .approachFeature .approachIntro h2 { font-size: clamp(1.875rem, 8vw, 2.25rem); }
+  .approachFeature .approachStages li { padding-block: 1rem; }
+  .approachFeature .approachStages li:first-child { padding-top: 0; }
+  .approachFeature .approachFoot { gap: .5rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .approachFeature .approachIntro { position: static; }
+  .approachFeature .approachStages li, .approachFeature .approachIcon,
+  .approachFeature .approachStages h3 { animation: none; transition: none; transform: none; }
+}
+@media (forced-colors: active) {
+  .approachFeature .approachTop, .approachFeature .approachFoot,
+  .approachFeature .approachStages li { border-color: CanvasText; }
 }
