@@ -747,3 +747,95 @@
   .gallery .textLink:focus-visible { outline-color: Highlight; }
   .gallery .projectDesktop, .gallery .projectMobile, .gallery .caseLink { border: 1px solid CanvasText; box-shadow: none; }
 }
+
+/* Behind the work / stage 1: cinematic charcoal entrance and kinetic type. */
+@keyframes workPhilosophyBackdrop {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes workPhilosophyType {
+  from { clip-path: inset(100% -5% -18% -5%); translate: 0 12px; }
+  to { clip-path: inset(-18% -5% -18% -5%); translate: 0 0; }
+}
+@keyframes workPhilosophyRise {
+  from { translate: 0 8px; }
+  to { translate: 0 0; }
+}
+@keyframes workPhilosophyDot {
+  from { scale: .2; }
+  to { scale: 1; }
+}
+@keyframes workPhilosophyRule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .philosophy { position: relative; isolation: isolate; view-timeline-name: --work-philosophy; }
+    .philosophy::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(180deg,#302a26,#171717 75%);
+      animation: workPhilosophyBackdrop linear both;
+      animation-timeline: --work-philosophy;
+      animation-range: entry 0% entry 65%;
+    }
+    .philosophy .philosophyIntro, .philosophy .philosophyPrinciples li { animation: none; }
+    .philosophy .philosophyLabel, .philosophy .philosophyFoot {
+      position: relative; border-color: transparent;
+      view-timeline-name: --work-philosophy-rule;
+    }
+    .philosophy .philosophyLabel::after, .philosophy .philosophyFoot::before {
+      content: ""; position: absolute; left: 0; right: 0; height: 1px;
+      background: #444; transform-origin: left; pointer-events: none;
+      animation: workPhilosophyRule linear both;
+      animation-timeline: --work-philosophy-rule;
+      animation-range: entry 0% entry 85%;
+    }
+    .philosophy .philosophyLabel::after { bottom: -1px; }
+    .philosophy .philosophyFoot::before { top: -1px; }
+    .philosophy .philosophyLabel p, .philosophy .philosophyFoot > span {
+      animation: workPhilosophyRise linear both;
+      animation-timeline: --work-philosophy-rule;
+      animation-range: entry 0% entry 70%;
+    }
+    .philosophy .philosophyLabel p span {
+      animation: workPhilosophyDot linear both;
+      animation-timeline: --work-philosophy-rule;
+      animation-range: entry 0% entry 60%;
+    }
+    .philosophy .philosophyIntro { view-timeline-name: --work-philosophy-intro; }
+    .philosophy .philosophyIntro h2, .philosophy .philosophyIntro h2 span {
+      animation: workPhilosophyType linear both;
+      animation-timeline: --work-philosophy-intro;
+      animation-range: entry 0% entry 55%;
+    }
+    .philosophy .philosophyIntro h2 span { animation-range: entry 12% entry 70%; }
+    .philosophy .philosophyIntro > p {
+      animation: workPhilosophyRise linear both;
+      animation-timeline: --work-philosophy-intro;
+      animation-range: entry 15% entry 75%;
+    }
+    .philosophy .philosophyPrinciples li { view-timeline-name: --work-principle; }
+    .philosophy .principleTop, .philosophy .philosophyPrinciples li > p {
+      animation: workPhilosophyRise linear both;
+      animation-timeline: --work-principle;
+      animation-range: entry 0% entry 55%;
+    }
+    .philosophy .philosophyPrinciples li h3 {
+      animation: workPhilosophyType linear both;
+      animation-timeline: --work-principle;
+      animation-range: entry 8% entry 65%;
+    }
+    .philosophy .philosophyPrinciples li > p { animation-range: entry 15% entry 75%; }
+  }
+  @media (max-width: 800px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .philosophy .philosophyIntro h2, .philosophy .philosophyIntro h2 span,
+    .philosophy .philosophyIntro > p {
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .philosophy .philosophyIntro, .philosophy .philosophyPrinciples li { animation: none; }
+}
