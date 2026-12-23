@@ -136,3 +136,38 @@
 @media (prefers-reduced-motion: reduce) {
   .image, .arrow, .arrow svg, .cta { transition: none; }
 }
+
+/* Independent editorial depth. Keep scroll translation separate from hover
+   transform and the preview aperture so the effects compose without conflict. */
+@supports (animation-timeline: view()) and (animation-range: cover 0% cover 100%) {
+  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .project {
+      --work-card-travel: 12px;
+      --work-image-travel: 20px;
+      animation: work-card-depth linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .project:nth-child(even) {
+      --work-card-travel: 22px;
+      --work-image-travel: 30px;
+    }
+    .image {
+      animation: work-image-depth linear both;
+      animation-timeline: --work-project;
+      animation-range: cover 0% cover 100%;
+    }
+    .project:focus-within,
+    .project:focus-within .image { animation: none; }
+  }
+}
+@keyframes work-card-depth {
+  from { translate: 0 var(--work-card-travel); }
+  50% { translate: 0 0; }
+  to { translate: 0 calc(-1 * var(--work-card-travel)); }
+}
+@keyframes work-image-depth {
+  from { translate: 0 var(--work-image-travel); }
+  50% { translate: 0 0; }
+  to { translate: 0 calc(-1 * var(--work-image-travel)); }
+}
