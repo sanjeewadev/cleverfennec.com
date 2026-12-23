@@ -13,6 +13,7 @@ import { WebsiteFeatureMotion } from "./website-motion";
 import { SeoFeatureMotion } from "./seo-motion";
 import { AiFeatureMotion } from "./ai-motion";
 import { ApproachFeatureMotion } from "./approach-motion";
+import { FaqFeatureMotion } from "./faq-motion";
 
 const description = "From thoughtful websites to search visibility and intelligent automation, we create digital solutions with a clear purpose.";
 
@@ -196,6 +197,7 @@ export default function ServicesPage() {
       </section>
 
       <section className={styles.faqFeature} aria-labelledby="services-faq">
+        <FaqFeatureMotion />
         <div className="container">
           <div className={styles.approachTop}><p>05 / Good to know</p><Arrow diagonal /></div>
           <div className={styles.faqLayout}>
