@@ -417,3 +417,11 @@
   .enquiry .enquiryLabel .dot { background: CanvasText; }
   .enquiry .directEmail:focus-visible { outline-color: Highlight; }
 }
+
+/* Start a conversation / stage 3: direct email micro-interaction. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .enquiry .directEmail { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .25em; transition: color 220ms ease, text-decoration-color 220ms ease; }
+  .enquiry .directEmail svg { transition: transform 280ms cubic-bezier(.22,1,.36,1); }
+  .enquiry .directEmail:hover { text-decoration-color: currentColor; }
+  .enquiry .directEmail:hover svg { transform: translate(2px,-2px); }
+}
