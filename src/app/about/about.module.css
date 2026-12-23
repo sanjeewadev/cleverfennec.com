@@ -969,11 +969,11 @@
   to { clip-path: inset(0); }
 }
 @keyframes aboutCollabIvoryEntry {
-  from { translate: -7px 3px; opacity: .65; }
+  from { translate: -4px 2px; opacity: .65; }
   to { translate: 0 0; opacity: 1; }
 }
 @keyframes aboutCollabOrangeEntry {
-  from { translate: 7px -3px; opacity: .65; }
+  from { translate: 4px -2px; opacity: .65; }
   to { translate: 0 0; opacity: 1; }
 }
 @keyframes aboutCollabShadowEntry {
@@ -981,8 +981,8 @@
   to { scale: 1; opacity: 1; }
 }
 @keyframes aboutCollabDepth {
-  from { translate: 0 5px; }
-  to { translate: 0 -5px; }
+  from { translate: 0 3px; }
+  to { translate: 0 -3px; }
 }
 @keyframes aboutCollabScale {
   from { scale: .97; }
@@ -1041,11 +1041,11 @@
   .collaboration .collaborationStage, .collaboration .collaborationBenefits li { position: relative; isolation: isolate; }
   .collaboration .collaborationStage::before, .collaboration .collaborationBenefits li::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse 220px 180px at var(--collab-light-x,50%) var(--collab-light-y,50%), rgb(255 255 255 / .65), transparent);
+    background: radial-gradient(ellipse 220px 180px at var(--collab-light-x,50%) var(--collab-light-y,50%), rgb(255 255 255 / .38), transparent);
     opacity: 0; transition: opacity 350ms ease;
   }
   .collaboration .collaborationBenefits li::before {
-    background: radial-gradient(ellipse 240px 150px at var(--collab-light-x,50%) var(--collab-light-y,50%), rgb(255 107 36 / .055), transparent);
+    background: radial-gradient(ellipse 240px 150px at var(--collab-light-x,50%) var(--collab-light-y,50%), rgb(255 107 36 / .035), transparent);
   }
   .collaboration .collaborationStage[data-lit="true"]::before, .collaboration .collaborationBenefits li[data-lit="true"]::before { opacity: 1; }
   .collaboration .collaborationSculpture {
@@ -1053,11 +1053,28 @@
     transition: transform 420ms cubic-bezier(.22,1,.36,1);
   }
   .collaboration .collaborationBenefits li > div { transition: transform 320ms cubic-bezier(.22,1,.36,1); }
-  .collaboration .collaborationBenefits li[data-lit="true"] > div { transform: translateX(3px); }
+  .collaboration .collaborationBenefits li[data-lit="true"] > div { transform: translateX(2px); }
   .collaboration .collaborationNumber { transition: color 300ms ease, transform 300ms ease; }
-  .collaboration .collaborationBenefits li[data-lit="true"] .collaborationNumber { color: #a63b0d; transform: translateY(-2px); }
+  .collaboration .collaborationBenefits li[data-lit="true"] .collaborationNumber { color: #a63b0d; transform: translateY(-1px); }
   .collaboration .collaborationBenefits li::after { transition: background-color 320ms ease; }
   .collaboration .collaborationBenefits li[data-lit="true"]::after { background-color: #d77c4d; }
   .collaboration .collaborationCaption > span { transition: color 300ms ease; }
   .collaboration .collaborationStage[data-lit="true"] .collaborationCaption > span:first-child { color: #a63b0d; }
+}
+
+/* Why work with us / stage 4: responsive polish and stable motion fallbacks. */
+@media (max-width: 400px) {
+  .collaboration .collaborationIntro h2 { font-size: clamp(1.8rem, 8vw, 2rem); }
+  .collaboration .collaborationStage { padding: .85rem; }
+  .collaboration .collaborationCaption, .collaboration .collaborationFoot { font-size: .65rem; gap: .5rem; }
+  .collaboration .collaborationBenefits li { gap: .65rem; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .collaboration .collaborationBenefits li > div, .collaboration .collaborationNumber,
+  .collaboration .collaborationSculpture { transform: none; transition: none; }
+  .collaboration .collaborationStage, .collaboration .collaborationSculpture { clip-path: none; }
+}
+@media (forced-colors: active) {
+  .collaboration .collaborationStage { border: 1px solid CanvasText; }
+  .collaboration .collaborationNumber { color: CanvasText; }
 }
