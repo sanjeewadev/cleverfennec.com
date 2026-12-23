@@ -1035,3 +1035,29 @@
     animation: none; translate: none; scale: none;
   }
 }
+
+/* Why work with us / stage 3: sculptural perspective and editorial interactions. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .collaboration .collaborationStage, .collaboration .collaborationBenefits li { position: relative; isolation: isolate; }
+  .collaboration .collaborationStage::before, .collaboration .collaborationBenefits li::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 220px 180px at var(--collab-light-x,50%) var(--collab-light-y,50%), rgb(255 255 255 / .65), transparent);
+    opacity: 0; transition: opacity 350ms ease;
+  }
+  .collaboration .collaborationBenefits li::before {
+    background: radial-gradient(ellipse 240px 150px at var(--collab-light-x,50%) var(--collab-light-y,50%), rgb(255 107 36 / .055), transparent);
+  }
+  .collaboration .collaborationStage[data-lit="true"]::before, .collaboration .collaborationBenefits li[data-lit="true"]::before { opacity: 1; }
+  .collaboration .collaborationSculpture {
+    transform: perspective(850px) translate(var(--collab-x,0px),var(--collab-y,0px)) rotateY(var(--collab-tilt,0deg));
+    transition: transform 420ms cubic-bezier(.22,1,.36,1);
+  }
+  .collaboration .collaborationBenefits li > div { transition: transform 320ms cubic-bezier(.22,1,.36,1); }
+  .collaboration .collaborationBenefits li[data-lit="true"] > div { transform: translateX(3px); }
+  .collaboration .collaborationNumber { transition: color 300ms ease, transform 300ms ease; }
+  .collaboration .collaborationBenefits li[data-lit="true"] .collaborationNumber { color: #a63b0d; transform: translateY(-2px); }
+  .collaboration .collaborationBenefits li::after { transition: background-color 320ms ease; }
+  .collaboration .collaborationBenefits li[data-lit="true"]::after { background-color: #d77c4d; }
+  .collaboration .collaborationCaption > span { transition: color 300ms ease; }
+  .collaboration .collaborationStage[data-lit="true"] .collaborationCaption > span:first-child { color: #a63b0d; }
+}
