@@ -30,19 +30,24 @@ export function SelectedProjectsMotion() {
         frame = 0;
         if (!active || !media.matches || document.hidden) { reset(); return; }
         const rect = active.getBoundingClientRect();
-        if (!rect.width || !rect.height || x < rect.left || x > rect.right || y < rect.top || y > rect.bottom) { reset(); return; }
-        const nx = (x - rect.left) / rect.width - .5;
-        const ny = (y - rect.top) / rect.height - .5;
-        if (active.classList.contains(styles.projectVisual)) {
-          active.style.setProperty("--project-x", `${nx * 8}px`);
-          active.style.setProperty("--project-y", `${ny * 6}px`);
-          active.style.setProperty("--project-rx", `${-ny * 2}deg`);
-          active.style.setProperty("--project-ry", `${nx * 2}deg`);
-          active.style.setProperty("--cursor-x", `${Math.max(34, Math.min(rect.width - 34, x - rect.left))}px`);
-          active.style.setProperty("--cursor-y", `${Math.max(34, Math.min(rect.height - 34, y - rect.top))}px`);
+        const isVisual = active.classList.contains(styles.projectVisual);
+        const transform = isVisual ? "none" : getComputedStyle(active).transform;
+        const matrix = transform === "none" ? null : new DOMMatrixReadOnly(transform);
+        const left = rect.left - (matrix?.m41 ?? 0);
+        const top = rect.top - (matrix?.m42 ?? 0);
+        if (!rect.width || !rect.height || x < left || x > left + rect.width || y < top || y > top + rect.height) { reset(); return; }
+        const nx = (x - left) / rect.width - .5;
+        const ny = (y - top) / rect.height - .5;
+        if (isVisual) {
+          active.style.setProperty("--project-x", `${nx * 6}px`);
+          active.style.setProperty("--project-y", `${ny * 4}px`);
+          active.style.setProperty("--project-rx", `${-ny * 1.5}deg`);
+          active.style.setProperty("--project-ry", `${nx * 1.5}deg`);
+          active.style.setProperty("--cursor-x", `${Math.max(32, Math.min(rect.width - 32, x - left))}px`);
+          active.style.setProperty("--cursor-y", `${Math.max(32, Math.min(rect.height - 32, y - top))}px`);
         } else {
-          active.style.setProperty("--magnet-x", `${nx * 6}px`);
-          active.style.setProperty("--magnet-y", `${ny * 4}px`);
+          active.style.setProperty("--magnet-x", `${nx * 4}px`);
+          active.style.setProperty("--magnet-y", `${ny * 3}px`);
         }
         if (!active.hasAttribute("data-lit")) active.setAttribute("data-lit", "true");
       });
