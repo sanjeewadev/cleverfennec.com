@@ -1078,3 +1078,85 @@
   .collaboration .collaborationStage { border: 1px solid CanvasText; }
   .collaboration .collaborationNumber { color: CanvasText; }
 }
+
+/* Let's work together / stage 1: cinematic orange canvas and editorial closing. */
+@keyframes aboutContactCanvas {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 100% 0); }
+}
+@keyframes aboutContactType {
+  from { clip-path: inset(100% -5% -18% -5%); translate: 0 12px; }
+  to { clip-path: inset(-18% -5% -18% -5%); translate: 0 0; }
+}
+@keyframes aboutContactRise {
+  from { opacity: .7; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes aboutContactRule {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+@keyframes aboutContactDot {
+  from { scale: .35; }
+  to { scale: 1; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .contact { position: relative; isolation: isolate; view-timeline-name: --about-contact; }
+    .contact::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: #ff985f;
+      animation: aboutContactCanvas linear both;
+      animation-timeline: --about-contact;
+      animation-range: entry 0% entry 65%;
+    }
+    .contact .contactBody { animation: none; }
+    .contact .contactLabel, .contact .contactFoot {
+      position: relative; border-color: transparent;
+      view-timeline-name: --about-contact-rule;
+    }
+    .contact .contactLabel::after, .contact .contactFoot::before {
+      content: ""; position: absolute; left: 0; right: 0; height: 1px;
+      background: rgb(23 23 23 / 35%); transform-origin: left; pointer-events: none;
+      animation: aboutContactRule linear both;
+      animation-timeline: --about-contact-rule;
+      animation-range: entry 0% entry 80%;
+    }
+    .contact .contactLabel::after { bottom: -1px; }
+    .contact .contactFoot::before { top: -1px; }
+    .contact .contactLabel p, .contact .contactBody h2 {
+      animation: aboutContactType linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 65%;
+    }
+    .contact .contactDot {
+      animation: aboutContactDot linear both;
+      animation-timeline: --about-contact-rule; animation-range: entry 10% entry 75%;
+    }
+    .contact .contactBody p, .contact .contactButton {
+      animation: aboutContactRise linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 60%;
+    }
+    .contact .contactButton { animation-range: entry 10% entry 75%; }
+    .contact .contactFoot > span {
+      animation: aboutContactRise linear both;
+      animation-timeline: --about-contact-rule; animation-range: entry 0% entry 65%;
+    }
+    .contact .contactFoot > span:last-child { animation-range: entry 10% entry 80%; }
+    .contact:focus-within *, .contact:focus-within::before,
+    .contact:focus-within .contactLabel::after, .contact:focus-within .contactFoot::before { animation: none; }
+    .contact:focus-within::before { display: none; }
+  }
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .contact .contactBody h2, .contact .contactBody p, .contact .contactButton { animation-range: entry 0% entry 45%; }
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .contact .contactBody, .contact .contactButton { animation: none; }
+  .contact .contactArrow svg { transform: none; transition: none; }
+}
+@media (forced-colors: active) {
+  .contact .contactLabel, .contact .contactFoot { border-color: CanvasText; }
+  .contact .contactDot { background: CanvasText; }
+  .contact .contactButton { border: 1px solid ButtonText; }
+  .contact .contactButton:focus-visible { outline-color: Highlight; }
+}
