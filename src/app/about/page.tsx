@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AboutHero } from "./about-hero";
 import { FounderMotion } from "./founder-motion";
+import { BeliefsMotion } from "./beliefs-motion";
 import { CollaborationVisual } from "./collaboration-visual";
 import { Arrow } from "@/components/ui/arrow";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -193,6 +194,7 @@ export default function AboutPage() {
       </div>
 
       <section className={styles.beliefs} aria-labelledby="principles-title">
+        <BeliefsMotion />
         <div className="container">
           <div className={styles.beliefsLabel}>
             <p className="eyebrow">02 / What we believe</p>
