@@ -586,12 +586,12 @@
   to { clip-path: inset(0); }
 }
 @keyframes aboutPortraitSettle {
-  from { scale: 1.085; }
-  to { scale: 1.045; }
+  from { scale: 1.065; }
+  to { scale: 1.035; }
 }
 @keyframes aboutPortraitDepth {
-  from { translate: 0 1.5%; }
-  to { translate: 0 -1.5%; }
+  from { translate: 0 1%; }
+  to { translate: 0 -1%; }
 }
 @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -630,12 +630,12 @@
   .founder .portraitFrame { isolation: isolate; }
   .founder .portraitFrame::after {
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: radial-gradient(ellipse 240px 210px at var(--portrait-light-x,50%) var(--portrait-light-y,50%), rgb(255 244 228 / .12), transparent);
+    background: radial-gradient(ellipse 240px 210px at var(--portrait-light-x,50%) var(--portrait-light-y,50%), rgb(255 244 228 / .075), transparent);
     opacity: 0; transition: opacity 350ms ease;
   }
   .founder .portraitFrame[data-lit="true"]::after { opacity: 1; }
-  .founder .portraitFrame:hover .portraitImage {
-    transform: translate(var(--portrait-x,0px),var(--portrait-y,0px)) scale(1.018);
+  .founder .portraitFrame[data-lit="true"] .portraitImage {
+    transform: translate(var(--portrait-x,0px),var(--portrait-y,0px)) scale(1.012);
     transition: transform 480ms cubic-bezier(.22,1,.36,1);
   }
   .founder .portfolioLink strong { text-decoration: none; position: relative; width: fit-content; max-width: 100%; }
@@ -646,9 +646,25 @@
   }
   .founder .portfolioLink:hover strong::after { transform: scaleX(1); }
   .founder .portfolioLink svg { transition: transform 280ms cubic-bezier(.22,1,.36,1); }
-  .founder .portfolioLink:hover svg { transform: translate(3px,-3px); }
+  .founder .portfolioLink:hover svg { transform: translate(2px,-2px); }
   .founder .portraitCaption .founderDot { transition: box-shadow 280ms ease; }
-  .founder .portrait:has(.portraitFrame[data-lit="true"]) .founderDot { box-shadow: 0 0 0 4px rgb(255 107 36 / .12); }
+  .founder .portrait:has(.portraitFrame[data-lit="true"]) .founderDot { box-shadow: 0 0 0 4px rgb(255 107 36 / .08); }
 }
 .founder .portfolioLink:focus-visible { outline: 2px solid #171717; outline-offset: 5px; }
 @media (forced-colors: active) { .founder .portfolioLink:focus-visible { outline-color: Highlight; } }
+
+/* Behind the studio / stage 4: stable image edges and accessible final defaults. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .founder .portraitFrame .portraitImage { transform: none; transition: transform 420ms cubic-bezier(.22,1,.36,1); }
+  .founder .portraitFrame[data-lit="true"] .portraitImage { transform: translate(var(--portrait-x,0px),var(--portrait-y,0px)) scale(1.012); }
+  .founder:has(:focus-visible) .portraitFrame .portraitImage { transform: none; }
+}
+@media (max-width: 400px) {
+  .founder .founderCopy h2 { font-size: clamp(1.8rem, 8vw, 2rem); }
+  .founder .founderMeta { gap: .85rem; }
+  .founder .portraitCaption { gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .founder .portfolioLink svg, .founder .portraitCaption .founderDot { transition: none; transform: none; }
+  .founder .portraitFrame:hover .portraitImage { transform: none; }
+}
