@@ -8,6 +8,7 @@ import { pageMetadata } from "@/lib/page-metadata";
 import { serviceQuestions } from "@/lib/service-details";
 import { routes } from "@/lib/site";
 import styles from "./services.module.css";
+import { ServicesHeroMotion } from "./hero-motion";
 
 const description = "From thoughtful websites to search visibility and intelligent automation, we create digital solutions with a clear purpose.";
 
@@ -26,6 +27,7 @@ export default function ServicesPage() {
   return (
     <main id="main-content" tabIndex={-1}>
       <header className={styles.hero}>
+        <ServicesHeroMotion />
         <div className="container">
           <nav aria-label="Breadcrumb" className={styles.heroBreadcrumb}><Link href={routes.home}>Home</Link><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav>
           <div className={styles.heroIntro}>
