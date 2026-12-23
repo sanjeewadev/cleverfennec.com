@@ -839,3 +839,85 @@
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .philosophy .philosophyIntro, .philosophy .philosophyPrinciples li { animation: none; }
 }
+
+/* Behind the work / stage 2: sequential principles and individual SVG choreography. */
+@keyframes workPrincipleProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes workPrincipleActivate {
+  from { color: #bbb; }
+  to { color: #ff6b24; }
+}
+@keyframes workTargetRing {
+  from { opacity: 0; scale: .55; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes workLayerAlign {
+  from { opacity: .15; translate: 0 4px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes workScanCorners {
+  from { opacity: .2; scale: 1.16; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes workScanCenter {
+  from { opacity: 0; scale: .4; }
+  to { opacity: 1; scale: 1; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .philosophy .philosophyPrinciples li { position: relative; }
+    .philosophy .philosophyPrinciples li::before {
+      content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px;
+      background: #ff6b24; transform-origin: left; pointer-events: none;
+      animation: workPrincipleProgress linear both;
+      animation-timeline: --work-principle;
+      animation-range: entry 5% entry 75%;
+    }
+    .philosophy .principleTop > span, .philosophy .principleTop svg {
+      animation: workPrincipleActivate linear both;
+      animation-timeline: --work-principle;
+      animation-range: entry 20% entry 75%;
+    }
+    .philosophy .principleTop svg { overflow: visible; }
+    .philosophy .principleTop svg circle,
+    .philosophy .principleTop svg path,
+    .philosophy .principleTop svg rect { transform-box: fill-box; transform-origin: center; }
+    .philosophy .philosophyPrinciples li:nth-child(1) svg circle {
+      animation: workTargetRing linear both;
+      animation-timeline: --work-principle;
+      animation-range: entry 5% entry 45%;
+    }
+    .philosophy .philosophyPrinciples li:nth-child(1) svg circle:nth-child(2) { animation-range: entry 18% entry 60%; }
+    .philosophy .philosophyPrinciples li:nth-child(1) svg circle:nth-child(3) { animation-range: entry 30% entry 75%; }
+    .philosophy .philosophyPrinciples li:nth-child(2) svg path {
+      animation: workLayerAlign linear both;
+      animation-timeline: --work-principle;
+      animation-range: entry 12% entry 55%;
+    }
+    .philosophy .philosophyPrinciples li:nth-child(2) svg path:nth-child(2) { animation-range: entry 25% entry 70%; }
+    .philosophy .philosophyPrinciples li:nth-child(3) svg path {
+      animation: workScanCorners linear both;
+      animation-timeline: --work-principle;
+      animation-range: entry 20% entry 65%;
+    }
+    .philosophy .philosophyPrinciples li:nth-child(3) svg rect {
+      animation: workScanCenter linear both;
+      animation-timeline: --work-principle;
+      animation-range: entry 35% entry 85%;
+    }
+  }
+  @media (min-width: 801px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .philosophy .philosophyPrinciples li:nth-child(2)::before { animation-range: entry 15% entry 85%; }
+    .philosophy .philosophyPrinciples li:nth-child(3)::before { animation-range: entry 25% entry 95%; }
+    .philosophy .philosophyPrinciples li:nth-child(2) .principleTop > span,
+    .philosophy .philosophyPrinciples li:nth-child(2) .principleTop svg { animation-range: entry 30% entry 85%; }
+    .philosophy .philosophyPrinciples li:nth-child(3) .principleTop > span,
+    .philosophy .philosophyPrinciples li:nth-child(3) .principleTop svg { animation-range: entry 40% entry 95%; }
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .philosophy .principleTop svg, .philosophy .principleTop svg * { animation: none; transition: none; }
+  .philosophy .philosophyPrinciples li:hover svg { transform: none; }
+}
