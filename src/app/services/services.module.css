@@ -586,13 +586,13 @@
   .heroLabels a { animation: servicesHeroDetail 480ms var(--hero-ease) 480ms both; }
   .heroLabels a:nth-child(2) { animation-delay: 550ms; }
   .heroLabels a:nth-child(3) { animation-delay: 620ms; }
-  .hero:focus-within .heroBreadcrumb,
-  .hero:focus-within .heroKicker,
-  .hero:focus-within .heroIntro h1,
-  .hero:focus-within .heroIntro h1 span,
-  .hero:focus-within .heroDescription,
-  .hero:focus-within .heroButton,
-  .hero:focus-within .heroLabels a { animation: none; }
+  .hero:has(:focus-visible) .heroBreadcrumb,
+  .hero:has(:focus-visible) .heroKicker,
+  .hero:has(:focus-visible) .heroIntro h1,
+  .hero:has(:focus-visible) .heroIntro h1 span,
+  .hero:has(:focus-visible) .heroDescription,
+  .hero:has(:focus-visible) .heroButton,
+  .hero:has(:focus-visible) .heroLabels a { animation: none; }
 }
 @media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
   .heroIntro h1, .heroIntro h1 span { animation-duration: 480ms; }
@@ -991,7 +991,7 @@
   to { translate: 0 0; opacity: 1; }
 }
 @keyframes servicesArtworkDepth {
-  from { translate: 0 1.5%; scale: 1.035; }
+  from { translate: 0 1.5%; scale: 1.045; }
   to { translate: 0 -1.5%; scale: 1.035; }
 }
 @keyframes servicesFormsDepth {
@@ -1005,7 +1005,7 @@
   .heroForms {
     animation: servicesArtworkSettle 780ms cubic-bezier(.22,1,.36,1) 330ms backwards;
   }
-  .hero:focus-within .heroArtwork, .hero:focus-within .heroForms { animation: none; }
+  .hero:has(:focus-visible) .heroArtwork, .hero:has(:focus-visible) .heroForms { animation: none; }
 }
 @supports (animation-timeline: view()) and (animation-range: cover 0% cover 100%) {
   @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
@@ -1021,7 +1021,7 @@
       animation-timeline: auto, --services-artwork;
       animation-range: normal, cover 0% cover 100%;
     }
-    .hero:focus-within .heroArtwork svg { animation: none; }
+    .hero:has(:focus-visible) .heroArtwork svg { animation: none; }
   }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
@@ -1045,7 +1045,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(ellipse 320px 210px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 249 235 / .23), transparent 100%);
+    background: radial-gradient(ellipse 320px 210px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 249 235 / .16), transparent 100%);
     opacity: 0;
     transition: opacity 380ms ease;
   }
@@ -1055,8 +1055,26 @@
     transition: transform 280ms cubic-bezier(.22,1,.36,1), background 220ms ease;
   }
   .heroButton span { transition: transform 280ms cubic-bezier(.22,1,.36,1); }
-  .heroButton:hover span { transform: translateY(4px); }
+  .heroButton:hover span { transform: translateY(3px); }
   .heroButton:focus-visible, .heroButton:focus-visible span { transform: none; }
   .heroLabels a { transition: color 200ms ease, text-decoration-color 200ms ease; }
   .heroLabels a:hover { color: #a84316; }
+}
+
+/* Stage 4: preserve legibility and stable controls on small screens. */
+@media (max-width: 400px) {
+  .heroIntro h1 { font-size: clamp(1.875rem, 7.5vw, 2.25rem); }
+  .heroKicker { letter-spacing: .075em; }
+  .heroButton { max-width: 100%; gap: .75rem; }
+  .heroLabels { gap: .65rem; }
+  .heroLabels a { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroButton, .heroButton span, .heroArtwork svg { transition: none; }
+}
+@media (forced-colors: active) {
+  .heroButton { border: 1px solid ButtonText; }
+  .hero a:focus-visible { outline-color: Highlight; }
+  .heroBreadcrumb, .heroKicker, .heroIntro h1, .heroIntro h1 span,
+  .heroDescription, .heroButton, .heroLabels a { animation: none; }
 }
