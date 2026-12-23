@@ -12,6 +12,7 @@ import { ServicesHeroMotion } from "./hero-motion";
 import { WebsiteFeatureMotion } from "./website-motion";
 import { SeoFeatureMotion } from "./seo-motion";
 import { AiFeatureMotion } from "./ai-motion";
+import { ApproachFeatureMotion } from "./approach-motion";
 
 const description = "From thoughtful websites to search visibility and intelligent automation, we create digital solutions with a clear purpose.";
 
@@ -168,6 +169,7 @@ export default function ServicesPage() {
       </section>
 
       <section className={styles.approachFeature} aria-labelledby="services-process">
+        <ApproachFeatureMotion />
         <div className="container">
           <div className={styles.approachTop}><p>04 / How we work</p><Arrow diagonal /></div>
           <div className={styles.approachLayout}>
