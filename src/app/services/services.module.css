@@ -1759,3 +1759,88 @@
 }
 .aiSection:focus .aiNode::after,
 .aiSection:has(:focus-visible) .aiNode::after { animation: none; }
+
+/* Services approach / stage 1: editorial entrance for the three existing stages. */
+@keyframes servicesApproachType {
+  from { clip-path: inset(100% -5% -18% -5%); translate: 0 12px; }
+  to { clip-path: inset(-18% -5% -18% -5%); translate: 0 0; }
+}
+@keyframes servicesApproachRise {
+  from { translate: 0 9px; }
+  to { translate: 0 0; }
+}
+@keyframes servicesApproachRule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .approachFeature .approachTop, .approachFeature .approachFoot {
+      position: relative;
+      border-color: transparent;
+      animation: servicesApproachRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+    .approachFeature .approachTop::after, .approachFeature .approachFoot::before,
+    .approachFeature .approachStages li::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: #d2d5d2;
+      transform-origin: left;
+      animation: servicesApproachRule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+      pointer-events: none;
+    }
+    .approachFeature .approachTop::after, .approachFeature .approachStages li::after { bottom: -1px; }
+    .approachFeature .approachFoot::before { top: -1px; }
+    .approachFeature .approachIntro { view-timeline-name: --services-approach-intro; }
+    .approachFeature .approachIntro h2, .approachFeature .approachIntro h2 span {
+      animation: servicesApproachType linear both;
+      animation-timeline: --services-approach-intro;
+      animation-range: entry 0% entry 45%;
+    }
+    .approachFeature .approachIntro h2 span { animation-range: entry 10% entry 55%; }
+    .approachFeature .approachIntro > p {
+      animation: servicesApproachRise linear both;
+      animation-timeline: --services-approach-intro;
+      animation-range: entry 20% entry 65%;
+    }
+    .approachFeature .approachIntro .approachMotto { animation-range: entry 30% entry 75%; }
+    .approachFeature .approachStages li {
+      position: relative;
+      border-bottom-color: transparent;
+      animation: none;
+      view-timeline-name: --services-approach-stage;
+    }
+    .approachFeature .approachStages li::after {
+      animation-timeline: --services-approach-stage;
+      animation-range: entry 20% entry 85%;
+    }
+    .approachFeature .approachStageTop > span:first-child,
+    .approachFeature .approachStages h3 {
+      animation: servicesApproachType linear both;
+      animation-timeline: --services-approach-stage;
+      animation-range: entry 0% entry 45%;
+    }
+    .approachFeature .approachStages h3 { animation-range: entry 10% entry 55%; }
+    .approachFeature .approachIcon, .approachFeature .approachStages li p {
+      animation: servicesApproachRise linear both;
+      animation-timeline: --services-approach-stage;
+      animation-range: entry 15% entry 65%;
+    }
+    .approachFeature:has(:focus-visible) * { animation: none; }
+  }
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .approachFeature .approachIntro h2, .approachFeature .approachIntro h2 span,
+    .approachFeature .approachIntro > p { animation: none; }
+    .approachFeature .approachStages h3 { animation-range: entry 0% entry 40%; }
+  }
+}
+@media (forced-colors: active) {
+  .approachFeature .approachStages li { animation: none; border-color: CanvasText; }
+}
