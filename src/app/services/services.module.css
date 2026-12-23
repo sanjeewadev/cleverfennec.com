@@ -2211,3 +2211,34 @@
   .finalContact .finalContactTop, .finalContact .finalContactFoot { border-color: CanvasText; }
   .finalContact a:focus-visible { outline-color: Highlight; }
 }
+
+/* Final Services CTA / stage 2: restrained light, magnetic button and email detail. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .finalContact { position: relative; isolation: isolate; }
+  .finalContact::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 360px 250px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 255 255 / .12), transparent 100%);
+    opacity: 0;
+    transition: opacity 380ms ease;
+  }
+  .finalContact[data-lit="true"]::after { opacity: 1; }
+  .finalContact .finalContactButton {
+    transform: translate(var(--magnet-x, 0px), var(--magnet-y, 0px));
+    transition: transform 280ms cubic-bezier(.22,1,.36,1), background 220ms ease;
+  }
+  .finalContact .finalContactButton svg { transition: transform 280ms cubic-bezier(.22,1,.36,1); }
+  .finalContact .finalContactButton:hover svg { transform: translate(3px,-3px); }
+  .finalContact .finalContactButton:focus-visible, .finalContact .finalContactButton:focus-visible svg { transform: none; }
+  .finalContact .finalContactEmail a {
+    text-decoration-color: currentColor;
+    transition: text-underline-offset 240ms cubic-bezier(.22,1,.36,1), text-decoration-thickness 240ms ease;
+    text-decoration-thickness: 1px;
+  }
+  .finalContact .finalContactEmail a:hover { text-underline-offset: .35em; text-decoration-thickness: 2px; }
+  .finalContact .finalContactFoot i { transition: transform 280ms cubic-bezier(.22,1,.36,1); }
+  .finalContact .finalContactFoot span:last-child:hover i { transform: scale(1.2); }
+}
