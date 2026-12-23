@@ -65,3 +65,74 @@
 @media (prefers-reduced-motion: reduce) {
   .projectLink:hover .image, .projectLink:hover .arrow svg { transform: none; }
 }
+
+/* Progressive editorial entrances: no layout shifts or hidden fallback content. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section { border-top-color: transparent; }
+    .section::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      background: #d2d5d2;
+      transform-origin: left center;
+      pointer-events: none;
+      animation: work-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .intro { view-timeline-name: --work-intro; }
+    .intro h2, .intro h2 span {
+      animation: work-type linear both;
+      animation-timeline: --work-intro;
+      animation-range: entry 0% entry 80%;
+    }
+    .intro h2 span { animation-range: entry 15% entry 100%; }
+    .intro p {
+      animation: work-support linear both;
+      animation-timeline: --work-intro;
+      animation-range: entry 10% entry 100%;
+    }
+    .project { view-timeline-name: --work-project; }
+    .preview {
+      animation: work-aperture linear both;
+      animation-timeline: --work-project;
+      animation-range: entry 0% entry 85%;
+    }
+    .details, .caption {
+      animation: work-support linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .project:focus-within .preview,
+    .project:focus-within .details,
+    .project:focus-within .caption,
+    .section:has(:focus-visible) .intro h2,
+    .section:has(:focus-visible) .intro h2 span,
+    .section:has(:focus-visible) .intro p { animation: none; }
+  }
+}
+@keyframes work-rule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes work-type {
+  from { clip-path: inset(100% -3% -12% -3%); translate: 0 12px; }
+  to { clip-path: inset(-12% -3% -12% -3%); translate: 0 0; }
+}
+@keyframes work-support {
+  from { translate: 0 12px; }
+  to { translate: 0 0; }
+}
+@keyframes work-aperture {
+  from { clip-path: inset(7% 12% 7% 12% round 3px); scale: .985; }
+  to { clip-path: inset(0 round 3px); scale: 1; }
+}
+@media (max-width: 760px) {
+  .intro h2, .intro h2 span, .intro p, .details, .caption { animation: none; }
+  .preview { animation-range: entry 0% entry 65%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .image, .arrow, .arrow svg, .cta { transition: none; }
+}
