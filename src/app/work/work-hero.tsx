@@ -42,15 +42,15 @@ export function WorkHero() {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        if (!media.matches || document.hidden) { reset(); return; }
+        if (!media.matches || document.hidden || hero.querySelector(":focus-visible")) { reset(); return; }
         const rect = stage.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0 && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
           const nx = (x - rect.left) / rect.width - .5;
           const ny = (y - rect.top) / rect.height - .5;
-          stage.style.setProperty("--work-x", `${nx * 12}px`);
-          stage.style.setProperty("--work-y", `${ny * 10}px`);
-          stage.style.setProperty("--work-rx", `${-ny * 2}deg`);
-          stage.style.setProperty("--work-ry", `${nx * 3}deg`);
+          stage.style.setProperty("--work-x", `${nx * 10}px`);
+          stage.style.setProperty("--work-y", `${ny * 8}px`);
+          stage.style.setProperty("--work-rx", `${-ny * 1.5}deg`);
+          stage.style.setProperty("--work-ry", `${nx * 2}deg`);
           stage.style.setProperty("--light-x", `${x - rect.left}px`);
           stage.style.setProperty("--light-y", `${y - rect.top}px`);
           if (!lit) { lit = true; stage.setAttribute("data-lit", "true"); }
@@ -60,10 +60,10 @@ export function WorkHero() {
         const matrix = transform === "none" ? null : new DOMMatrixReadOnly(transform);
         const dx = x - (target.left - (matrix?.m41 ?? 0) + target.width / 2);
         const dy = y - (target.top - (matrix?.m42 ?? 0) + target.height / 2);
-        if (Math.abs(dx) < target.width / 2 + 16 && Math.abs(dy) < target.height / 2 + 16 && !button.matches(":focus-visible")) {
+        if (Math.abs(dx) < target.width / 2 + 12 && Math.abs(dy) < target.height / 2 + 12 && !button.matches(":focus-visible")) {
           magnetic = true;
-          button.style.setProperty("--magnet-x", `${Math.max(-4, Math.min(4, dx * .07))}px`);
-          button.style.setProperty("--magnet-y", `${Math.max(-3, Math.min(3, dy * .07))}px`);
+          button.style.setProperty("--magnet-x", `${Math.max(-3, Math.min(3, dx * .06))}px`);
+          button.style.setProperty("--magnet-y", `${Math.max(-2, Math.min(2, dy * .06))}px`);
         } else clearButton();
       });
     };
@@ -110,9 +110,7 @@ export function WorkHero() {
           </a>
         </div>
 
-        <div
-          className={styles.workStage}
-        >
+        <div className={styles.workStage}>
           <div className={styles.workPreviews}>
             {selectedProjects.map((project) => (
               <Link
