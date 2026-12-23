@@ -251,3 +251,63 @@
   .hero .dot, .hero .arrowDot { background: CanvasText; box-shadow: none; }
   .hero .heroArrow:focus-visible { outline: 2px solid Highlight; }
 }
+
+/* Contact hero / stage 2: signature scroll cue and controlled hero exit. */
+@keyframes contactCueOutline {
+  from { transform: rotate(-110deg); opacity: 0; }
+  to { transform: rotate(0deg); opacity: 1; }
+}
+@keyframes contactCueOrbit {
+  from { transform: rotate(-90deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes contactCueArrow {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 3px; }
+}
+@keyframes contactHeroExit {
+  from { translate: 0 0; opacity: 1; }
+  to { translate: 0 -8px; opacity: .85; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hero .heroArrow::before {
+    content: ""; position: absolute; inset: -1px; border: 1px solid transparent;
+    border-top-color: #d65a20; border-right-color: #d65a20;
+    border-radius: 50%; pointer-events: none;
+    animation: contactCueOutline 850ms cubic-bezier(.22,1,.36,1) 420ms both;
+    transition: border-color 250ms ease;
+  }
+  .hero .arrowDot {
+    transform-origin: center 25px;
+    animation: contactHeroAccent 450ms cubic-bezier(.22,1,.36,1) 520ms both,
+      contactCueOrbit 850ms cubic-bezier(.22,1,.36,1) 420ms both;
+  }
+  .hero .heroArrow svg {
+    animation: contactCueArrow 1100ms ease-in-out 1250ms 2;
+  }
+  .hero .heroArrow:focus-visible::before { animation: none; opacity: 1; }
+  .hero .heroArrow:focus-visible svg { animation: none; translate: none; transform: none; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hero .heroArrow:hover::before { border-color: #d65a20; }
+  .hero .heroArrow:hover svg { animation: none; }
+}
+@supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .hero { view-timeline-name: --contact-hero-exit; }
+    .hero .heroIntro {
+      animation: contactHeroExit linear both;
+      animation-timeline: --contact-hero-exit;
+      animation-range: exit 0% exit 100%;
+    }
+    .hero:focus-within .heroIntro { animation: none; }
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hero .heroArrow::before { animation-duration: 650ms; animation-delay: 300ms; }
+  .hero .arrowDot { animation-delay: 380ms, 300ms; animation-duration: 400ms, 650ms; }
+  .hero .heroArrow svg { animation-iteration-count: 1; animation-delay: 1000ms; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .hero .heroIntro, .hero .arrowDot, .hero .heroArrow svg { animation: none; translate: none; }
+}
