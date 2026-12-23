@@ -339,33 +339,12 @@
 }
 .header[data-scroll-mode="floating"] .inner {
   width: calc(100% - 2rem);
-  max-width: 68rem;
+  max-width: 72rem;
   padding-inline: clamp(1rem, 2.5vw, 2rem);
   background-color: rgb(255 255 255 / 94%);
   border-radius: 999px;
   box-shadow: 0 8px 28px rgb(23 23 23 / 8%), inset 0 0 0 1px rgb(23 23 23 / 7%);
   backdrop-filter: blur(12px);
-}
-@media (min-width: 1025px) {
-  .header[data-scroll-mode] {
-    min-height: 4.5rem;
-  }
-  .header[data-scroll-mode] .inner {
-    transition: width var(--nav-motion), max-width var(--nav-motion),
-      padding var(--nav-motion), min-height var(--nav-motion),
-      border-radius var(--nav-motion), background-color var(--nav-motion),
-      box-shadow var(--nav-motion), backdrop-filter var(--nav-motion);
-  }
-  .header[data-scroll-mode] .wordmark {
-    transition: width var(--nav-motion);
-  }
-  .header[data-scroll-mode="floating"] .inner {
-    min-height: 3.5rem;
-    padding-block: 0.25rem;
-  }
-  .header[data-scroll-mode="floating"] .wordmark {
-    width: 9.5rem;
-  }
 }
 @media (max-width: 1024px) {
   .header[data-scroll-mode="floating"] .inner {
@@ -391,8 +370,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .header[data-scroll-mode],
-  .header[data-scroll-mode] .inner,
-  .header[data-scroll-mode] .wordmark {
+  .header[data-scroll-mode] .inner {
     transition: none;
   }
 }
