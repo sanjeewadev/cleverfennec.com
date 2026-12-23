@@ -14,6 +14,7 @@ import { SeoFeatureMotion } from "./seo-motion";
 import { AiFeatureMotion } from "./ai-motion";
 import { ApproachFeatureMotion } from "./approach-motion";
 import { FaqFeatureMotion } from "./faq-motion";
+import { FinalContactMotion } from "./final-contact-motion";
 
 const description = "From thoughtful websites to search visibility and intelligent automation, we create digital solutions with a clear purpose.";
 
@@ -219,6 +220,7 @@ export default function ServicesPage() {
       </section>
 
       <section className={styles.finalContact} aria-labelledby="services-contact">
+        <FinalContactMotion />
         <div className="container">
           <div className={styles.finalContactTop}><p>06 / Let&apos;s get started</p><Arrow diagonal /></div>
           <div className={styles.finalContactBody}>
