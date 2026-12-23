@@ -1078,3 +1078,91 @@
   .heroBreadcrumb, .heroKicker, .heroIntro h1, .heroIntro h1 span,
   .heroDescription, .heroButton, .heroLabels a { animation: none; }
 }
+
+/* Website design feature / stage 1. Scope shared service classes to this section. */
+@keyframes websiteFeatureType {
+  from { clip-path: inset(100% -5% -18% -5%); translate: 0 14px; }
+  to { clip-path: inset(-18% -5% -18% -5%); translate: 0 0; }
+}
+@keyframes websiteFeatureRise {
+  from { translate: 0 12px; }
+  to { translate: 0 0; }
+}
+@keyframes websiteFeatureRule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .websiteService .websiteCopy { view-timeline-name: --website-copy; }
+    .websiteService .websiteKicker {
+      animation: websiteFeatureRise linear both;
+      animation-timeline: --website-copy;
+      animation-range: entry 0% entry 30%;
+    }
+    .websiteService .websiteCopy h2,
+    .websiteService .websiteCopy h2 span {
+      animation: websiteFeatureType linear both;
+      animation-timeline: --website-copy;
+      animation-range: entry 0% entry 40%;
+    }
+    .websiteService .websiteCopy h2 span { animation-range: entry 8% entry 52%; }
+    .websiteService .websiteDescription {
+      animation: websiteFeatureRise linear both;
+      animation-timeline: --website-copy;
+      animation-range: entry 15% entry 55%;
+    }
+    .websiteService .websiteOfferings {
+      position: relative;
+      border-top-color: transparent;
+      view-timeline-name: --website-offers;
+    }
+    .websiteService .websiteOfferings::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      background: #d2d5d2;
+      transform-origin: left;
+      animation: websiteFeatureRule linear both;
+      animation-timeline: --website-offers;
+      animation-range: entry 0% entry 40%;
+    }
+    .websiteService .websiteOfferings li {
+      animation: websiteFeatureRise linear both;
+      animation-timeline: --website-offers;
+      animation-range: entry 0% entry 45%;
+    }
+    .websiteService .websiteOfferings li:nth-child(2) { animation-range: entry 10% entry 55%; }
+    .websiteService .websiteOfferings li:nth-child(3) { animation-range: entry 20% entry 65%; }
+    .websiteService .websiteOfferings li:nth-child(4) { animation-range: entry 30% entry 75%; }
+    .websiteService .websiteButton,
+    .websiteService .websiteCaption {
+      animation: websiteFeatureRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .websiteService:focus .websiteCopy *,
+    .websiteService:has(:focus-visible) .websiteCopy * { animation: none; }
+    .websiteService:focus .websiteOfferings::before,
+    .websiteService:has(:focus-visible) .websiteOfferings::before { animation: none; }
+  }
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .websiteService .websiteCopy h2,
+    .websiteService .websiteCopy h2 span,
+    .websiteService .websiteKicker,
+    .websiteService .websiteDescription { animation: none; }
+    .websiteService .websiteOfferings li { animation-timeline: view(); animation-range: entry 0% entry 65%; }
+    .websiteService .websiteOfferings li:nth-child(n) { animation-range: entry 0% entry 65%; }
+  }
+}
+.websiteService .websiteButton:focus-visible { outline: 2px solid #171717; outline-offset: 4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .websiteService .websiteOfferings li span { transition: color 220ms ease, transform 260ms cubic-bezier(.22,1,.36,1); }
+  .websiteService .websiteOfferings li:hover span { color: #a84316; transform: translate(2px,-2px); }
+}
+@media (forced-colors: active) {
+  .websiteService .websiteOfferings { border-top-color: CanvasText; }
+  .websiteService .websiteOfferings::before { display: none; }
+  .websiteService .websiteButton:focus-visible { outline-color: Highlight; }
+}
