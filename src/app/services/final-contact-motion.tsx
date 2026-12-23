@@ -20,7 +20,7 @@ export function FinalContactMotion() {
       frame = 0;
       if (artwork.hasAttribute("data-lit")) {
         artwork.removeAttribute("data-lit");
-        for (const name of ["--art-x", "--art-y", "--art-rx", "--art-ry"]) artwork.style.removeProperty(name);
+
       }
       if (magnetic) {
         button.style.removeProperty("--magnet-x");
@@ -38,30 +38,30 @@ export function FinalContactMotion() {
         if (!media.matches || document.hidden) { reset(); return; }
         const rect = artwork.getBoundingClientRect();
         const target = button.getBoundingClientRect();
-        const transform = getComputedStyle(button).transform;
+        const transform = magnetic ? getComputedStyle(button).transform : "none";
         const matrix = transform === "none" ? null : new DOMMatrixReadOnly(transform);
         const inside = rect.width > 0 && rect.height > 0 && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
         if (inside) {
-          const nx = (x - rect.left) / rect.width * 2 - 1;
-          const ny = (y - rect.top) / rect.height * 2 - 1;
+
+
           artwork.style.setProperty("--light-x", `${x - rect.left}px`);
           artwork.style.setProperty("--light-y", `${y - rect.top}px`);
-          artwork.style.setProperty("--art-x", `${nx * 3}px`);
-          artwork.style.setProperty("--art-y", `${ny * 2}px`);
-          artwork.style.setProperty("--art-rx", `${-ny * .5}deg`);
-          artwork.style.setProperty("--art-ry", `${nx * .8}deg`);
+
+
+
+
           if (!artwork.hasAttribute("data-lit")) artwork.setAttribute("data-lit", "true");
         } else if (artwork.hasAttribute("data-lit")) {
           artwork.removeAttribute("data-lit");
-          for (const name of ["--art-x", "--art-y", "--art-rx", "--art-ry"]) artwork.style.removeProperty(name);
+
         }
         const dx = x - (target.left - (matrix?.m41 ?? 0) + target.width / 2);
         const dy = y - (target.top - (matrix?.m42 ?? 0) + target.height / 2);
-        const near = Math.abs(dx) < target.width / 2 + 20 && Math.abs(dy) < target.height / 2 + 20 && !button.matches(":focus-visible");
+        const near = Math.abs(dx) < target.width / 2 + 14 && Math.abs(dy) < target.height / 2 + 14 && !button.matches(":focus-visible");
         if (near) {
           magnetic = true;
-          button.style.setProperty("--magnet-x", `${Math.max(-4, Math.min(4, dx * .08))}px`);
-          button.style.setProperty("--magnet-y", `${Math.max(-3, Math.min(3, dy * .08))}px`);
+          button.style.setProperty("--magnet-x", `${Math.max(-3, Math.min(3, dx * .06))}px`);
+          button.style.setProperty("--magnet-y", `${Math.max(-2, Math.min(2, dy * .06))}px`);
         } else if (magnetic) {
           button.style.removeProperty("--magnet-x");
           button.style.removeProperty("--magnet-y");
