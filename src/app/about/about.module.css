@@ -624,3 +624,31 @@
   .founder .portraitFrame, .founder .portraitImage { animation: none; }
   .founder .portraitImage { scale: none; translate: none; transform: none; transition: none; }
 }
+
+/* Behind the studio / stage 3: natural portrait interaction and portfolio details. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .founder .portraitFrame { isolation: isolate; }
+  .founder .portraitFrame::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse 240px 210px at var(--portrait-light-x,50%) var(--portrait-light-y,50%), rgb(255 244 228 / .12), transparent);
+    opacity: 0; transition: opacity 350ms ease;
+  }
+  .founder .portraitFrame[data-lit="true"]::after { opacity: 1; }
+  .founder .portraitFrame:hover .portraitImage {
+    transform: translate(var(--portrait-x,0px),var(--portrait-y,0px)) scale(1.018);
+    transition: transform 480ms cubic-bezier(.22,1,.36,1);
+  }
+  .founder .portfolioLink strong { text-decoration: none; position: relative; width: fit-content; max-width: 100%; }
+  .founder .portfolioLink strong::after {
+    content: ""; position: absolute; bottom: -.2em; left: 0; right: 0; height: 1px;
+    background: #ff6b24; transform: scaleX(0); transform-origin: left;
+    transition: transform 280ms cubic-bezier(.22,1,.36,1);
+  }
+  .founder .portfolioLink:hover strong::after { transform: scaleX(1); }
+  .founder .portfolioLink svg { transition: transform 280ms cubic-bezier(.22,1,.36,1); }
+  .founder .portfolioLink:hover svg { transform: translate(3px,-3px); }
+  .founder .portraitCaption .founderDot { transition: box-shadow 280ms ease; }
+  .founder .portrait:has(.portraitFrame[data-lit="true"]) .founderDot { box-shadow: 0 0 0 4px rgb(255 107 36 / .12); }
+}
+.founder .portfolioLink:focus-visible { outline: 2px solid #171717; outline-offset: 5px; }
+@media (forced-colors: active) { .founder .portfolioLink:focus-visible { outline-color: Highlight; } }
