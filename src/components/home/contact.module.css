@@ -79,12 +79,76 @@
   .intro h2 { font-size: clamp(2rem, 8.5vw, 2.6rem); }
   .footer { font-size: .65rem; }
 }
-@keyframes reveal { from { opacity: .5; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-@supports (animation-timeline: view()) {
+/* Cinematic closing canvas. Keep the original orange as the static fallback. */
+.section { position: relative; isolation: isolate; }
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
   @media (prefers-reduced-motion: no-preference) {
-    .intro h2 { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    .section { view-timeline-name: --contact-canvas; }
+    .section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: #e9e4dc;
+      animation: contact-canvas-reveal linear both;
+      animation-timeline: --contact-canvas;
+      animation-range: entry 0% entry 55%;
+    }
+    .label { animation: contact-rise linear both; animation-timeline: --contact-canvas; animation-range: entry 0% entry 40%; }
+    .intro { view-timeline-name: --contact-intro; }
+    .intro h2, .intro h2 span {
+      animation: contact-type linear both;
+      animation-timeline: --contact-intro;
+      animation-range: entry 0% entry 55%;
+    }
+    .intro h2 span { animation-range: entry 12% entry 70%; }
+    .intro p, .button, .email {
+      animation: contact-rise linear both;
+      animation-timeline: --contact-intro;
+      animation-range: entry 25% entry 75%;
+    }
+    .button { animation-range: entry 35% entry 85%; }
+    .email { animation-range: entry 45% entry 90%; }
+    .footer { position: relative; border-top-color: transparent; }
+    .footer::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      background: rgb(23 23 23 / 30%);
+      transform-origin: left;
+      animation: contact-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    .section:focus-visible .intro h2,
+    .section:focus-visible .intro h2 span,
+    .section:has(:focus-visible) .intro h2,
+    .section:has(:focus-visible) .intro h2 span,
+    .section:has(:focus-visible) .button,
+    .section:has(:focus-visible) .email { animation: none; }
+  }
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .section::before { animation-range: entry 0% entry 35%; }
+    .intro h2, .intro h2 span, .intro p, .button, .email { animation: none; }
   }
 }
+@keyframes contact-canvas-reveal {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(0 0 100% 0); }
+}
+@keyframes contact-type {
+  from { clip-path: inset(100% -4% -15% -4%); translate: 0 12px; }
+  to { clip-path: inset(-15% -4% -15% -4%); translate: 0 0; }
+}
+@keyframes contact-rise { from { translate: 0 12px; } to { translate: 0 0; } }
+@keyframes contact-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) {
+  .button, .button svg { transition: none; }
   .button:hover svg { transform: none; }
+}
+@media (forced-colors: active) {
+  .section::before, .footer::before { display: none; }
+  .footer { border-top-color: CanvasText; }
 }
