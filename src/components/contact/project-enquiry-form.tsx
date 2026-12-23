@@ -38,20 +38,20 @@ export function ProjectEnquiryForm({ email, contactHref, fallbackHref }: {
       button.style.removeProperty("--prepare-y");
     };
     const move = (event: PointerEvent) => {
-      if (!media.matches || event.pointerType !== "mouse" || button.matches(":disabled, :focus-visible")) { reset(); return; }
+      if (!media.matches || event.pointerType !== "mouse" || button.matches(":disabled, :focus-visible, :active")) { reset(); return; }
       x = event.clientX; y = event.clientY;
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        if (!media.matches || document.hidden || button.matches(":disabled, :focus-visible")) { reset(); return; }
+        if (!media.matches || document.hidden || button.matches(":disabled, :focus-visible, :active")) { reset(); return; }
         const rect = button.getBoundingClientRect();
         const transform = getComputedStyle(button).transform;
         const matrix = transform === "none" ? null : new DOMMatrixReadOnly(transform);
         const left = rect.left - (matrix?.m41 ?? 0);
         const top = rect.top - (matrix?.m42 ?? 0);
         if (!rect.width || !rect.height || x < left || x > left + rect.width || y < top || y > top + rect.height) { reset(); return; }
-        button.style.setProperty("--prepare-x", `${((x - left) / rect.width - .5) * 5}px`);
-        button.style.setProperty("--prepare-y", `${((y - top) / rect.height - .5) * 3}px`);
+        button.style.setProperty("--prepare-x", `${((x - left) / rect.width - .5) * 3}px`);
+        button.style.setProperty("--prepare-y", `${((y - top) / rect.height - .5) * 2}px`);
       });
     };
     button.addEventListener("pointermove", move);
