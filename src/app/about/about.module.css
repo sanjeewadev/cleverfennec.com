@@ -579,3 +579,48 @@
   .founder .founderMeta, .founder .portraitCaption { border-color: CanvasText; }
   .founder .portraitCaption .founderDot { background: CanvasText; }
 }
+
+/* Behind the studio / stage 2: cinematic portrait aperture and natural depth. */
+@keyframes aboutPortraitAperture {
+  from { clip-path: inset(9% 12% 9% 12%); }
+  to { clip-path: inset(0); }
+}
+@keyframes aboutPortraitSettle {
+  from { scale: 1.085; }
+  to { scale: 1.045; }
+}
+@keyframes aboutPortraitDepth {
+  from { translate: 0 1.5%; }
+  to { translate: 0 -1.5%; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .founder .portraitFrame {
+      view-timeline-name: --about-portrait;
+      animation: aboutPortraitAperture linear both;
+      animation-timeline: --about-portrait;
+      animation-range: entry 0% entry 65%;
+    }
+    .founder .portraitImage {
+      animation: aboutPortraitSettle linear both;
+      animation-timeline: --about-portrait;
+      animation-range: entry 0% entry 65%;
+      transform-origin: 50% 44%;
+    }
+  }
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .founder .portraitImage {
+      animation: aboutPortraitSettle linear both, aboutPortraitDepth linear both;
+      animation-timeline: --about-portrait, --about-portrait;
+      animation-range: entry 0% entry 65%, cover 0% cover 100%;
+    }
+  }
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .founder .portraitFrame, .founder .portraitImage { animation-range: entry 0% entry 45%; }
+  }
+}
+.founder:has(:focus-visible) .portraitFrame, .founder:has(:focus-visible) .portraitImage { animation: none; }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .founder .portraitFrame, .founder .portraitImage { animation: none; }
+  .founder .portraitImage { scale: none; translate: none; transform: none; transition: none; }
+}
