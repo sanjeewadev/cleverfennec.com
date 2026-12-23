@@ -38,11 +38,12 @@ export function SelectedWork() {
         frame = 0;
         if (!active) return;
         const rect = active.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
+        if (!media.matches || rect.width < 72 || rect.height < 72) { reset(); return; }
         const px = x - rect.left;
         const py = y - rect.top;
-        active.style.setProperty("--cursor-x", `${Math.max(36, Math.min(rect.width - 36, px))}px`);
-        active.style.setProperty("--cursor-y", `${Math.max(36, Math.min(rect.height - 36, py))}px`);
+        if (px < 0 || py < 0 || px > rect.width || py > rect.height) { reset(); return; }
+        active.style.setProperty("--cursor-x", `${Math.max(38, Math.min(rect.width - 38, px))}px`);
+        active.style.setProperty("--cursor-y", `${Math.max(38, Math.min(rect.height - 38, py))}px`);
         active.style.setProperty("--depth-x", `${(Math.max(0, Math.min(1, px / rect.width)) * 2 - 1) * 7}px`);
         active.style.setProperty("--depth-y", `${(Math.max(0, Math.min(1, py / rect.height)) * 2 - 1) * 6}px`);
         active.setAttribute("data-pointer", "true");
@@ -55,6 +56,8 @@ export function SelectedWork() {
     }
     media.addEventListener("change", reset);
     window.addEventListener("blur", reset);
+    window.addEventListener("resize", reset);
+    document.addEventListener("visibilitychange", reset);
     window.addEventListener("scroll", reset, { passive: true });
     return () => {
       reset();
@@ -65,6 +68,8 @@ export function SelectedWork() {
       }
       media.removeEventListener("change", reset);
       window.removeEventListener("blur", reset);
+      window.removeEventListener("resize", reset);
+      document.removeEventListener("visibilitychange", reset);
       window.removeEventListener("scroll", reset);
     };
   }, []);
