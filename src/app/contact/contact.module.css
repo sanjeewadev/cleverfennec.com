@@ -488,3 +488,78 @@
   .next .steps, .next .steps li { border-color: CanvasText; }
   .next .nextLabel .dot { background: CanvasText; }
 }
+
+/* What happens next / stage 2: illustrated journey and progressive rules. */
+@keyframes contactStepDraw {
+  from { stroke-dashoffset: 340; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes contactStepMeetLeft {
+  from { translate: -9px 0; opacity: .5; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes contactStepMeetRight {
+  from { translate: 9px 0; opacity: .5; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes contactStepActivate {
+  from { opacity: 0; scale: .55; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes contactStepRule {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+@keyframes contactStepVerticalRule {
+  from { scale: 1 0; }
+  to { scale: 1 1; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .next .steps { position: relative; view-timeline-name: --contact-steps; }
+    .next .steps::before, .next .steps::after {
+      content: ""; position: absolute; left: 0; right: 0; height: 1px;
+      background: #ff6b24; opacity: .55; pointer-events: none; transform-origin: left;
+      animation: contactStepRule linear both;
+      animation-timeline: --contact-steps; animation-range: entry 0% entry 85%;
+    }
+    .next .steps::before { top: -1px; }
+    .next .steps::after { bottom: -1px; }
+    .next .steps li { position: relative; view-timeline-name: --contact-step; }
+    .next .steps li + li::before {
+      content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 1px;
+      background: #ff6b24; opacity: .4; pointer-events: none; transform-origin: top;
+      animation: contactStepVerticalRule linear both;
+      animation-timeline: --contact-step; animation-range: entry 10% entry 70%;
+    }
+    .next .steps li:is(:first-child,:last-child) .stepIllustration path {
+      stroke-dasharray: 340; animation: contactStepDraw linear both;
+      animation-timeline: --contact-step; animation-range: entry 5% entry 60%;
+    }
+    .next .steps li:first-child .stepIllustration path:nth-of-type(2) { animation-range: entry 20% entry 65%; }
+    .next .steps li:nth-child(2) .stepIllustration circle:first-of-type {
+      animation: contactStepMeetLeft linear both;
+      animation-timeline: --contact-step; animation-range: entry 10% entry 65%;
+    }
+    .next .steps li:nth-child(2) .stepIllustration circle:nth-of-type(2) {
+      animation: contactStepMeetRight linear both;
+      animation-timeline: --contact-step; animation-range: entry 10% entry 65%;
+    }
+    .next .steps .stepAccent {
+      transform-box: fill-box; transform-origin: center;
+      animation: contactStepActivate linear both;
+      animation-timeline: --contact-step; animation-range: entry 35% entry 75%;
+    }
+    .next .steps li:nth-child(2) .stepAccent { animation-range: entry 45% entry 80%; }
+    .next .steps li:last-child .stepAccent { animation-range: entry 40% entry 85%; }
+    .next .steps h3 { animation: contactNextType linear both; animation-timeline: --contact-step; animation-range: entry 15% entry 65%; }
+  }
+  @media (max-width: 700px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .next .steps li + li::before {
+      left: 0; right: 0; top: -1px; bottom: auto; width: auto; height: 1px;
+      transform-origin: left; animation-name: contactStepRule;
+    }
+    .next .steps .stepAccent, .next .steps li:nth-child(n) .stepAccent { animation-range: entry 20% entry 55%; }
+    .next .steps h3 { animation-range: entry 10% entry 45%; }
+  }
+}
