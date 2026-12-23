@@ -825,3 +825,39 @@
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .beliefs .beliefIllustration > * { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; }
 }
+
+/* What we believe / stage 3: localized light and geometric micro-interactions. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .beliefs .beliefsGrid li { position: relative; isolation: isolate; }
+  .beliefs .beliefsGrid li::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 230px 190px at var(--belief-x,50%) var(--belief-y,50%), rgb(255 188 140 / .09), transparent);
+    opacity: 0; transition: opacity 320ms ease;
+  }
+  .beliefs .beliefsGrid li[data-lit="true"]::before { opacity: 1; }
+  .beliefs .beliefIllustration {
+    transform: perspective(700px) rotateY(var(--belief-tilt,0deg));
+    transition: transform 380ms cubic-bezier(.22,1,.36,1), color 300ms ease;
+  }
+  .beliefs .beliefsGrid li[data-lit="true"] .beliefIllustration {
+    transform: perspective(700px) translateY(-3px) rotateY(var(--belief-tilt,0deg));
+    color: #dedbd5;
+  }
+  .beliefs .beliefsGrid h3 { transform: translateX(0); transition: transform 300ms cubic-bezier(.22,1,.36,1); }
+  .beliefs .beliefsGrid li[data-lit="true"] h3 { transform: translateX(3px); }
+  .beliefs .beliefsGrid li .beliefAccent { transition: transform 350ms cubic-bezier(.22,1,.36,1); }
+  .beliefs .beliefsGrid li[data-lit="true"] .beliefAccent { transform: scale(1.12); }
+  .beliefs .beliefsGrid li:nth-child(1) .beliefIllustration > circle:not(.beliefAccent),
+  .beliefs .beliefsGrid li:nth-child(2) .beliefIllustration > rect:not(.beliefAccent) {
+    transform-box: fill-box; transform-origin: center; transition: transform 380ms cubic-bezier(.22,1,.36,1);
+  }
+  .beliefs .beliefsGrid li:nth-child(1)[data-lit="true"] .beliefIllustration > circle:nth-child(1) { transform: scale(1.045); }
+  .beliefs .beliefsGrid li:nth-child(1)[data-lit="true"] .beliefIllustration > circle:nth-child(2) { transform: scale(1.025); }
+  .beliefs .beliefsGrid li:nth-child(2)[data-lit="true"] .beliefIllustration > rect:nth-child(1) { transform: translate(-1.5px,-1.5px); }
+  .beliefs .beliefsGrid li:nth-child(2)[data-lit="true"] .beliefIllustration > rect:nth-child(2) { transform: translate(1.5px,1.5px); }
+  .beliefs .beliefsGrid li:nth-child(3) .beliefIllustration > path:nth-child(2) { transition: stroke 300ms ease; }
+  .beliefs .beliefsGrid li:nth-child(3)[data-lit="true"] .beliefIllustration > path:nth-child(2) { stroke: #ff985d; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .beliefs .beliefsGrid li:hover .beliefAccent { transform: none; }
+}
