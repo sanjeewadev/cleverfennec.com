@@ -11,6 +11,7 @@ import styles from "./services.module.css";
 import { ServicesHeroMotion } from "./hero-motion";
 import { WebsiteFeatureMotion } from "./website-motion";
 import { SeoFeatureMotion } from "./seo-motion";
+import { AiFeatureMotion } from "./ai-motion";
 
 const description = "From thoughtful websites to search visibility and intelligent automation, we create digital solutions with a clear purpose.";
 
@@ -132,6 +133,7 @@ export default function ServicesPage() {
       </section>
 
       <section id="ai-automation" tabIndex={-1} className={styles.aiSection} aria-labelledby="ai-heading">
+        <AiFeatureMotion />
         <div className={`container ${styles.aiLayout}`}>
           <div className={styles.websiteCopy}>
             <p className={styles.websiteKicker}><span className={styles.aiDot} aria-hidden="true"/>03 / AI &amp; Business Automation</p>
