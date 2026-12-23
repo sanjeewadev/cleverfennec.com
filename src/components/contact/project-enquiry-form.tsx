@@ -18,12 +18,66 @@ export function ProjectEnquiryForm({ email, contactHref, fallbackHref }: {
   const ready = useSyncExternalStore(subscribe, getClientSnapshot, getServerSnapshot);
   const [draft, setDraft] = useState<EnquiryDraft | null>(null);
   const [copyStatus, setCopyStatus] = useState("");
+  const prepareButton = useRef<HTMLButtonElement>(null);
   const previewHeading = useRef<HTMLHeadingElement>(null);
   const previewText = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     if (draft) previewHeading.current?.focus();
   }, [draft]);
+
+  useEffect(() => {
+    const button = prepareButton.current;
+    if (!button) return;
+    const media = window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
+    let frame = 0, x = 0, y = 0;
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      button.style.removeProperty("--prepare-x");
+      button.style.removeProperty("--prepare-y");
+    };
+    const move = (event: PointerEvent) => {
+      if (!media.matches || event.pointerType !== "mouse" || button.matches(":disabled, :focus-visible")) { reset(); return; }
+      x = event.clientX; y = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (!media.matches || document.hidden || button.matches(":disabled, :focus-visible")) { reset(); return; }
+        const rect = button.getBoundingClientRect();
+        const transform = getComputedStyle(button).transform;
+        const matrix = transform === "none" ? null : new DOMMatrixReadOnly(transform);
+        const left = rect.left - (matrix?.m41 ?? 0);
+        const top = rect.top - (matrix?.m42 ?? 0);
+        if (!rect.width || !rect.height || x < left || x > left + rect.width || y < top || y > top + rect.height) { reset(); return; }
+        button.style.setProperty("--prepare-x", `${((x - left) / rect.width - .5) * 5}px`);
+        button.style.setProperty("--prepare-y", `${((y - top) / rect.height - .5) * 3}px`);
+      });
+    };
+    button.addEventListener("pointermove", move);
+    button.addEventListener("pointerleave", reset);
+    button.addEventListener("pointercancel", reset);
+    button.addEventListener("pointerdown", reset);
+    button.addEventListener("focus", reset);
+    media.addEventListener("change", reset);
+    window.addEventListener("scroll", reset, { passive: true });
+    window.addEventListener("resize", reset);
+    window.addEventListener("blur", reset);
+    document.addEventListener("visibilitychange", reset);
+    return () => {
+      reset();
+      button.removeEventListener("pointermove", move);
+      button.removeEventListener("pointerleave", reset);
+      button.removeEventListener("pointercancel", reset);
+      button.removeEventListener("pointerdown", reset);
+      button.removeEventListener("focus", reset);
+      media.removeEventListener("change", reset);
+      window.removeEventListener("scroll", reset);
+      window.removeEventListener("resize", reset);
+      window.removeEventListener("blur", reset);
+      document.removeEventListener("visibilitychange", reset);
+    };
+  }, []);
 
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -110,7 +164,7 @@ export function ProjectEnquiryForm({ email, contactHref, fallbackHref }: {
             <p id="enquiry-message-note" className={styles.hint}>15–1,000 characters. Please do not include passwords, payment details or confidential information.</p>
           </div>
           <div className={styles.prepare}>
-            <button className={styles.primary} type="submit"><span className={styles.buttonArrow} aria-hidden="true"><Arrow diagonal /></span>Prepare email draft</button>
+            <button ref={prepareButton} className={styles.primary} type="submit"><span className={styles.buttonArrow} aria-hidden="true"><Arrow diagonal /></span>Prepare email draft</button>
             <p id="enquiry-note" className={styles.hint}>This prepares an email draft on your device. Nothing is submitted, sent or stored by the website. You review and send it using your email app.</p>
           </div>
         </fieldset>
