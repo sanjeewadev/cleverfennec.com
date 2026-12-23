@@ -566,7 +566,42 @@
 @media (hover: hover) { .heroButton:hover span { transform: translateY(2px); } .heroButton:hover { background: #383838; } }
 @media (max-width: 600px) { .heroArtwork { aspect-ratio: 1.9 / 1; } .heroArtwork svg { width: 100%; } .heroIntro h1 { font-size: clamp(2rem, 7.5vw, 3rem); } }
 @keyframes serviceHeroReveal { from { opacity: .5; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@media (prefers-reduced-motion: no-preference) { .heroIntro { animation: serviceHeroReveal 550ms ease both; } .heroForms { animation: serviceHeroReveal 850ms ease both; } }
+/* Services hero: architectural, staggered entrance without layout shifts. */
+@keyframes servicesHeroType {
+  from { clip-path: inset(100% -5% -18% -5%); translate: 0 18px; }
+  to { clip-path: inset(-18% -5% -18% -5%); translate: 0 0; }
+}
+@keyframes servicesHeroDetail {
+  from { opacity: 0; translate: 0 9px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero { --hero-ease: cubic-bezier(.22,1,.36,1); }
+  .heroBreadcrumb { animation: servicesHeroDetail 420ms var(--hero-ease) both; }
+  .heroKicker { animation: servicesHeroDetail 500ms var(--hero-ease) 70ms both; }
+  .heroIntro h1 { animation: servicesHeroType 760ms var(--hero-ease) 110ms both; }
+  .heroIntro h1 span { animation: servicesHeroType 760ms var(--hero-ease) 230ms both; }
+  .heroDescription { animation: servicesHeroDetail 600ms var(--hero-ease) 340ms both; }
+  .heroButton { animation: servicesHeroDetail 560ms var(--hero-ease) 430ms both; }
+  .heroLabels a { animation: servicesHeroDetail 480ms var(--hero-ease) 480ms both; }
+  .heroLabels a:nth-child(2) { animation-delay: 550ms; }
+  .heroLabels a:nth-child(3) { animation-delay: 620ms; }
+  .hero:focus-within .heroBreadcrumb,
+  .hero:focus-within .heroKicker,
+  .hero:focus-within .heroIntro h1,
+  .hero:focus-within .heroIntro h1 span,
+  .hero:focus-within .heroDescription,
+  .hero:focus-within .heroButton,
+  .hero:focus-within .heroLabels a { animation: none; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .heroIntro h1, .heroIntro h1 span { animation-duration: 480ms; }
+  .heroIntro h1 span { animation-delay: 160ms; }
+  .heroDescription, .heroButton, .heroLabels a { animation-delay: 220ms; animation-duration: 400ms; }
+  .heroLabels a:nth-child(2), .heroLabels a:nth-child(3) { animation-delay: 220ms; }
+}
+.hero a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.heroButton:focus-visible { outline-color: #171717; }
 @media (prefers-reduced-motion: reduce) { .heroButton:hover span { transform: none; } }
 
 
