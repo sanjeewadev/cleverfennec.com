@@ -435,3 +435,56 @@
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .enquiry .directEmail, .enquiry .directEmail svg { transition: none; transform: none; }
 }
+
+/* What happens next / stage 1: cinematic editorial entrance. */
+@keyframes contactNextSurface {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes contactNextType {
+  from { clip-path: inset(100% -5% -15% -5%); translate: 0 10px; }
+  to { clip-path: inset(-15% -5% -15% -5%); translate: 0 0; }
+}
+@keyframes contactNextRise {
+  from { opacity: .65; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .next { position: relative; isolation: isolate; view-timeline-name: --contact-next; }
+    .next::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: linear-gradient(155deg,#302925,#171717 75%);
+      animation: contactNextSurface linear both;
+      animation-timeline: --contact-next; animation-range: entry 0% entry 70%;
+    }
+    .next .nextLabel > p, .next .nextIntro h2 {
+      animation: contactNextType linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 55%;
+    }
+    .next .nextLabel .dot {
+      animation: contactHeroAccent linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 50%;
+    }
+    .next .nextIntro > p, .next .nextFoot > span {
+      animation: contactNextRise linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 55%;
+    }
+    .next .steps li {
+      animation: contactNextRise linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 50%;
+    }
+    .next .steps li:nth-child(2) { animation-range: entry 5% entry 60%; }
+    .next .steps li:nth-child(3) { animation-range: entry 10% entry 70%; }
+    .next .nextFoot > span:last-child { animation-range: entry 5% entry 65%; }
+  }
+  @media (max-width: 700px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .next .steps li:nth-child(n), .next .nextIntro h2, .next .nextIntro > p {
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .next .steps, .next .steps li { border-color: CanvasText; }
+  .next .nextLabel .dot { background: CanvasText; }
+}
