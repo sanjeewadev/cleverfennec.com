@@ -425,9 +425,9 @@
 @supports (animation-timeline: view()) and (animation-range: cover 0% cover 100%) {
   @media (min-width: 901px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     .aboutHero .aboutStage { view-timeline-name: --about-sculpture-stage; }
-    .aboutHero .aboutStoneForm { --form-scroll-start: 3px; --form-scroll-end: -7px; animation: aboutFormSettle 850ms cubic-bezier(.22,1,.36,1) 320ms both, aboutFormScroll linear both; }
-    .aboutHero .aboutOrangeForm { --form-scroll-start: 5px; --form-scroll-end: -13px; animation: aboutFormSettle 950ms cubic-bezier(.22,1,.36,1) 410ms both, aboutFormScroll linear both; }
-    .aboutHero .aboutDarkForm { --form-scroll-start: 2px; --form-scroll-end: -4px; animation: aboutFormSettle 850ms cubic-bezier(.22,1,.36,1) 500ms both, aboutFormScroll linear both; }
+    .aboutHero .aboutStoneForm { --form-scroll-start: 3px; --form-scroll-end: -5px; animation: aboutFormSettle 850ms cubic-bezier(.22,1,.36,1) 320ms both, aboutFormScroll linear both; }
+    .aboutHero .aboutOrangeForm { --form-scroll-start: 5px; --form-scroll-end: -8px; animation: aboutFormSettle 950ms cubic-bezier(.22,1,.36,1) 410ms both, aboutFormScroll linear both; }
+    .aboutHero .aboutDarkForm { --form-scroll-start: 2px; --form-scroll-end: -3px; animation: aboutFormSettle 850ms cubic-bezier(.22,1,.36,1) 500ms both, aboutFormScroll linear both; }
     .aboutHero .aboutShadow { animation: aboutShadowSettle 850ms cubic-bezier(.22,1,.36,1) 280ms both, aboutShadowScroll linear both; }
     .aboutHero .aboutStoneForm, .aboutHero .aboutOrangeForm, .aboutHero .aboutDarkForm, .aboutHero .aboutShadow {
       animation-timeline: auto, --about-sculpture-stage;
@@ -451,7 +451,7 @@
   .aboutHero .aboutStage { isolation: isolate; }
   .aboutHero .aboutStage::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse 340px 240px at var(--about-light-x,50%) var(--about-light-y,50%), rgb(255 255 255 / .42), transparent);
+    background: radial-gradient(ellipse 340px 240px at var(--about-light-x,50%) var(--about-light-y,50%), rgb(255 255 255 / .28), transparent);
     opacity: 0; transition: opacity 320ms ease;
   }
   .aboutHero .aboutStage[data-lit="true"]::before { opacity: 1; }
@@ -467,16 +467,35 @@
   .aboutHero .aboutOrangeForm { rotate: calc(var(--about-ry,0deg) * .85); }
   .aboutHero .aboutDarkForm { rotate: calc(var(--about-ry,0deg) * -.35); }
   .aboutHero .aboutStageDot { transition: box-shadow 300ms ease; }
-  .aboutHero .aboutStage[data-lit="true"] .aboutStageDot { box-shadow: 0 0 0 4px rgb(255 107 36 / .12); }
+  .aboutHero .aboutStage[data-lit="true"] .aboutStageDot { box-shadow: 0 0 0 4px rgb(255 107 36 / .08); }
   .aboutHero .aboutHeroButton {
     transform: translate(var(--about-magnet-x,0px),var(--about-magnet-y,0px));
     transition: transform 280ms cubic-bezier(.22,1,.36,1), background-color 220ms ease;
   }
   .aboutHero .aboutHeroButton span { transition: transform 280ms cubic-bezier(.22,1,.36,1); }
-  .aboutHero .aboutHeroButton:hover span { transform: translateY(3px); }
+  .aboutHero .aboutHeroButton:hover span { transform: translateY(2px); }
   .aboutHero .aboutHeroButton:focus-visible { transform: none; }
 }
 .aboutHero .aboutHeroButton:focus-visible, .aboutHero .aboutBreadcrumb a:focus-visible { outline: 2px solid #171717; outline-offset: 4px; }
 @media (forced-colors: active) {
   .aboutHero .aboutHeroButton:focus-visible, .aboutHero .aboutBreadcrumb a:focus-visible { outline-color: Highlight; }
+}
+
+/* About hero / stage 4: responsive and accessible final motion defaults. */
+@media (max-width: 400px) {
+  .aboutHero .aboutHeroIntro h1 { font-size: clamp(1.8rem, 8vw, 2.25rem); }
+  .aboutHero .aboutHeroFoot { font-size: .65rem; }
+  .aboutHero .aboutStage { padding: .75rem; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .aboutHero .aboutBreadcrumb, .aboutHero .aboutKicker, .aboutHero .aboutHeroIntro h1,
+  .aboutHero .aboutHeroIntro h1 span, .aboutHero .aboutDescription, .aboutHero .aboutHeroButton,
+  .aboutHero .aboutStageDot, .aboutHero .aboutHeroFoot > span { animation: none; transition: none; }
+  .aboutHero .aboutSculpture, .aboutHero .aboutStoneForm, .aboutHero .aboutOrangeForm,
+  .aboutHero .aboutDarkForm, .aboutHero .aboutShadow { transform: none; translate: none; rotate: none; scale: none; transition: none; }
+  .aboutHero .aboutHeroButton:hover span { transform: none; }
+}
+@media (forced-colors: active) {
+  .aboutHero .aboutStage { border: 1px solid CanvasText; }
+  .aboutHero .aboutStageDot { background: CanvasText; }
 }
