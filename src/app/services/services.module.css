@@ -2119,3 +2119,95 @@
   .faqFeature .faqToggle::before, .faqFeature .faqToggle::after { background: CanvasText; }
   .faqFeature .faqAccordion details[open] .faqToggle { background: Canvas; color: CanvasText; }
 }
+
+/* Final Services CTA / stage 1: cinematic canvas and editorial entrance. */
+@keyframes servicesContactCanvas {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 100% 0); }
+}
+@keyframes servicesContactType {
+  from { clip-path: inset(100% -5% -18% -5%); translate: 0 14px; }
+  to { clip-path: inset(-18% -5% -18% -5%); translate: 0 0; }
+}
+@keyframes servicesContactRise {
+  from { translate: 0 10px; }
+  to { translate: 0 0; }
+}
+@keyframes servicesContactRule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .finalContact {
+      position: relative;
+      isolation: isolate;
+      view-timeline-name: --services-contact;
+    }
+    .finalContact::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: #f8f9f9;
+      animation: servicesContactCanvas linear both;
+      animation-timeline: --services-contact;
+      animation-range: entry 0% entry 45%;
+    }
+    .finalContact .finalContactTop, .finalContact .finalContactFoot {
+      position: relative;
+      border-color: transparent;
+      animation: servicesContactRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .finalContact .finalContactTop { view-timeline-name: --services-contact-top; }
+    .finalContact .finalContactFoot { view-timeline-name: --services-contact-foot; }
+    .finalContact .finalContactTop::after, .finalContact .finalContactFoot::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgb(23 23 23 / 35%);
+      transform-origin: left;
+      animation: servicesContactRule linear both;
+      animation-range: entry 0% entry 80%;
+      pointer-events: none;
+    }
+    .finalContact .finalContactTop::after { bottom: -1px; animation-timeline: --services-contact-top; }
+    .finalContact .finalContactFoot::before { top: -1px; animation-timeline: --services-contact-foot; }
+    .finalContact .finalContactBody { view-timeline-name: --services-contact-body; }
+    .finalContact .finalContactBody h2, .finalContact .finalContactBody h2 span {
+      animation: servicesContactType linear both;
+      animation-timeline: --services-contact-body;
+      animation-range: entry 0% entry 45%;
+    }
+    .finalContact .finalContactBody h2 span { animation-range: entry 10% entry 55%; }
+    .finalContact .finalContactCopy > p, .finalContact .finalContactButton, .finalContact .finalContactEmail {
+      animation: servicesContactRise linear both;
+      animation-timeline: --services-contact-body;
+      animation-range: entry 15% entry 60%;
+    }
+    .finalContact .finalContactButton { animation-range: entry 25% entry 70%; }
+    .finalContact .finalContactEmail { animation-range: entry 35% entry 80%; }
+    .finalContact:has(:focus-visible) *, .finalContact:has(:focus-visible)::before,
+    .finalContact:has(:focus-visible) .finalContactTop::after,
+    .finalContact:has(:focus-visible) .finalContactFoot::before { animation: none; }
+    .finalContact:has(:focus-visible)::before { display: none; }
+  }
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .finalContact::before { animation-range: entry 0% entry 20%; }
+    .finalContact .finalContactBody h2, .finalContact .finalContactBody h2 span,
+    .finalContact .finalContactCopy > p, .finalContact .finalContactButton, .finalContact .finalContactEmail {
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .finalContact .finalContactBody h2 { animation: none; }
+  .finalContact .finalContactTop, .finalContact .finalContactFoot { border-color: CanvasText; }
+  .finalContact a:focus-visible { outline-color: Highlight; }
+}
