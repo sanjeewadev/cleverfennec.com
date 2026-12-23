@@ -1940,3 +1940,90 @@
   .approachFeature .approachTop, .approachFeature .approachFoot,
   .approachFeature .approachStages li { border-color: CanvasText; }
 }
+
+/* Services FAQ / stage 1: editorial entrance, preserving native details behavior. */
+@keyframes servicesFaqType {
+  from { clip-path: inset(100% -5% -18% -5%); translate: 0 10px; }
+  to { clip-path: inset(-18% -5% -18% -5%); translate: 0 0; }
+}
+@keyframes servicesFaqRise {
+  from { translate: 0 8px; }
+  to { translate: 0 0; }
+}
+@keyframes servicesFaqRule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .faqFeature .approachTop {
+      position: relative;
+      border-bottom-color: transparent;
+      view-timeline-name: --services-faq-top;
+    }
+    .faqFeature .approachTop > * {
+      animation: servicesFaqRise linear both;
+      animation-timeline: --services-faq-top;
+      animation-range: entry 0% entry 55%;
+    }
+    .faqFeature .approachTop::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 1px;
+      background: #d2d5d2;
+      transform-origin: left;
+      animation: servicesFaqRule linear both;
+      animation-timeline: --services-faq-top;
+      animation-range: entry 0% entry 85%;
+      pointer-events: none;
+    }
+    .faqFeature .faqFeatureIntro { view-timeline-name: --services-faq-intro; }
+    .faqFeature .faqFeatureIntro h2, .faqFeature .faqFeatureIntro h2 span {
+      animation: servicesFaqType linear both;
+      animation-timeline: --services-faq-intro;
+      animation-range: entry 0% entry 45%;
+    }
+    .faqFeature .faqFeatureIntro h2 span { animation-range: entry 10% entry 55%; }
+    .faqFeature .faqFeatureIntro > p, .faqFeature .faqContact {
+      animation: servicesFaqRise linear both;
+      animation-timeline: --services-faq-intro;
+      animation-range: entry 15% entry 60%;
+    }
+    .faqFeature .faqContact { animation-range: entry 25% entry 70%; }
+    .faqFeature .faqAccordion details {
+      position: relative;
+      view-timeline-name: --services-faq-row;
+    }
+    .faqFeature .faqAccordion summary > span {
+      animation: servicesFaqRise linear both;
+      animation-timeline: --services-faq-row;
+      animation-range: entry 0% entry 40%;
+    }
+    .faqFeature .faqAccordion summary > span:nth-child(2) { animation-range: entry 5% entry 45%; }
+    .faqFeature .faqAccordion summary > span:nth-child(3) { animation-range: entry 10% entry 50%; }
+    .faqFeature .faqAccordion details::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 1px;
+      background: #a9ada9;
+      transform-origin: left;
+      animation: servicesFaqRule linear both;
+      animation-timeline: --services-faq-row;
+      animation-range: entry 15% entry 65%;
+      pointer-events: none;
+    }
+    .faqFeature:has(:focus-visible) * { animation: none; }
+    .faqFeature:has(:focus-visible) .approachTop::after,
+    .faqFeature:has(:focus-visible) .faqAccordion details::after { animation: none; }
+  }
+  @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+    .faqFeature .faqFeatureIntro h2, .faqFeature .faqFeatureIntro h2 span,
+    .faqFeature .faqFeatureIntro > p, .faqFeature .faqContact { animation: none; }
+  }
+}
+@media (forced-colors: active) {
+  .faqFeature .approachTop, .faqFeature .faqAccordion,
+  .faqFeature .faqAccordion details { border-color: CanvasText; }
+}
