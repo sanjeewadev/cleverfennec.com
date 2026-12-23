@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/ui/arrow";
@@ -6,8 +9,67 @@ import { projectPath, routes } from "@/lib/site";
 import styles from "./selected-work.module.css";
 
 export function SelectedWork() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const media = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const previews = Array.from(section.querySelectorAll<HTMLElement>(`.${styles.preview}`));
+    let active: HTMLElement | null = null;
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (!active) return;
+      active.removeAttribute("data-pointer");
+      for (const key of ["--cursor-x", "--cursor-y", "--depth-x", "--depth-y"]) active.style.removeProperty(key);
+      active = null;
+    };
+    const move = (event: PointerEvent) => {
+      if (!media.matches || event.pointerType !== "mouse") return;
+      const preview = event.currentTarget as HTMLElement;
+      if (active !== preview) { reset(); active = preview; }
+      x = event.clientX;
+      y = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (!active) return;
+        const rect = active.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = x - rect.left;
+        const py = y - rect.top;
+        active.style.setProperty("--cursor-x", `${Math.max(36, Math.min(rect.width - 36, px))}px`);
+        active.style.setProperty("--cursor-y", `${Math.max(36, Math.min(rect.height - 36, py))}px`);
+        active.style.setProperty("--depth-x", `${(Math.max(0, Math.min(1, px / rect.width)) * 2 - 1) * 7}px`);
+        active.style.setProperty("--depth-y", `${(Math.max(0, Math.min(1, py / rect.height)) * 2 - 1) * 6}px`);
+        active.setAttribute("data-pointer", "true");
+      });
+    };
+    for (const preview of previews) {
+      preview.addEventListener("pointermove", move);
+      preview.addEventListener("pointerleave", reset);
+      preview.addEventListener("pointercancel", reset);
+    }
+    media.addEventListener("change", reset);
+    window.addEventListener("blur", reset);
+    window.addEventListener("scroll", reset, { passive: true });
+    return () => {
+      reset();
+      for (const preview of previews) {
+        preview.removeEventListener("pointermove", move);
+        preview.removeEventListener("pointerleave", reset);
+        preview.removeEventListener("pointercancel", reset);
+      }
+      media.removeEventListener("change", reset);
+      window.removeEventListener("blur", reset);
+      window.removeEventListener("scroll", reset);
+    };
+  }, []);
   return (
-    <section id="work" tabIndex={-1} className={styles.section} aria-labelledby="work-heading">
+    <section ref={sectionRef} id="work" tabIndex={-1} className={styles.section} aria-labelledby="work-heading">
       <p className={styles.eyebrow}>02 / Selected work</p>
       <div className={styles.intro}>
         <h2 id="work-heading">Ideas made real.<span>Designed with purpose.</span></h2>
@@ -19,6 +81,7 @@ export function SelectedWork() {
             <Link href={projectPath(project.id)} className={styles.projectLink} aria-label={`View project: ${project.name} — independent concept`}>
               <div className={`${styles.preview} ${styles[project.tone]}`}>
                 <Image src={project.image} alt={project.imageAlt} width={1200} height={750} sizes="(max-width: 760px) 90vw, (max-width: 1440px) 42vw, 600px" className={styles.image} />
+                <span className={styles.projectCursor} aria-hidden="true">Explore<br />project</span>
               </div>
               <div className={styles.details}>
                 <div>
