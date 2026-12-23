@@ -171,3 +171,45 @@
   50% { translate: 0 0; }
   to { translate: 0 calc(-1 * var(--work-image-travel)); }
 }
+
+/* Pointer layer is independent of scroll-driven translate and aperture scale. */
+.preview { position: relative; }
+.projectCursor { display: none; }
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .projectCursor {
+    display: grid;
+    place-content: center;
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #ff6b24;
+    color: #171717;
+    font-size: .7rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    translate: calc(var(--cursor-x, 36px) - 50%) calc(var(--cursor-y, 36px) - 50%);
+    scale: .75;
+    transition: opacity 180ms ease, scale 280ms cubic-bezier(.22,1,.36,1);
+  }
+  .preview[data-pointer="true"]:hover { cursor: none; }
+  .preview[data-pointer="true"]:hover .projectCursor { opacity: 1; scale: 1; }
+  .projectLink:hover .image {
+    transform: translate(var(--depth-x, 0px), var(--depth-y, 0px)) scale(1.045);
+  }
+  .details h3 { transition: transform 350ms cubic-bezier(.22,1,.36,1); }
+  .projectLink:hover .details h3 { transform: translateX(3px); }
+  .arrow { transition: background 220ms ease, color 220ms ease, border-color 220ms ease, transform 350ms cubic-bezier(.22,1,.36,1); }
+  .projectLink:hover .arrow { transform: translate(2px,-2px); }
+  .cta svg { transition: transform 350ms cubic-bezier(.22,1,.36,1); }
+  .cta:hover svg { transform: translate(3px,-2px); }
+  .projectLink:focus-visible .projectCursor { opacity: 0; }
+  .projectLink:focus-visible .preview { cursor: pointer; }
+}
+.projectLink:focus-visible, .cta:focus-visible { outline: 2px solid #a84316; outline-offset: 5px; }
