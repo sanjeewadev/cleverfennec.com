@@ -445,3 +445,38 @@
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .aboutHero .aboutStage, .aboutHero .aboutStoneForm, .aboutHero .aboutOrangeForm, .aboutHero .aboutDarkForm, .aboutHero .aboutShadow { animation: none; }
 }
+
+/* About hero / stage 3: responsive sculpture perspective and magnetic action. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .aboutHero .aboutStage { isolation: isolate; }
+  .aboutHero .aboutStage::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 340px 240px at var(--about-light-x,50%) var(--about-light-y,50%), rgb(255 255 255 / .42), transparent);
+    opacity: 0; transition: opacity 320ms ease;
+  }
+  .aboutHero .aboutStage[data-lit="true"]::before { opacity: 1; }
+  .aboutHero .aboutSculpture {
+    transform: perspective(1400px) translate(var(--about-x,0px),var(--about-y,0px)) rotateX(var(--about-rx,0deg)) rotateY(var(--about-ry,0deg));
+    transition: transform 420ms cubic-bezier(.22,1,.36,1);
+  }
+  .aboutHero .aboutStoneForm, .aboutHero .aboutOrangeForm, .aboutHero .aboutDarkForm {
+    rotate: var(--about-ry,0deg);
+    transition: rotate 420ms cubic-bezier(.22,1,.36,1);
+  }
+  .aboutHero .aboutStoneForm { rotate: calc(var(--about-ry,0deg) * -.65); }
+  .aboutHero .aboutOrangeForm { rotate: calc(var(--about-ry,0deg) * .85); }
+  .aboutHero .aboutDarkForm { rotate: calc(var(--about-ry,0deg) * -.35); }
+  .aboutHero .aboutStageDot { transition: box-shadow 300ms ease; }
+  .aboutHero .aboutStage[data-lit="true"] .aboutStageDot { box-shadow: 0 0 0 4px rgb(255 107 36 / .12); }
+  .aboutHero .aboutHeroButton {
+    transform: translate(var(--about-magnet-x,0px),var(--about-magnet-y,0px));
+    transition: transform 280ms cubic-bezier(.22,1,.36,1), background-color 220ms ease;
+  }
+  .aboutHero .aboutHeroButton span { transition: transform 280ms cubic-bezier(.22,1,.36,1); }
+  .aboutHero .aboutHeroButton:hover span { transform: translateY(3px); }
+  .aboutHero .aboutHeroButton:focus-visible { transform: none; }
+}
+.aboutHero .aboutHeroButton:focus-visible, .aboutHero .aboutBreadcrumb a:focus-visible { outline: 2px solid #171717; outline-offset: 4px; }
+@media (forced-colors: active) {
+  .aboutHero .aboutHeroButton:focus-visible, .aboutHero .aboutBreadcrumb a:focus-visible { outline-color: Highlight; }
+}
