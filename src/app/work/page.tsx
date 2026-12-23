@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WorkHero } from "./work-hero";
+import { PhilosophyMotion } from "./philosophy-motion";
 import { SelectedProjectsMotion } from "./selected-projects-motion";
 import { Arrow } from "@/components/ui/arrow";
 import Image from "next/image";
@@ -62,6 +63,7 @@ export default function WorkPage() {
       </div>
 
       <section className={styles.philosophy} aria-labelledby="context-heading">
+        <PhilosophyMotion />
         <div className="container">
         <div className={styles.philosophyLabel}>
           <p><span aria-hidden="true" />02 / Behind the work</p>
