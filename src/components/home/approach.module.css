@@ -34,19 +34,55 @@
   .content { padding-top: 0; gap: .5rem; }
   .content p { max-width: 40ch; }
 }
-@keyframes revealLine { from { opacity: .3; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0); } }
-@keyframes revealVertical { from { opacity: .3; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0); } }
-@keyframes revealStage { from { opacity: .5; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@supports (animation-timeline: view()) {
+/* Editorial entrance: independent layers share the grid timeline on desktop. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
   @media (prefers-reduced-motion: no-preference) {
-    .steps::before { animation: revealLine linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
-    .content { animation: revealStage linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-    .step:nth-child(2) .content { animation-range: entry 8% entry 78%; }
-    .step:nth-child(3) .content { animation-range: entry 16% entry 86%; }
-    .step:nth-child(4) .content { animation-range: entry 24% entry 94%; }
+    .intro { view-timeline-name: --approach-intro; }
+    .intro h2, .intro h2 span {
+      animation: approach-mask linear both;
+      animation-timeline: --approach-intro;
+      animation-range: entry 0% entry 65%;
+    }
+    .intro h2 span { animation-range: entry 12% entry 85%; }
+    .intro p { animation: approach-rise linear both; animation-timeline: --approach-intro; animation-range: entry 15% entry 90%; }
+    .steps { view-timeline-name: --approach-steps; }
+    .steps::before { animation: approach-line linear both; animation-timeline: --approach-steps; animation-range: entry 0% entry 75%; }
+    .step { --stage-start: 0%; --stage-end: 60%; }
+    .step:nth-child(2) { --stage-start: 10%; --stage-end: 70%; }
+    .step:nth-child(3) { --stage-start: 20%; --stage-end: 80%; }
+    .step:nth-child(4) { --stage-start: 30%; --stage-end: 90%; }
+    .number, .content h3 {
+      animation: approach-mask linear both;
+      animation-timeline: --approach-steps;
+      animation-range: entry var(--stage-start) entry var(--stage-end);
+    }
+    .icon, .content p {
+      animation: approach-rise linear both;
+      animation-timeline: --approach-steps;
+      animation-range: entry var(--stage-start) entry var(--stage-end);
+    }
+    .footer { animation: approach-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+    .section:focus-visible .intro h2,
+    .section:focus-visible .intro h2 span,
+    .section:focus-visible .number,
+    .section:focus-visible .content h3 { animation: none; }
   }
   @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-    .steps::before { animation-name: revealVertical; }
-    .step:nth-child(n) .content { animation-range: entry 0% entry 70%; }
+    .intro h2, .intro h2 span, .intro p { animation: none; }
+    .steps::before { animation: none; }
+    .step { view-timeline-name: --approach-mobile-step; }
+    .number, .content h3, .icon, .content p {
+      animation-timeline: --approach-mobile-step;
+      animation-range: entry 0% entry 65%;
+    }
   }
+}
+@keyframes approach-mask {
+  from { clip-path: inset(100% -4% -15% -4%); translate: 0 10px; }
+  to { clip-path: inset(-15% -4% -15% -4%); translate: 0 0; }
+}
+@keyframes approach-rise { from { translate: 0 10px; } to { translate: 0 0; } }
+@keyframes approach-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (forced-colors: active) {
+  .steps::before { background: CanvasText; }
 }
