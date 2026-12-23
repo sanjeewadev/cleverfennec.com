@@ -9,6 +9,7 @@ import { serviceQuestions } from "@/lib/service-details";
 import { routes } from "@/lib/site";
 import styles from "./services.module.css";
 import { ServicesHeroMotion } from "./hero-motion";
+import { WebsiteFeatureMotion } from "./website-motion";
 
 const description = "From thoughtful websites to search visibility and intelligent automation, we create digital solutions with a clear purpose.";
 
@@ -56,6 +57,7 @@ export default function ServicesPage() {
       </header>
       <div id="service-overview" className={styles.websiteOverview}>
         <section id="design-development" tabIndex={-1} className={`container ${styles.websiteService}`} aria-labelledby="design-development-heading">
+          <WebsiteFeatureMotion />
           <div className={styles.websiteCopy}>
             <p className={styles.websiteKicker}>Website Design &amp; Development</p>
             <h2 id="design-development-heading">More than a website. <span>A better digital presence.</span></h2>
