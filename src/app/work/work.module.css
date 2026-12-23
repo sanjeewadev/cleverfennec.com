@@ -421,3 +421,63 @@
   .workHero .workHeroIntro, .workHero .workPreviews { animation: none; }
   .workHero .workHeroFoot { border-color: CanvasText; }
 }
+
+/* Work hero / stage 2: layered portfolio aperture and independent scroll depth. */
+@keyframes workStageAperture {
+  from { clip-path: inset(9% 22% 9% 22% round 3px); }
+  to { clip-path: inset(0 round 3px); }
+}
+@keyframes workPreviewArrival {
+  from { clip-path: inset(0 0 100% 0); scale: .965; }
+  to { clip-path: inset(0); scale: 1; }
+}
+@keyframes workTerrainDepth {
+  from { translate: 0 8px; }
+  to { translate: 0 -8px; }
+}
+@keyframes workFormaDepth {
+  from { translate: 0 13px; }
+  to { translate: 0 -13px; }
+}
+@keyframes workAccentArrival {
+  from { scale: 0; }
+  to { scale: 1; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .workHero .workStage {
+    animation: workStageAperture 950ms cubic-bezier(.22,1,.36,1) 180ms backwards;
+  }
+  .workHero .workPreview {
+    animation: workPreviewArrival 760ms cubic-bezier(.22,1,.36,1) 300ms backwards;
+  }
+  .workHero .workPreview + .workPreview { animation-delay: 420ms; }
+  .workHero .workAccent { animation: workAccentArrival 480ms cubic-bezier(.22,1,.36,1) 650ms backwards; }
+  .workHero:has(:focus-visible) .workStage,
+  .workHero:has(:focus-visible) .workPreview,
+  .workHero:has(:focus-visible) .workAccent { animation: none; }
+}
+@supports (animation-timeline: view()) and (animation-range: cover 0% cover 100%) {
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .workHero .workStage { view-timeline-name: --work-portfolio-depth; }
+    .workHero .workPreview {
+      animation: workPreviewArrival 760ms cubic-bezier(.22,1,.36,1) 300ms backwards, workTerrainDepth linear both;
+      animation-timeline: auto, --work-portfolio-depth;
+      animation-range: normal, cover 0% cover 100%;
+    }
+    .workHero .workPreview + .workPreview {
+      animation: workPreviewArrival 760ms cubic-bezier(.22,1,.36,1) 420ms backwards, workFormaDepth linear both;
+      animation-timeline: auto, --work-portfolio-depth;
+      animation-range: normal, cover 0% cover 100%;
+    }
+    .workHero:has(:focus-visible) .workPreview { animation: none; }
+  }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .workHero .workStage { animation-duration: 650ms; animation-delay: 100ms; }
+  .workHero .workPreview { animation-duration: 550ms; animation-delay: 160ms; }
+  .workHero .workPreview + .workPreview { animation-delay: 240ms; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .workHero .workStage { animation: none; }
+  .workHero .workPreview, .workHero .workPreview + .workPreview { animation-delay: 0ms; }
+}
