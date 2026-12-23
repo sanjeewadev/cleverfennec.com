@@ -1375,8 +1375,8 @@
 
 /* SEO feature / stage 2: coordinated illustrative data storytelling. */
 @keyframes seoPanelAperture {
-  from { clip-path: inset(5% 9% 5% 9%); translate: 0 8px; }
-  to { clip-path: inset(0); translate: 0 0; }
+  from { clip-path: inset(5% 9% 5% 9%); }
+  to { clip-path: inset(0); }
 }
 @keyframes seoAreaReveal {
   from { clip-path: inset(0 100% 0 0); }
@@ -1387,12 +1387,12 @@
   to { background: #fff1e8; border-color: #a84316; color: #a84316; scale: 1; }
 }
 @keyframes seoPanelDepth {
-  from { translate: 0 5px; }
-  to { translate: 0 -5px; }
+  from { translate: 0 3px; }
+  to { translate: 0 -3px; }
 }
 @keyframes seoSearchDepth {
-  from { translate: 0 9px; }
-  to { translate: 0 -9px; }
+  from { translate: 0 6px; }
+  to { translate: 0 -6px; }
 }
 @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -1470,7 +1470,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(ellipse 280px 210px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 249 235 / .32), transparent 100%);
+    background: radial-gradient(ellipse 280px 210px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 249 235 / .24), transparent 100%);
     opacity: 0;
     transition: opacity 380ms ease;
   }
@@ -1491,4 +1491,24 @@
   .seoLayout .websiteButton:hover svg { transform: translate(3px,-3px); }
   .seoLayout .websiteButton:focus-visible,
   .seoLayout .websiteButton:focus-visible svg { transform: none; }
+}
+
+/* SEO feature / stage 4: keep illustrative data readable and controls stable. */
+@media (max-width: 400px) {
+  .seoLayout .websiteCopy h2 { font-size: clamp(1.875rem, 8vw, 2.25rem); }
+  .seoLayout .seoStage { padding: .75rem; gap: .75rem; }
+  .seoLayout .seoPanel, .seoLayout .seoSearch { padding: .85rem; }
+  .seoLayout .seoPanelHeader { gap: .5rem; font-size: .9375rem; }
+  .seoLayout .websiteButton { max-width: 100%; gap: .75rem; }
+  .seoLayout .websiteCaption, .seoLayout .seoSearch { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seoLayout .seoPanel, .seoLayout .seoSearch,
+  .seoLayout .websiteButton, .seoLayout .websiteButton svg { transition: none; }
+  .seoLayout .seoTrend { stroke-dasharray: none; stroke-dashoffset: 0; }
+}
+@media (forced-colors: active) {
+  .seoLayout .websiteButton { border: 1px solid ButtonText; }
+  .seoLayout .seoTrend { stroke: CanvasText; stroke-dasharray: none; stroke-dashoffset: 0; }
+  .seoLayout .seoCheck { border-color: CanvasText; color: CanvasText; }
 }
