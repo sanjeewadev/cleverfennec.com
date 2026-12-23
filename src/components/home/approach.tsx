@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import styles from "./approach.module.css";
 
 const stages = [
@@ -8,6 +11,62 @@ const stages = [
 ];
 
 export function Approach() {
+  const stepsRef = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const list = stepsRef.current;
+    if (!list) return;
+    const media = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let active: HTMLElement | null = null;
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (!active) return;
+      active.removeAttribute("data-lit");
+      active.style.removeProperty("--step-x");
+      active.style.removeProperty("--step-y");
+      active = null;
+    };
+    const move = (event: PointerEvent) => {
+      if (!media.matches || event.pointerType !== "mouse") return;
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>(`.${styles.step}`) : null;
+      if (!target || !list.contains(target)) { reset(); return; }
+      if (active !== target) { reset(); active = target; }
+      x = event.clientX;
+      y = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (!active || !media.matches || document.hidden) { reset(); return; }
+        const rect = active.getBoundingClientRect();
+        if (x < rect.left || x > rect.right || y < rect.top || y > rect.bottom) { reset(); return; }
+        active.style.setProperty("--step-x", `${x - rect.left}px`);
+        active.style.setProperty("--step-y", `${y - rect.top}px`);
+        active.setAttribute("data-lit", "true");
+      });
+    };
+    list.addEventListener("pointermove", move);
+    list.addEventListener("pointerleave", reset);
+    list.addEventListener("pointercancel", reset);
+    media.addEventListener("change", reset);
+    window.addEventListener("blur", reset);
+    window.addEventListener("scroll", reset, { passive: true });
+    window.addEventListener("resize", reset);
+    document.addEventListener("visibilitychange", reset);
+    return () => {
+      reset();
+      list.removeEventListener("pointermove", move);
+      list.removeEventListener("pointerleave", reset);
+      list.removeEventListener("pointercancel", reset);
+      media.removeEventListener("change", reset);
+      window.removeEventListener("blur", reset);
+      window.removeEventListener("scroll", reset);
+      window.removeEventListener("resize", reset);
+      document.removeEventListener("visibilitychange", reset);
+    };
+  }, []);
   return (
     <section id="process" tabIndex={-1} className={styles.section} aria-labelledby="approach-heading">
       <p className={styles.eyebrow}>04 / How we work</p>
@@ -15,7 +74,7 @@ export function Approach() {
         <h2 id="approach-heading">Clear thinking.<span>Considered execution.</span></h2>
         <p>From the first conversation to the final delivery, we keep the process clear, collaborative and focused on what matters to your business.</p>
       </div>
-      <ol className={styles.steps}>
+      <ol ref={stepsRef} className={styles.steps}>
         {stages.map((stage, index) => (
           <li className={styles.step} key={stage.title}>
             <span className={styles.dot} aria-hidden="true"/>
