@@ -199,3 +199,55 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .steps li:hover .stepAccent { transform: scale(1.12); }
 }
+
+/* Contact hero / stage 1: kinetic typography and editorial entrance. */
+@keyframes contactHeroType {
+  from { clip-path: inset(100% -6% -18% -6%); translate: 0 12px; }
+  to { clip-path: inset(-18% -6% -18% -6%); translate: 0 0; }
+}
+@keyframes contactHeroRise {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes contactHeroRule {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+@keyframes contactHeroAccent {
+  from { opacity: 0; scale: .4; }
+  to { opacity: 1; scale: 1; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hero .breadcrumb { animation: contactHeroRise 380ms cubic-bezier(.22,1,.36,1) both; }
+  .hero .heroKicker { animation: contactHeroType 550ms cubic-bezier(.22,1,.36,1) 60ms both; }
+  .hero .heroIntro h1 { animation: contactHeroType 750ms cubic-bezier(.22,1,.36,1) 110ms both; }
+  .hero .heroIntro h1 span { animation: contactHeroType 750ms cubic-bezier(.22,1,.36,1) 210ms both; }
+  .hero .heroDescription { animation: contactHeroRise 600ms cubic-bezier(.22,1,.36,1) 290ms both; }
+  .hero .heroArrow { animation: contactHeroRise 550ms cubic-bezier(.22,1,.36,1) 360ms both; }
+  .hero .arrowDot { animation: contactHeroAccent 450ms cubic-bezier(.22,1,.36,1) 520ms both; }
+  .hero .heroFoot { position: relative; border-top-color: transparent; }
+  .hero .heroFoot::before {
+    content: ""; position: absolute; inset: -1px 0 auto; height: 1px;
+    background: #d2d5d2; transform-origin: left; pointer-events: none;
+    animation: contactHeroRule 750ms cubic-bezier(.22,1,.36,1) 300ms both;
+  }
+  .hero .heroFoot > span { animation: contactHeroRise 550ms cubic-bezier(.22,1,.36,1) 380ms both; }
+  .hero .heroFoot > span:last-child { animation-delay: 460ms; }
+  .hero:focus-within *, .hero:focus-within .heroFoot::before { animation: none; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hero .heroIntro h1, .hero .heroIntro h1 span { animation-duration: 580ms; }
+  .hero .heroIntro h1 span { animation-delay: 160ms; }
+  .hero .heroDescription { animation-delay: 220ms; }
+  .hero .heroArrow { animation-delay: 280ms; }
+  .hero .arrowDot { animation-delay: 380ms; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .hero .heroIntro h1, .hero .heroDescription { animation: none; }
+  .hero .heroArrow, .hero .heroArrow svg { transition: none; transform: none; }
+}
+@media (forced-colors: active) {
+  .hero .heroFoot, .hero .heroArrow { border-color: CanvasText; }
+  .hero .dot, .hero .arrowDot { background: CanvasText; box-shadow: none; }
+  .hero .heroArrow:focus-visible { outline: 2px solid Highlight; }
+}
