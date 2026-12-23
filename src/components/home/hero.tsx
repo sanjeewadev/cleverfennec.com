@@ -22,6 +22,7 @@ export function Hero() {
     const reset = () => {
       cancelAnimationFrame(frame); frame = 0; point = undefined;
       stage?.removeAttribute('data-pointer-active');
+      for (const name of ['--cursor-x', '--cursor-y', '--art-x', '--art-y']) stage?.style.removeProperty(name);
       buttons.forEach(button => { button.style.removeProperty('--magnet-x'); button.style.removeProperty('--magnet-y'); });
     };
     const update = () => {
@@ -29,9 +30,15 @@ export function Hero() {
       if (!point || !media.matches) return;
       const { clientX: x, clientY: y } = point;
       const target = document.elementFromPoint(x, y);
+      const activeButton = buttons.find(button => button.contains(target));
       for (const button of buttons) {
+        if (button !== activeButton) {
+          button.style.removeProperty('--magnet-x');
+          button.style.removeProperty('--magnet-y');
+          continue;
+        }
         const rect = button.getBoundingClientRect();
-        const active = button.contains(target);
+        const active = true;
         button.style.setProperty('--magnet-x', active ? `${Math.max(-5, Math.min(5, (x - rect.left - rect.width / 2) * .12))}px` : '0px');
         button.style.setProperty('--magnet-y', active ? `${Math.max(-3, Math.min(3, (y - rect.top - rect.height / 2) * .12))}px` : '0px');
       }
@@ -55,6 +62,9 @@ export function Hero() {
     root.addEventListener('pointermove', move);
     root.addEventListener('pointerleave', reset);
     root.addEventListener('focusin', reset);
+    root.addEventListener('pointercancel', reset);
+    window.addEventListener('blur', reset);
+    window.addEventListener('resize', reset);
     window.addEventListener('scroll', reset, { passive: true });
     media.addEventListener('change', reset);
     return () => {
@@ -62,6 +72,9 @@ export function Hero() {
       root.removeEventListener('pointermove', move);
       root.removeEventListener('pointerleave', reset);
       root.removeEventListener('focusin', reset);
+      root.removeEventListener('pointercancel', reset);
+      window.removeEventListener('blur', reset);
+      window.removeEventListener('resize', reset);
       window.removeEventListener('scroll', reset);
       media.removeEventListener('change', reset);
     };
