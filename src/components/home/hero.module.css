@@ -202,3 +202,59 @@
   .intro, .stage, .heading span, .desktop, .backScreen, .phone { animation: none; }
   .heading span:last-child::after { display: none; }
 }
+
+/* Progressive scroll choreography. The entrance animations use scale/translate;
+   scroll depth uses transform so both systems can compose without replacing one another. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 65%) {
+  @media (min-width: 601px) and (prefers-reduced-motion: no-preference) {
+    .hero { view-timeline-name: --hero-scroll; view-timeline-axis: block; }
+    .showcase { view-timeline-name: --portfolio-scroll; view-timeline-axis: block; }
+    .intro {
+      animation: hero-scroll-type linear both;
+      animation-timeline: --hero-scroll;
+      animation-range: exit 0% exit 65%;
+      transform-origin: center bottom;
+    }
+    .stage {
+      animation: portfolio-aperture 1250ms 260ms var(--motion-editorial) backwards,
+        portfolio-scroll-frame linear both;
+      animation-timeline: auto, --portfolio-scroll;
+      animation-range: normal, entry 0% cover 65%;
+    }
+    .backScreen, .desktop, .phone {
+      animation: portfolio-layer var(--layer-duration) var(--layer-delay) var(--motion-editorial) backwards,
+        portfolio-scroll-depth linear both;
+      animation-timeline: auto, --portfolio-scroll;
+      animation-range: normal, entry 0% cover 65%;
+    }
+    .backScreen { --layer-duration: 1150ms; --layer-delay: 330ms; --depth-x: 8px; --depth-y: 12px; }
+    .desktop { --layer-duration: 1200ms; --layer-delay: 390ms; --depth-x: -4px; --depth-y: 22px; }
+    .phone { --layer-duration: 1200ms; --layer-delay: 480ms; --depth-x: 10px; --depth-y: 30px; }
+    .caption {
+      animation: portfolio-scroll-caption linear both;
+      animation-timeline: --portfolio-scroll;
+      animation-range: entry 0% cover 65%;
+    }
+    .stage:focus-within, .stage:focus-within > a { animation: none; }
+    .hero:focus-within .intro { animation: none; }
+    @media (hover: hover) {
+      .desktop:hover, .backScreen:hover, .phone:hover { translate: 0 -4px; }
+    }
+  }
+}
+@keyframes hero-scroll-type {
+  from { transform: scale(1); }
+  to { transform: scale(.97); }
+}
+@keyframes portfolio-scroll-frame {
+  from { transform: scale(.975); }
+  to { transform: scale(1); }
+}
+@keyframes portfolio-scroll-depth {
+  from { transform: translate(var(--depth-x), var(--depth-y)); }
+  to { transform: translate(0, 0); }
+}
+@keyframes portfolio-scroll-caption {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
+}
