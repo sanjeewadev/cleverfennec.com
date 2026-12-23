@@ -1,4 +1,5 @@
 .section {
+  --services-ease: cubic-bezier(.22, 1, .36, 1);
   position: relative;
   isolation: isolate;
   padding-block: clamp(2.5rem, 5vw, 5rem) var(--section-space);
@@ -40,11 +41,11 @@
 .trigger[aria-expanded="true"] .name { color: #171717; }
 .trigger[aria-expanded="true"] .number { color: #a84316; }
 .trigger[aria-expanded="true"] .arrow { background: #171717; border-color: #171717; color: white; }
-.description { padding: 0 2.8rem 1.4rem 2.3rem; color: #555957; font-size: .9375rem; line-height: 1.55; }
+.description { color: #555957; font-size: .9375rem; line-height: 1.55; }
 .tags { margin-top: .65rem; font-size: .75rem; color: #626762; }
 .contact { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; margin-top: .8rem; font-size: .875rem; font-weight: 600; }
 .figure { min-width: 0; }
-.visual { position: relative; display: grid; place-items: center; aspect-ratio: 1.15; overflow: hidden; background: #e9e4dc; border-radius: 4px; animation: appear 250ms ease-out both; }
+.visual { position: relative; display: grid; place-items: center; aspect-ratio: 1.15; overflow: hidden; background: #e9e4dc; border-radius: 4px; transition: background-color 550ms var(--services-ease); }
 .website { width: 86%; height: 73%; display: flex; flex-direction: column; overflow: hidden; border: 1px solid #d1ccc3; border-radius: 7px; background: white; box-shadow: 0 18px 40px #30271b28; }
 .browser { display: flex; gap: 4px; padding: .55rem; background: #f8f9f9; }
 .browser i { width: 5px; height: 5px; border-radius: 50%; background: #a7a49e; }
@@ -68,7 +69,7 @@
 .chat p { background: white; padding: .5rem; border-radius: 5px; max-width: 90%; }
 .chat p:nth-child(2) { justify-self: end; background: #dcebdc; }
 .message { display: flex; justify-content: space-between; margin: .4rem; padding: .4rem .6rem; background: white; border-radius: 12px; color: #555957; }
-@keyframes appear { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
 @media (hover:hover) { .contact:hover { text-decoration: underline; } .trigger:hover .name { color: #171717; } }
 @media (max-width: 760px) { .intro, .layout { grid-template-columns: minmax(0,1fr); gap: 1.25rem; } .trigger { padding-block: 1rem; } .visual { aspect-ratio: 1.2; } }
 @media (prefers-reduced-motion: reduce) { .visual { animation: none; } }
@@ -139,4 +140,58 @@
 }
 @media (max-width: 760px) {
   .intro h2, .intro h2 span, .intro p, .list { animation: none; }
+}
+
+/* Keep layout and preview frame stable while the selected service changes. */
+.description {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 480ms var(--services-ease), visibility 480ms;
+}
+.description[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.descriptionInner { min-height: 0; overflow: hidden; }
+.descriptionInner > p { margin-inline: 2.3rem 2.8rem; }
+.descriptionInner > p:last-child { padding-bottom: 1.4rem; }
+.number, .name { transition: color 300ms var(--services-ease); }
+.number { position: relative; }
+.number::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -.3rem;
+  width: .75rem;
+  height: 2px;
+  background: var(--color-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--services-ease);
+}
+.trigger[aria-expanded="true"] .number::after { transform: scaleX(1); }
+.arrow { transition: background 300ms var(--services-ease), color 300ms var(--services-ease), border-color 300ms var(--services-ease); }
+.arrow svg { transition: transform 420ms var(--services-ease); }
+.trigger[aria-expanded="true"] .arrow svg { transform: rotate(-45deg); }
+.visual[data-service="1"] { background: #e3e7de; }
+.visual[data-service="2"] { background: #eadbd0; }
+.artwork {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: service-artwork-reveal 650ms var(--services-ease) both;
+}
+@keyframes service-artwork-reveal {
+  from { clip-path: inset(0 100% 0 0); transform: translateX(12px) scale(.985); }
+  to { clip-path: inset(0); transform: translateX(0) scale(1); }
+}
+@media (max-width: 760px) {
+  .artwork { animation-duration: 420ms; }
+  .description { transition-duration: 320ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .artwork { animation: none; }
+  .description, .visual, .number, .name, .number::after, .arrow, .arrow svg { transition: none; }
 }
