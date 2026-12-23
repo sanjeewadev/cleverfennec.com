@@ -154,3 +154,37 @@
 @media (prefers-reduced-motion: reduce) {
   .image, .studioLink, .studioLink svg { transition: none; }
 }
+
+/* Portrait depth: independent scroll scale/translation and hover transform.
+   Overscan keeps the photograph covering its frame throughout the movement. */
+@supports (animation-timeline: view()) and (animation-range: cover 0% cover 100%) {
+  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .frame {
+      animation-range: entry 0% entry 70%;
+    }
+    .image {
+      animation: studio-portrait-depth linear both;
+      animation-timeline: --studio-portrait;
+      animation-range: cover 0% cover 100%;
+    }
+    .portrait figcaption strong,
+    .portrait figcaption span {
+      animation: studio-caption-depth linear both;
+      animation-timeline: --studio-portrait;
+      animation-range: entry 35% entry 85%;
+    }
+    .portrait figcaption span { animation-range: entry 45% entry 95%; }
+    .section:focus-within .image,
+    .section:focus-within .portrait figcaption strong,
+    .section:focus-within .portrait figcaption span { animation: none; }
+  }
+}
+@keyframes studio-portrait-depth {
+  from { scale: 1.09; translate: 0 2%; }
+  50% { scale: 1.055; translate: 0 0; }
+  to { scale: 1.09; translate: 0 -2%; }
+}
+@keyframes studio-caption-depth {
+  from { translate: 0 8px; }
+  to { translate: 0 0; }
+}
