@@ -109,17 +109,17 @@
     .visual {
       animation: services-preview-aperture linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 28%;
+      animation-range: entry 0% entry 85%;
     }
-    .section:focus-within .intro h2,
-    .section:focus-within .intro h2 span,
-    .section:focus-within .intro p,
-    .section:focus-within .list,
-    .section:focus-within .visual { animation: none; }
+    .section:has(:focus-visible) .intro h2,
+    .section:has(:focus-visible) .intro h2 span,
+    .section:has(:focus-visible) .intro p,
+    .section:has(:focus-visible) .list,
+    .section:has(:focus-visible) .visual { animation: none; }
   }
 }
 @keyframes services-type-aperture {
-  from { clip-path: inset(0 0 100% 0); transform: translateY(14px); }
+  from { clip-path: inset(100% -2% -12% -2%); transform: translateY(14px); }
   to { clip-path: inset(-8% -2% -12% -2%); transform: translateY(0); }
 }
 @keyframes services-second-line {
@@ -147,7 +147,7 @@
   display: grid;
   grid-template-rows: 0fr;
   visibility: hidden;
-  transition: grid-template-rows 480ms var(--services-ease), visibility 480ms;
+  transition: grid-template-rows 380ms var(--services-ease), visibility 380ms;
 }
 .description[data-open="true"] {
   grid-template-rows: 1fr;
@@ -181,7 +181,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  animation: service-artwork-reveal 650ms var(--services-ease) both;
+  animation: service-artwork-reveal 520ms var(--services-ease) backwards;
 }
 @keyframes service-artwork-reveal {
   from { clip-path: inset(0 100% 0 0); transform: translateX(12px) scale(.985); }
@@ -210,4 +210,17 @@
   .trigger .name { transition: color 300ms var(--services-ease), translate 320ms var(--services-ease); }
   .trigger:hover .name { translate: 3px 0; }
   .trigger:focus-visible .name { translate: none; }
+}
+
+/* Narrow screens retain readable artwork and comfortable text wrapping. */
+@media (max-width: 400px) {
+  .trigger { grid-template-columns: 1.25rem minmax(0, 1fr) 2.25rem; gap: .5rem; }
+  .arrow { width: 2.25rem; height: 2.25rem; }
+  .descriptionInner > p { margin-inline: 1.75rem .5rem; }
+  .visual[data-service="2"] { aspect-ratio: 1; }
+  .searchArt { gap: .4rem; }
+  .searchBar, .searchResult { padding: .5rem .65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrow svg { transform: none; }
 }
