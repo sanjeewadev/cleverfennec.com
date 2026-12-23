@@ -5,10 +5,12 @@ type ScrollState = {
   sampleY?: number;
 };
 
-const topThreshold = 8;
+const enterThreshold = 80;
+const exitThreshold = 48;
 
-export function nextScrollState(_previous: ScrollState, scrollY: number, maxY: number): ScrollState {
+export function nextScrollState(previous: ScrollState, scrollY: number, maxY: number): ScrollState {
   // Clamp elastic overscroll and keep navigation visible in both directions.
   const y = Math.max(0, Math.min(scrollY, Math.max(0, maxY)));
-  return { mode: y <= topThreshold ? "top" : "floating", sampleY: y };
+  const threshold = previous.mode === "floating" ? exitThreshold : enterThreshold;
+  return { mode: y < threshold ? "top" : "floating", sampleY: y };
 }
