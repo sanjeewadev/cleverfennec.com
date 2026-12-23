@@ -106,7 +106,7 @@
       animation-timeline: --services-layout;
       animation-range: entry 0% cover 22%;
     }
-    .figure {
+    .visual {
       animation: services-preview-aperture linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 28%;
@@ -115,7 +115,7 @@
     .section:focus-within .intro h2 span,
     .section:focus-within .intro p,
     .section:focus-within .list,
-    .section:focus-within .figure { animation: none; }
+    .section:focus-within .visual { animation: none; }
   }
 }
 @keyframes services-type-aperture {
@@ -194,4 +194,20 @@
 @media (prefers-reduced-motion: reduce) {
   .artwork { animation: none; }
   .description, .visual, .number, .name, .number::after, .arrow, .arrow svg { transition: none; }
+}
+
+/* Sticky only within the existing grid; no artificial scroll distance. */
+@media (min-width: 761px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .figure { position: sticky; top: calc(var(--header-height) + 1.5rem); }
+}
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .artwork > * {
+    translate: var(--preview-x, 0px) var(--preview-y, 0px);
+    transition: translate 380ms var(--services-ease);
+  }
+  .contact svg { transition: transform 320ms var(--services-ease); }
+  .contact:hover svg { transform: translateX(4px); }
+  .trigger .name { transition: color 300ms var(--services-ease), translate 320ms var(--services-ease); }
+  .trigger:hover .name { translate: 3px 0; }
+  .trigger:focus-visible .name { translate: none; }
 }
