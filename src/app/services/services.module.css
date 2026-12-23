@@ -1619,7 +1619,7 @@
   to { clip-path: inset(0); }
 }
 @keyframes aiBubbleReveal {
-  from { opacity: 0; translate: var(--bubble-offset, -8px) 8px; }
+  from { opacity: 0; translate: var(--bubble-offset, -6px) 6px; }
   to { opacity: 1; translate: 0 0; }
 }
 @keyframes aiTypingPreview {
@@ -1652,7 +1652,7 @@
     .aiLayout .aiMessages > p:nth-child(2) { animation-range: entry 30% entry 48%; }
     .aiLayout .aiMessages > p:nth-child(3) { animation-range: entry 49% entry 65%; }
     .aiLayout .aiMessages > p:nth-child(4) { animation-range: entry 76% entry 95%; }
-    .aiLayout .aiReply { --bubble-offset: 8px; }
+    .aiLayout .aiReply { --bubble-offset: 6px; }
     .aiLayout .aiMessages { position: relative; }
     .aiLayout .aiMessages::before,
     .aiLayout .aiMessages::after {
@@ -1669,8 +1669,8 @@
       animation: aiTypingPreview linear both;
       animation-timeline: --ai-chat;
     }
-    .aiLayout .aiMessages::before { top: 2px; animation-range: entry 20% entry 32%; }
-    .aiLayout .aiMessages::after { bottom: 0; animation-range: entry 65% entry 77%; }
+    .aiLayout .aiMessages::before { top: 2px; animation-range: entry 20% entry 30%; }
+    .aiLayout .aiMessages::after { bottom: 0; animation-range: entry 65% entry 76%; }
     .aiLayout .aiWorkflow { view-timeline-name: --ai-workflow; }
     .aiLayout .aiNode {
       animation: aiNodeActivate linear both;
@@ -1714,7 +1714,7 @@
     z-index: -1;
     pointer-events: none;
     border-radius: inherit;
-    background: radial-gradient(ellipse 300px 220px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 107 36 / .13), transparent 100%);
+    background: radial-gradient(ellipse 300px 220px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 107 36 / .09), transparent 100%);
     opacity: 0;
     transition: opacity 380ms ease;
   }
@@ -1728,7 +1728,7 @@
     transition: transform 420ms cubic-bezier(.22,1,.36,1);
   }
   .aiLayout .aiNode { transition: transform 260ms cubic-bezier(.22,1,.36,1); }
-  .aiLayout .aiNode:hover { transform: translateY(-2px); }
+  .aiLayout .aiNode:hover { transform: translateY(-1px); }
   .aiLayout .websiteButton {
     transform: translate(var(--magnet-x, 0px), var(--magnet-y, 0px));
     transition: transform 280ms cubic-bezier(.22,1,.36,1), background 220ms ease;
@@ -1738,3 +1738,24 @@
   .aiLayout .websiteButton:focus-visible,
   .aiLayout .websiteButton:focus-visible svg { transform: none; }
 }
+
+/* AI feature / stage 4: preserve legibility and workflow alignment. */
+@media (max-width: 400px) {
+  .aiLayout .websiteCopy h2 { font-size: clamp(1.875rem, 8vw, 2.25rem); }
+  .aiLayout .aiStage { padding: .75rem; gap: 1rem; }
+  .aiLayout .aiConversation { padding: .75rem; }
+  .aiLayout .aiMessage, .aiLayout .aiReply { max-width: 94%; padding: .6rem .7rem; }
+  .aiLayout .aiNode strong { font-size: .6875rem; overflow-wrap: anywhere; }
+  .aiLayout .websiteButton { max-width: 100%; gap: .75rem; }
+  .aiLayout .websiteCaption { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aiLayout .aiConversation, .aiLayout .aiWorkflow, .aiLayout .aiNode,
+  .aiLayout .websiteButton, .aiLayout .websiteButton svg { transition: none; }
+}
+@media (forced-colors: active) {
+  .aiLayout .websiteButton { border: 1px solid ButtonText; }
+  .aiLayout .aiNode:not(:last-child)::after { border-color: CanvasText; }
+}
+.aiSection:focus .aiNode::after,
+.aiSection:has(:focus-visible) .aiNode::after { animation: none; }
