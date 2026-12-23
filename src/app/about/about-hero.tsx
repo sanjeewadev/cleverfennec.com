@@ -35,15 +35,21 @@ export function AboutHero() {
               <linearGradient id="about-stone" x1="180" y1="50" x2="450" y2="270" gradientUnits="userSpaceOnUse"><stop stopColor="#F8F5EF"/><stop offset="1" stopColor="#BDB5A8"/></linearGradient>
               <radialGradient id="about-shadow"><stop stopColor="#34281D" stopOpacity=".24"/><stop offset="1" stopColor="#34281D" stopOpacity="0"/></radialGradient>
             </defs>
-            <ellipse cx="360" cy="266" rx="205" ry="24" fill="url(#about-shadow)"/>
+            <ellipse className={styles.aboutShadow} cx="360" cy="266" rx="205" ry="24" fill="url(#about-shadow)"/>
+            <g className={styles.aboutStoneForm}>
             <path d="M174 243L270 53L350 111L287 243Z" fill="url(#about-stone)"/>
             <path d="M270 53L296 45L376 103L350 111Z" fill="#FFFDF8"/>
             <path d="M350 111L376 103L313 243L287 243Z" fill="#A69E91"/>
+            </g>
+            <g className={styles.aboutOrangeForm}>
             <path d="M292 243L393 38L481 102L411 243Z" fill="url(#about-orange)"/>
             <path d="M393 38L419 30L507 94L481 102Z" fill="#FFB084"/>
             <path d="M481 102L507 94L437 243L411 243Z" fill="#BC4215"/>
+            </g>
+            <g className={styles.aboutDarkForm}>
             <path d="M430 243L505 128L554 243Z" fill="#242424"/>
             <path d="M505 128L525 122L574 243L554 243Z" fill="#4B4742"/>
+          </g>
           </svg>
           <span className={styles.aboutStageDot}/>
         </div>
