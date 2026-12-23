@@ -425,3 +425,13 @@
   .enquiry .directEmail:hover { text-decoration-color: currentColor; }
   .enquiry .directEmail:hover svg { transform: translate(2px,-2px); }
 }
+
+/* Start a conversation / stage 4: compact editorial polish. */
+@media (max-width: 400px) {
+  .enquiry .enquiryIntro h2 { font-size: clamp(1.8rem, 8vw, 2rem); }
+  .enquiry .enquiryIntro { gap: 1rem; }
+  .enquiry .directEmail { gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .enquiry .directEmail, .enquiry .directEmail svg { transition: none; transform: none; }
+}
