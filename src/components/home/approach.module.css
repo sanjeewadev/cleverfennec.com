@@ -140,3 +140,27 @@
   .steps::after { display: none; }
   .step .dot { animation: none; border-color: CanvasText; }
 }
+
+/* Local editorial lighting, with no interactive affordance on static steps. */
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .step { isolation: isolate; }
+  .step::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 150px 120px at var(--step-x, 50%) var(--step-y, 50%), rgb(255 107 36 / .075), transparent 100%);
+    opacity: 0;
+    transition: opacity 350ms ease;
+  }
+  .step[data-lit="true"]::before { opacity: 1; }
+  .icon, .content h3 { transition: transform 350ms cubic-bezier(.22,1,.36,1), color 250ms ease; }
+  .dot { transition: transform 350ms cubic-bezier(.22,1,.36,1); }
+  .step:hover .icon { transform: translateY(-3px) scale(1.06); color: #a84316; }
+  .step:hover .content h3 { transform: translateX(3px); }
+  .step:hover .dot { transform: scale(1.18); }
+}
+@media (forced-colors: active) {
+  .step::before { display: none; }
+}
