@@ -10,6 +10,7 @@ import { routes } from "@/lib/site";
 import styles from "./services.module.css";
 import { ServicesHeroMotion } from "./hero-motion";
 import { WebsiteFeatureMotion } from "./website-motion";
+import { SeoFeatureMotion } from "./seo-motion";
 
 const description = "From thoughtful websites to search visibility and intelligent automation, we create digital solutions with a clear purpose.";
 
@@ -95,6 +96,7 @@ export default function ServicesPage() {
       </div>
 
       <section id="seo" tabIndex={-1} className={styles.seoSection} aria-labelledby="seo-heading">
+        <SeoFeatureMotion />
         <div className={`container ${styles.seoLayout}`}>
           <div className={styles.websiteCopy}>
             <p className={styles.websiteKicker}>02 / Search Engine Optimisation</p>
