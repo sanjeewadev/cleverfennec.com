@@ -89,3 +89,56 @@
 .buttonArrow { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #171717; flex-shrink: 0; }
 .buttonArrow svg { width: 16px; height: 16px; }
 @media (hover: hover) { .primary:not(:disabled):hover { background: #383838; } .serviceOption:hover { border-color: #171717; } }
+
+/* Enquiry / stage 2: non-blocking form entrance and native control feedback. */
+@keyframes enquiryFormEntrance {
+  from { opacity: .82; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes enquiryFormLabel {
+  from { opacity: .75; }
+  to { opacity: 1; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .fields > .grid > .field, .fields > .serviceGroup, .fields > .field, .fields > .prepare {
+      animation: enquiryFormEntrance linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 40%;
+    }
+    .fields .field > label {
+      animation: enquiryFormLabel linear both;
+      animation-timeline: view(); animation-range: entry 0% entry 35%;
+    }
+    .wrapper:focus-within .fields > .grid > .field,
+    .wrapper:focus-within .fields > .serviceGroup,
+    .wrapper:focus-within .fields > .field,
+    .wrapper:focus-within .fields > .prepare,
+    .wrapper:focus-within .fields .field > label { animation: none; }
+  }
+}
+.fields .field:focus-within > label { color: #a63b0d; }
+.fields .field :is(input, textarea):focus {
+  border-color: #b94a13;
+  box-shadow: 0 0 0 3px rgb(255 107 36 / .09);
+}
+.fields .serviceOption:has(input:checked) { border-color: #b94a13; background: #fff8f3; }
+.fields .serviceOption:has(input:checked) > span { color: #171717; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .fields .field > label { transition: color 180ms ease; }
+  .fields .field :is(input, textarea) { transition: border-color 200ms ease, box-shadow 200ms ease; }
+  .fields .serviceOption { transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease; }
+  .fields .serviceOption input { transition: accent-color 180ms ease; }
+  .fields .serviceOption:has(input:checked) { box-shadow: inset 2px 0 #b94a13; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .fields:not(:disabled) .serviceOption:not(:has(input:checked)):hover { background: #faf9f7; border-color: #707572; }
+}
+@media (max-width: 650px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .fields > .grid > .field, .fields > .serviceGroup, .fields > .field, .fields > .prepare { animation-range: entry 0% entry 25%; }
+}
+@media (forced-colors: active) {
+  .fields .field:focus-within > label { color: CanvasText; }
+  .fields .field :is(input, textarea):focus { border-color: Highlight; box-shadow: none; }
+  .fields .field :is(input, textarea):focus-visible, .fields .serviceOption:focus-within { outline-color: Highlight; }
+  .fields .serviceOption:has(input:checked) { border-color: Highlight; box-shadow: none; }
+}
