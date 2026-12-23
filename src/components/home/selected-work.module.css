@@ -105,9 +105,9 @@
       animation-timeline: view();
       animation-range: entry 0% entry 90%;
     }
-    .project:focus-within .preview,
-    .project:focus-within .details,
-    .project:focus-within .caption,
+    .project:has(:focus-visible) .preview,
+    .project:has(:focus-visible) .details,
+    .project:has(:focus-visible) .caption,
     .section:has(:focus-visible) .intro h2,
     .section:has(:focus-visible) .intro h2 span,
     .section:has(:focus-visible) .intro p { animation: none; }
@@ -142,23 +142,23 @@
 @supports (animation-timeline: view()) and (animation-range: cover 0% cover 100%) {
   @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
     .project {
-      --work-card-travel: 12px;
-      --work-image-travel: 20px;
+      --work-card-travel: 10px;
+      --work-image-travel: 16px;
       animation: work-card-depth linear both;
       animation-timeline: view();
       animation-range: cover 0% cover 100%;
     }
     .project:nth-child(even) {
-      --work-card-travel: 22px;
-      --work-image-travel: 30px;
+      --work-card-travel: 18px;
+      --work-image-travel: 24px;
     }
     .image {
       animation: work-image-depth linear both;
       animation-timeline: --work-project;
       animation-range: cover 0% cover 100%;
     }
-    .project:focus-within,
-    .project:focus-within .image { animation: none; }
+    .project:has(:focus-visible),
+    .project:has(:focus-visible) .image { animation: none; }
   }
 }
 @keyframes work-card-depth {
@@ -183,8 +183,8 @@
     z-index: 2;
     top: 0;
     left: 0;
-    width: 72px;
-    height: 72px;
+    width: 68px;
+    height: 68px;
     border-radius: 50%;
     background: #ff6b24;
     color: #171717;
@@ -198,7 +198,7 @@
     scale: .75;
     transition: opacity 180ms ease, scale 280ms cubic-bezier(.22,1,.36,1);
   }
-  .preview[data-pointer="true"]:hover { cursor: none; }
+  .preview[data-pointer="true"]:hover { cursor: pointer; }
   .preview[data-pointer="true"]:hover .projectCursor { opacity: 1; scale: 1; }
   .projectLink:hover .image {
     transform: translate(var(--depth-x, 0px), var(--depth-y, 0px)) scale(1.045);
@@ -213,3 +213,15 @@
   .projectLink:focus-visible .preview { cursor: pointer; }
 }
 .projectLink:focus-visible, .cta:focus-visible { outline: 2px solid #a84316; outline-offset: 5px; }
+
+/* Final responsive and keyboard safeguards. */
+@media (max-width: 400px) {
+  .details { gap: .65rem; }
+  .details > div { min-width: 0; overflow-wrap: anywhere; }
+  .arrow { width: 2.5rem; height: 2.5rem; }
+  .cta { max-width: 100%; }
+}
+@media (forced-colors: active) {
+  .projectCursor { display: none; }
+  .projectLink:focus-visible, .cta:focus-visible { outline-color: Highlight; }
+}
