@@ -5,6 +5,7 @@ import { contactEmail, contactHref, enquiryHref } from "@/lib/contact";
 import { pageMetadata } from "@/lib/page-metadata";
 import { routes } from "@/lib/site";
 import styles from "./contact.module.css";
+import { NextStepsMotion } from "./next-steps-motion";
 import { ContactHeroMotion } from "./contact-hero-motion";
 
 const description = "Tell Clever Fennec Studio about your business and website project. Get in touch about website design, development, improvements or ongoing website care.";
@@ -82,6 +83,7 @@ export default function ContactPage() {
         </section>
       </div>
       <section className={styles.next} aria-labelledby="next-title">
+        <NextStepsMotion />
         <div className="container">
           <div className={styles.nextLabel}><p>02 / What happens next</p><span className={styles.dot} aria-hidden="true" /></div>
           <div className={styles.nextIntro}>
