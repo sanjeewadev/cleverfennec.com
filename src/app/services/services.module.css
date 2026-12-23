@@ -1612,3 +1612,94 @@
 @media (forced-colors: active) {
   .aiLayout .websiteButton:focus-visible { outline-color: Highlight; }
 }
+
+/* AI feature / stage 2: scroll-controlled illustrative conversation and workflow. */
+@keyframes aiChatAperture {
+  from { clip-path: inset(5% 10% 5% 10%); }
+  to { clip-path: inset(0); }
+}
+@keyframes aiBubbleReveal {
+  from { opacity: 0; translate: var(--bubble-offset, -8px) 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes aiTypingPreview {
+  0%, 100% { opacity: 0; }
+  20%, 75% { opacity: 1; }
+}
+@keyframes aiNodeActivate {
+  from { border-color: #555; background: #303030; }
+  to { border-color: #ff6b24; background: #3b302a; }
+}
+@keyframes aiSignalTravel {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .aiLayout .aiFigure { animation: none; }
+    .aiLayout .aiConversation {
+      view-timeline-name: --ai-chat;
+      animation: aiChatAperture linear both;
+      animation-timeline: --ai-chat;
+      animation-range: entry 0% entry 35%;
+    }
+    .aiLayout .aiMessages > p {
+      animation: aiBubbleReveal linear both;
+      animation-timeline: --ai-chat;
+      animation-range: entry 8% entry 28%;
+      animation-delay: 0s !important;
+    }
+    .aiLayout .aiMessages > p:nth-child(2) { animation-range: entry 30% entry 48%; }
+    .aiLayout .aiMessages > p:nth-child(3) { animation-range: entry 49% entry 65%; }
+    .aiLayout .aiMessages > p:nth-child(4) { animation-range: entry 76% entry 95%; }
+    .aiLayout .aiReply { --bubble-offset: 8px; }
+    .aiLayout .aiMessages { position: relative; }
+    .aiLayout .aiMessages::before,
+    .aiLayout .aiMessages::after {
+      content: "";
+      position: absolute;
+      right: .25rem;
+      width: 38px;
+      height: 20px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 10px 10px, #b8c9c0 1.5px, transparent 2px),
+                  radial-gradient(circle at 19px 10px, #b8c9c0 1.5px, transparent 2px),
+                  radial-gradient(circle at 28px 10px, #b8c9c0 1.5px, transparent 2px), #29483b;
+      pointer-events: none;
+      animation: aiTypingPreview linear both;
+      animation-timeline: --ai-chat;
+    }
+    .aiLayout .aiMessages::before { top: 2px; animation-range: entry 20% entry 32%; }
+    .aiLayout .aiMessages::after { bottom: 0; animation-range: entry 65% entry 77%; }
+    .aiLayout .aiWorkflow { view-timeline-name: --ai-workflow; }
+    .aiLayout .aiNode {
+      animation: aiNodeActivate linear both;
+      animation-timeline: --ai-workflow;
+      animation-range: entry 0% entry 25%;
+    }
+    .aiLayout .aiNode:nth-child(2) { animation-range: entry 35% entry 55%; }
+    .aiLayout .aiNode:nth-child(3) { animation-range: entry 65% entry 85%; }
+    .aiLayout .aiNode:not(:last-child)::after {
+      animation: aiSignalTravel linear both;
+      animation-timeline: --ai-workflow;
+      animation-range: entry 25% entry 35%;
+      transform-origin: left;
+      border-top-style: solid;
+    }
+    .aiLayout .aiNode:nth-child(2)::after { animation-range: entry 55% entry 65%; }
+  }
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .aiLayout .aiConversation { animation-range: entry 0% entry 25%; }
+    .aiLayout .aiMessages > p:nth-child(n) {
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .aiLayout .aiMessages::before, .aiLayout .aiMessages::after { display: none; }
+  }
+}
+.aiSection:focus .aiFigure *, .aiSection:has(:focus-visible) .aiFigure * { animation: none; }
+.aiSection:focus .aiMessages::before, .aiSection:focus .aiMessages::after,
+.aiSection:has(:focus-visible) .aiMessages::before, .aiSection:has(:focus-visible) .aiMessages::after { display: none; }
+@media (forced-colors: active) {
+  .aiLayout .aiFigure, .aiLayout .aiFigure *, .aiLayout .aiNode::after { animation: none; }
+}
