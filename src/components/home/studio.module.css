@@ -130,6 +130,8 @@
       animation-timeline: view();
       animation-range: entry 0% entry 80%;
     }
+    .section:focus-visible .statement h2,
+    .section:focus-visible .statement h2 span,
     .section:has(:focus-visible) .statement h2,
     .section:has(:focus-visible) .statement h2 span,
     .section:has(:focus-visible) .copy p,
@@ -174,15 +176,15 @@
       animation-range: entry 35% entry 85%;
     }
     .portrait figcaption span { animation-range: entry 45% entry 95%; }
-    .section:focus-within .image,
-    .section:focus-within .portrait figcaption strong,
-    .section:focus-within .portrait figcaption span { animation: none; }
+    .section:has(:focus-visible) .image,
+    .section:has(:focus-visible) .portrait figcaption strong,
+    .section:has(:focus-visible) .portrait figcaption span { animation: none; }
   }
 }
 @keyframes studio-portrait-depth {
-  from { scale: 1.09; translate: 0 2%; }
+  from { scale: 1.07; translate: 0 1.5%; }
   50% { scale: 1.055; translate: 0 0; }
-  to { scale: 1.09; translate: 0 -2%; }
+  to { scale: 1.07; translate: 0 -1.5%; }
 }
 @keyframes studio-caption-depth {
   from { translate: 0 8px; }
@@ -197,13 +199,13 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(ellipse 420px 340px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 107 36 / .085), transparent 100%);
+    background: radial-gradient(ellipse 420px 340px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 107 36 / .065), transparent 100%);
     opacity: 0;
     transition: opacity 450ms ease;
   }
   .section[data-lit="true"]::after { opacity: 1; }
   .frame:hover .image {
-    transform: translate(var(--portrait-x, 0px), var(--portrait-y, 0px)) scale(1.06);
+    transform: translate(var(--portrait-x, 0px), var(--portrait-y, 0px)) scale(1.045);
   }
   .studioLink { transition: background 240ms ease; }
   .studioLink svg { transition: transform 350ms cubic-bezier(.22,1,.36,1); }
@@ -213,3 +215,16 @@
   .studioLink:focus-visible svg { transform: none; }
 }
 .studioLink:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+
+/* Final narrow-screen and high-contrast safeguards. */
+@media (max-width: 400px) {
+  .statement h2 { font-size: clamp(1.875rem, 9vw, 2.25rem); }
+  .layout { gap: 1.75rem; }
+  .portrait figcaption { overflow-wrap: anywhere; }
+  .studioLink { max-width: 100%; }
+}
+@media (forced-colors: active) {
+  .section::before, .section::after, .footer::before { display: none; }
+  .footer { border-top-color: CanvasText; }
+  .studioLink:focus-visible { outline-color: Highlight; }
+}
