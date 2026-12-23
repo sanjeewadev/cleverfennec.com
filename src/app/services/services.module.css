@@ -1886,3 +1886,25 @@
 @media (forced-colors: active) {
   .approachFeature .approachStages li::after { display: none; }
 }
+
+/* Services approach / stage 3: localized pointer light and editorial micro-interactions. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .approachFeature .approachStages li { position: relative; isolation: isolate; }
+  .approachFeature .approachStages li::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 190px 100px at var(--step-x, 50%) var(--step-y, 50%), rgb(255 107 36 / .065), transparent 100%);
+    opacity: 0;
+    transition: opacity 350ms ease;
+  }
+  .approachFeature .approachStages li[data-lit="true"]::before { opacity: 1; }
+  .approachFeature .approachStages h3 { transition: transform 320ms cubic-bezier(.22,1,.36,1); }
+  .approachFeature .approachStages li:hover h3 { transform: translateX(3px); }
+  .approachFeature .approachIcon { transition: transform 320ms cubic-bezier(.22,1,.36,1); }
+  .approachFeature .approachStages li:hover .approachIcon { transform: translate(2px,-2px) rotate(-5deg) scale(1.05); }
+  .approachFeature .approachMotto span { transition: transform 320ms cubic-bezier(.22,1,.36,1); }
+  .approachFeature .approachMotto:hover span { transform: scale(1.25); }
+}
