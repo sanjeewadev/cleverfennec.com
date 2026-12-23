@@ -962,3 +962,76 @@
   .collaboration .collaborationCaption, .collaboration .collaborationBenefits li { border-color: CanvasText; }
   .collaboration .founderDot { background: CanvasText; }
 }
+
+/* Why work with us / stage 2: sculptural aperture and layered depth. */
+@keyframes aboutCollabAperture {
+  from { clip-path: inset(10% 14% 10% 14%); }
+  to { clip-path: inset(0); }
+}
+@keyframes aboutCollabIvoryEntry {
+  from { translate: -7px 3px; opacity: .65; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes aboutCollabOrangeEntry {
+  from { translate: 7px -3px; opacity: .65; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes aboutCollabShadowEntry {
+  from { scale: .85 1; opacity: .4; }
+  to { scale: 1; opacity: 1; }
+}
+@keyframes aboutCollabDepth {
+  from { translate: 0 5px; }
+  to { translate: 0 -5px; }
+}
+@keyframes aboutCollabScale {
+  from { scale: .97; }
+  to { scale: 1; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .collaboration .collaborationStage {
+      view-timeline-name: --about-collab-stage;
+      animation: aboutCollabAperture linear both;
+      animation-timeline: --about-collab-stage;
+      animation-range: entry 0% entry 65%;
+    }
+    .collaboration .collaborationSculpture {
+      animation: aboutCollabScale linear both;
+      animation-timeline: --about-collab-stage;
+      animation-range: entry 0% entry 65%;
+    }
+    .collaboration .collaborationIvory {
+      animation: aboutCollabIvoryEntry linear both;
+      animation-timeline: --about-collab-stage;
+      animation-range: entry 5% entry 48%;
+    }
+    .collaboration .collaborationOrange {
+      animation: aboutCollabOrangeEntry linear both;
+      animation-timeline: --about-collab-stage;
+      animation-range: entry 10% entry 55%;
+    }
+    .collaboration .collaborationShadow {
+      transform-box: fill-box; transform-origin: center;
+      animation: aboutCollabShadowEntry linear both;
+      animation-timeline: --about-collab-stage;
+      animation-range: entry 0% entry 55%;
+    }
+  }
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .collaboration .collaborationSculpture {
+      animation: aboutCollabScale linear both, aboutCollabDepth linear both;
+      animation-timeline: --about-collab-stage, --about-collab-stage;
+      animation-range: entry 0% entry 65%, cover 0% cover 100%;
+    }
+  }
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .collaboration .collaborationStage, .collaboration .collaborationSculpture { animation-range: entry 0% entry 45%; }
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .collaboration .collaborationStage, .collaboration .collaborationSculpture,
+  .collaboration .collaborationIvory, .collaboration .collaborationOrange, .collaboration .collaborationShadow {
+    animation: none; translate: none; scale: none;
+  }
+}
