@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AboutHero } from "./about-hero";
+import { FounderMotion } from "./founder-motion";
 import { CollaborationVisual } from "./collaboration-visual";
 import { Arrow } from "@/components/ui/arrow";
 import { pageMetadata } from "@/lib/page-metadata";
@@ -129,6 +130,7 @@ export default function AboutPage() {
           tabIndex={-1}
           className={`container ${styles.founder}`}
           aria-labelledby="founder-name">
+          <FounderMotion />
           <div className={styles.founderCopy}>
             <p className={styles.founderKicker}>01 / Behind the studio</p>
             <h2 id="founder-name">
