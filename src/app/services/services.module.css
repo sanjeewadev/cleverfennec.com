@@ -979,3 +979,55 @@
 @media (max-width: 900px) { .faqLayout { grid-template-columns: minmax(0,1fr); } }
 .finalContactEmail a { display: inline-block; padding-block: .65rem; }
 .finalContact a:focus-visible { outline: 2px solid #171717; outline-offset: 4px; }
+
+/* Services hero / stage 2: aperture and independent architectural depth.
+   The frame keeps its original dimensions throughout the animation. */
+@keyframes servicesArtworkAperture {
+  from { clip-path: inset(8% 19% 8% 19%); scale: .985; }
+  to { clip-path: inset(0); scale: 1; }
+}
+@keyframes servicesArtworkSettle {
+  from { translate: 0 9px; opacity: .75; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes servicesArtworkDepth {
+  from { translate: 0 1.5%; scale: 1.035; }
+  to { translate: 0 -1.5%; scale: 1.035; }
+}
+@keyframes servicesFormsDepth {
+  from { transform: translateY(3px); }
+  to { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .heroArtwork {
+    animation: servicesArtworkAperture 950ms cubic-bezier(.22,1,.36,1) 180ms backwards;
+  }
+  .heroForms {
+    animation: servicesArtworkSettle 780ms cubic-bezier(.22,1,.36,1) 330ms backwards;
+  }
+  .hero:focus-within .heroArtwork, .hero:focus-within .heroForms { animation: none; }
+}
+@supports (animation-timeline: view()) and (animation-range: cover 0% cover 100%) {
+  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .heroArtwork { view-timeline-name: --services-artwork; }
+    .heroArtwork svg {
+      transform-origin: center;
+      animation: servicesArtworkDepth linear both;
+      animation-timeline: --services-artwork;
+      animation-range: cover 0% cover 100%;
+    }
+    .heroForms {
+      animation: servicesArtworkSettle 780ms cubic-bezier(.22,1,.36,1) 330ms backwards, servicesFormsDepth linear both;
+      animation-timeline: auto, --services-artwork;
+      animation-range: normal, cover 0% cover 100%;
+    }
+    .hero:focus-within .heroArtwork svg { animation: none; }
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .heroArtwork { animation-duration: 560ms; animation-delay: 100ms; }
+  .heroForms { animation-duration: 480ms; animation-delay: 180ms; }
+}
+@media (forced-colors: active) {
+  .heroArtwork, .heroArtwork svg, .heroForms { animation: none; }
+}
