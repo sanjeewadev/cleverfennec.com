@@ -330,3 +330,63 @@
 @media (prefers-reduced-motion: reduce) {
   .collaborationSculpture { transform: none; transition: none; }
 }
+
+/* About hero / stage 1: kinetic typography and editorial entrance. */
+@keyframes aboutHeroType {
+  from { clip-path: inset(100% -6% -18% -6%); translate: 0 16px; }
+  to { clip-path: inset(-18% -6% -18% -6%); translate: 0 0; }
+}
+@keyframes aboutHeroRise {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes aboutHeroRule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes aboutHeroDot {
+  from { opacity: 0; scale: .3; }
+  to { opacity: 1; scale: 1; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .aboutHero .aboutHeroIntro, .aboutHero .aboutSculpture { animation: none; }
+  .aboutHero .aboutBreadcrumb { animation: aboutHeroRise 420ms cubic-bezier(.22,1,.36,1) both; }
+  .aboutHero .aboutKicker { animation: aboutHeroType 650ms cubic-bezier(.22,1,.36,1) 80ms both; }
+  .aboutHero .aboutHeroIntro h1 { animation: aboutHeroType 850ms cubic-bezier(.22,1,.36,1) 130ms both; }
+  .aboutHero .aboutHeroIntro h1 span { animation: aboutHeroType 850ms cubic-bezier(.22,1,.36,1) 240ms both; }
+  .aboutHero .aboutDescription { animation: aboutHeroRise 650ms cubic-bezier(.22,1,.36,1) 320ms both; }
+  .aboutHero .aboutHeroButton { animation: aboutHeroRise 650ms cubic-bezier(.22,1,.36,1) 420ms both; }
+  .aboutHero .aboutStage { animation: aboutHeroRise 800ms cubic-bezier(.22,1,.36,1) 220ms both; }
+  .aboutHero .aboutStageDot { animation: aboutHeroDot 500ms cubic-bezier(.22,1,.36,1) 600ms both; }
+  .aboutHero .aboutHeroFoot { position: relative; border-top-color: transparent; }
+  .aboutHero .aboutHeroFoot::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px;
+    background: #d2d5d2; transform-origin: left; pointer-events: none;
+    animation: aboutHeroRule 800ms cubic-bezier(.22,1,.36,1) 400ms both;
+  }
+  .aboutHero .aboutHeroFoot > span { animation: aboutHeroRise 600ms cubic-bezier(.22,1,.36,1) 480ms both; }
+  .aboutHero .aboutHeroFoot > span:last-child { animation-delay: 560ms; }
+  .aboutHero:has(:focus-visible) *, .aboutHero:has(:focus-visible) .aboutHeroFoot::before { animation: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .aboutHero .aboutHeroFoot { view-timeline-name: --about-hero-foot; }
+    .aboutHero .aboutHeroFoot::before, .aboutHero .aboutHeroFoot > span {
+      animation-timeline: --about-hero-foot; animation-delay: 0ms;
+      animation-range: entry 0% entry 75%;
+    }
+    .aboutHero .aboutHeroFoot > span:last-child { animation-delay: 0ms; animation-range: entry 10% entry 85%; }
+  }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .aboutHero .aboutHeroIntro h1, .aboutHero .aboutHeroIntro h1 span { animation-duration: 650ms; }
+  .aboutHero .aboutHeroIntro h1 span { animation-delay: 180ms; }
+  .aboutHero .aboutDescription, .aboutHero .aboutHeroButton { animation-delay: 240ms; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .aboutHero .aboutHeroIntro, .aboutHero .aboutSculpture { animation: none; }
+}
+@media (forced-colors: active) {
+  .aboutHero .aboutHeroFoot { border-color: CanvasText; }
+  .aboutHero .aboutHeroButton { border: 1px solid ButtonText; }
+}
