@@ -6,20 +6,6 @@ import styles from "./contact.module.css";
 import { ContactMotion } from "./contact-motion";
 
 export function Contact() {
-  return () => {
-      reset();
-      section.style.removeProperty("--light-x");
-      section.style.removeProperty("--light-y");
-      section.removeEventListener("pointermove", move);
-      section.removeEventListener("pointerleave", reset);
-      section.removeEventListener("pointercancel", reset);
-      media.removeEventListener("change", reset);
-      window.removeEventListener("blur", reset);
-      window.removeEventListener("scroll", reset);
-      window.removeEventListener("resize", reset);
-      document.removeEventListener("visibilitychange", reset);
-    };
-  }, []);
   return (
     <section id="contact" tabIndex={-1} className={styles.section} aria-labelledby="contact-heading">
       <ContactMotion />
