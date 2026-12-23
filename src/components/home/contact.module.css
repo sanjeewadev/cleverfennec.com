@@ -152,3 +152,31 @@
   .section::before, .footer::before { display: none; }
   .footer { border-top-color: CanvasText; }
 }
+
+/* Pointer response is independent of the scroll-driven entrance translation. */
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .section::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse 360px 260px at var(--light-x, 50%) var(--light-y, 50%), rgb(255 240 211 / .15), transparent 100%);
+    opacity: 0;
+    transition: opacity 350ms ease;
+  }
+  .section[data-lit="true"]::after { opacity: 1; }
+  .button {
+    transform: translate(var(--magnet-x, 0px), var(--magnet-y, 0px));
+    transition: transform 260ms cubic-bezier(.22,1,.36,1), background 220ms ease;
+  }
+  .button svg { transition: transform 300ms cubic-bezier(.22,1,.36,1); }
+  .button:hover svg { transform: translate(4px,-3px); }
+  .button:focus-visible, .button:focus-visible svg { transform: none; }
+  .email { transition: text-decoration-color 220ms ease; }
+}
+.button:focus-visible, .email:focus-visible { outline: 2px solid #171717; outline-offset: 5px; }
+@media (forced-colors: active) {
+  .section::after { display: none; }
+  .button:focus-visible, .email:focus-visible { outline-color: Highlight; }
+}
