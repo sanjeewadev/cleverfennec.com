@@ -311,3 +311,28 @@
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .hero .heroIntro, .hero .arrowDot, .hero .heroArrow svg { animation: none; translate: none; }
 }
+
+/* Contact hero / stage 3: ambient light and magnetic scroll cue. */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hero { position: relative; isolation: isolate; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 300px 210px at var(--hero-light-x,50%) var(--hero-light-y,50%), rgb(255 107 36 / .065), transparent);
+    opacity: 0; transition: opacity 400ms ease;
+  }
+  .hero[data-lit="true"]::before { opacity: 1; }
+  .hero .heroArrow {
+    transform: translate(var(--cue-x,0px),var(--cue-y,0px));
+    transition: transform 320ms cubic-bezier(.22,1,.36,1), background-color 240ms ease, border-color 240ms ease;
+  }
+  .hero .heroArrow[data-magnetic="true"] { background: #fff4eb; border-color: #d65a20; }
+  .hero .heroArrow[data-magnetic="true"]::before { border-color: #d65a20; }
+  .hero .heroArrow[data-magnetic="true"] svg { animation: none; transform: translateY(3px); }
+  .hero .arrowDot { transition: box-shadow 300ms ease; }
+  .hero .heroArrow[data-magnetic="true"] .arrowDot { box-shadow: 0 0 0 4px #fff4eb, 0 0 0 6px rgb(255 107 36 / .12); }
+  .hero .heroArrow:focus-visible { transform: none; }
+  .hero:focus-within::before { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .hero .heroArrow, .hero .heroArrow svg { transform: none; transition: none; }
+}
