@@ -14,8 +14,8 @@
 .intro h2 { font-size: clamp(2.25rem, 4.5vw, 4rem); font-weight: 600; line-height: 1.08; letter-spacing: -.055em; }
 .intro h2 span { display: block; color: #707572; }
 .intro p { max-width: 44ch; color: #555957; font-size: clamp(.875rem, 1.2vw, 1rem); line-height: 1.65; }
-.steps { position: relative; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(1rem, 3vw, 3rem); list-style: none; margin: 0; padding: 0; }
-.steps::before { content: ""; position: absolute; top: 6px; left: 6px; right: 0; height: 1px; background: #c6cac6; transform-origin: left; }
+.steps { --step-gap: clamp(1rem, 3vw, 3rem); position: relative; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--step-gap); list-style: none; margin: 0; padding: 0; }
+.steps::before { content: ""; position: absolute; top: 6px; left: 6px; right: calc((100% - 3 * var(--step-gap)) / 4 - 6px); height: 1px; background: #c6cac6; transform-origin: left; }
 .step { position: relative; min-width: 0; }
 .dot { position: relative; display: block; width: 13px; height: 13px; border: 1px solid #858a85; background: #f8f9f9; border-radius: 50%; }
 .step:first-child .dot { background: #ff6b24; border-color: #ff6b24; }
@@ -28,7 +28,7 @@
 @media (max-width: 760px) {
   .intro { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
   .steps { grid-template-columns: minmax(0,1fr); gap: 1.75rem; }
-  .steps::before { top: 6px; bottom: 6px; left: 6px; right: auto; height: auto; width: 1px; transform-origin: top; }
+  .steps::before { top: 10px; bottom: 6px; left: 6px; right: auto; height: auto; width: 1px; transform-origin: top; }
   .step { display: grid; grid-template-columns: 13px minmax(0,1fr); gap: 1.25rem; }
   .dot { margin-top: 4px; }
   .content { padding-top: 0; gap: .5rem; }
@@ -125,7 +125,22 @@
   }
   @media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
     .steps { gap: 1.75rem; }
-    .steps::after { top: 10px; bottom: 6px; left: 6px; right: auto; width: 1px; height: auto; transform-origin: top; animation-name: approach-progress-vertical; animation-range: cover 0% cover 100%; }
+    .steps::after { display: none; }
+    .step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 6px;
+      width: 1px;
+      height: calc(100% + 1.75rem);
+      background: #ff6b24;
+      transform-origin: top;
+      pointer-events: none;
+      z-index: -1;
+      animation: approach-progress-vertical linear both;
+      animation-timeline: --approach-mobile-step;
+      animation-range: entry 35% cover 50%;
+    }
     .step:not(:first-child) .dot { animation-timeline: --approach-mobile-step; animation-range: entry 0% entry 35%; }
     .number { animation-timeline: --approach-mobile-step, --approach-mobile-step; animation-range: entry 0% entry 65%, entry 0% entry 35%; }
   }
@@ -150,17 +165,27 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(ellipse 150px 120px at var(--step-x, 50%) var(--step-y, 50%), rgb(255 107 36 / .075), transparent 100%);
+    background: radial-gradient(ellipse 150px 120px at var(--step-x, 50%) var(--step-y, 50%), rgb(255 107 36 / .06), transparent 100%);
     opacity: 0;
     transition: opacity 350ms ease;
   }
   .step[data-lit="true"]::before { opacity: 1; }
   .icon, .content h3 { transition: transform 350ms cubic-bezier(.22,1,.36,1), color 250ms ease; }
   .dot { transition: transform 350ms cubic-bezier(.22,1,.36,1); }
-  .step:hover .icon { transform: translateY(-3px) scale(1.06); color: #a84316; }
+  .step:hover .icon { transform: translateY(-2px) scale(1.04); color: #a84316; }
   .step:hover .content h3 { transform: translateX(3px); }
-  .step:hover .dot { transform: scale(1.18); }
+  .step:hover .dot { transform: scale(1.12); }
 }
 @media (forced-colors: active) {
   .step::before { display: none; }
+}
+
+@media (max-width: 400px) {
+  .intro h2 { font-size: clamp(1.875rem, 9vw, 2.25rem); }
+  .step { gap: 1rem; }
+  .content p { overflow-wrap: anywhere; }
+}
+@media (forced-colors: active) {
+  .step::after { display: none; }
+  .number { animation: none; color: CanvasText; }
 }
