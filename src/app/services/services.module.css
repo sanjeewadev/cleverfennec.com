@@ -1372,3 +1372,91 @@
 @media (forced-colors: active) {
   .seoLayout .websiteButton:focus-visible { outline-color: Highlight; }
 }
+
+/* SEO feature / stage 2: coordinated illustrative data storytelling. */
+@keyframes seoPanelAperture {
+  from { clip-path: inset(5% 9% 5% 9%); translate: 0 8px; }
+  to { clip-path: inset(0); translate: 0 0; }
+}
+@keyframes seoAreaReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes seoCheckActivate {
+  from { background: transparent; border-color: #a6aaa5; color: #555957; scale: .9; }
+  to { background: #fff1e8; border-color: #a84316; color: #a84316; scale: 1; }
+}
+@keyframes seoPanelDepth {
+  from { translate: 0 5px; }
+  to { translate: 0 -5px; }
+}
+@keyframes seoSearchDepth {
+  from { translate: 0 9px; }
+  to { translate: 0 -9px; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .seoLayout .seoFigure { animation: none; }
+    .seoLayout .seoPanel { view-timeline-name: --seo-panel; }
+    .seoLayout .seoPanel {
+      animation: seoPanelAperture linear both;
+      animation-timeline: --seo-panel;
+      animation-range: entry 0% entry 45%;
+    }
+    .seoLayout .seoChart { view-timeline-name: --seo-chart; }
+    .seoLayout .seoTrend {
+      stroke-dasharray: 1;
+      animation: seoDraw linear both;
+      animation-timeline: --seo-chart;
+      animation-range: entry 5% entry 85%;
+    }
+    .seoLayout .seoChart path:not(.seoTrend) {
+      animation: seoAreaReveal linear both;
+      animation-timeline: --seo-chart;
+      animation-range: entry 5% entry 85%;
+    }
+    .seoLayout .seoChecks { view-timeline-name: --seo-checks; }
+    .seoLayout .seoCheck {
+      animation: seoCheckActivate linear both;
+      animation-timeline: --seo-checks;
+      animation-range: entry 0% entry 35%;
+    }
+    .seoLayout .seoChecks > div:nth-child(2) .seoCheck { animation-range: entry 20% entry 55%; }
+    .seoLayout .seoChecks > div:nth-child(3) .seoCheck { animation-range: entry 40% entry 75%; }
+    .seoLayout .seoSearch {
+      view-timeline-name: --seo-search;
+      animation: seoPanelAperture linear both;
+      animation-timeline: --seo-search;
+      animation-range: entry 0% entry 65%;
+    }
+    .seoLayout .seoSearch > * {
+      animation: seoFeatureRise linear both;
+      animation-timeline: --seo-search;
+      animation-range: entry 15% entry 65%;
+    }
+    .seoLayout .seoSearch strong { animation-range: entry 25% entry 75%; }
+    .seoLayout .seoSkeleton { animation: seoAreaReveal linear both; animation-timeline: --seo-search; animation-range: entry 35% entry 80%; }
+    .seoLayout .seoSkeleton:last-child { animation-range: entry 45% entry 90%; }
+  }
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .seoLayout .seoPanel {
+      animation: seoPanelAperture linear both, seoPanelDepth linear both;
+      animation-timeline: --seo-panel, --seo-panel;
+      animation-range: entry 0% entry 45%, cover 0% cover 100%;
+    }
+    .seoLayout .seoSearch {
+      animation: seoPanelAperture linear both, seoSearchDepth linear both;
+      animation-timeline: --seo-search, --seo-search;
+      animation-range: entry 0% entry 65%, cover 0% cover 100%;
+    }
+  }
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .seoLayout .seoPanel, .seoLayout .seoSearch { animation-range: entry 0% entry 40%; }
+    .seoLayout .seoTrend, .seoLayout .seoChart path:not(.seoTrend) { animation-range: entry 0% entry 65%; }
+  }
+}
+.seoSection:focus .seoFigure *,
+.seoSection:has(:focus-visible) .seoFigure * { animation: none; }
+@media (forced-colors: active) {
+  .seoLayout .seoFigure, .seoLayout .seoFigure * { animation: none; }
+}
