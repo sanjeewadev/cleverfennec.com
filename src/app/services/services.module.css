@@ -1512,3 +1512,103 @@
   .seoLayout .seoTrend { stroke: CanvasText; stroke-dasharray: none; stroke-dashoffset: 0; }
   .seoLayout .seoCheck { border-color: CanvasText; color: CanvasText; }
 }
+
+/* AI feature / stage 1: dark editorial entrance, isolated from other services. */
+@keyframes aiFeatureCanvas {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes aiFeatureType {
+  from { clip-path: inset(100% -5% -18% -5%); translate: 0 14px; }
+  to { clip-path: inset(-18% -5% -18% -5%); translate: 0 0; }
+}
+@keyframes aiFeatureRise {
+  from { translate: 0 10px; }
+  to { translate: 0 0; }
+}
+@keyframes aiFeatureRule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .aiSection { position: relative; isolation: isolate; view-timeline-name: --ai-section; }
+    .aiSection::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(180deg, #302b28, #171717 65%);
+      animation: aiFeatureCanvas linear both;
+      animation-timeline: --ai-section;
+      animation-range: entry 0% entry 65%;
+    }
+    .aiLayout .websiteCopy { view-timeline-name: --ai-copy; }
+    .aiLayout .websiteKicker {
+      animation: aiFeatureRise linear both;
+      animation-timeline: --ai-copy;
+      animation-range: entry 0% entry 30%;
+    }
+    .aiLayout .websiteCopy h2, .aiLayout .websiteCopy h2 span {
+      animation: aiFeatureType linear both;
+      animation-timeline: --ai-copy;
+      animation-range: entry 0% entry 40%;
+    }
+    .aiLayout .websiteCopy h2 span { animation-range: entry 8% entry 52%; }
+    .aiLayout .websiteDescription {
+      animation: aiFeatureRise linear both;
+      animation-timeline: --ai-copy;
+      animation-range: entry 15% entry 55%;
+    }
+    .aiLayout .websiteOfferings {
+      position: relative;
+      border-top-color: transparent;
+      view-timeline-name: --ai-offers;
+    }
+    .aiLayout .websiteOfferings::before {
+      content: "";
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      background: #414141;
+      transform-origin: left;
+      animation: aiFeatureRule linear both;
+      animation-timeline: --ai-offers;
+      animation-range: entry 0% entry 40%;
+    }
+    .aiLayout .websiteOfferings li {
+      animation: aiFeatureRise linear both;
+      animation-timeline: --ai-offers;
+      animation-range: entry 0% entry 40%;
+    }
+    .aiLayout .websiteOfferings li:nth-child(2) { animation-range: entry 10% entry 50%; }
+    .aiLayout .websiteOfferings li:nth-child(3) { animation-range: entry 20% entry 60%; }
+    .aiLayout .websiteOfferings li:nth-child(4) { animation-range: entry 30% entry 70%; }
+    .aiLayout .websiteButton, .aiLayout .websiteCaption {
+      animation: aiFeatureRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .aiSection:focus .websiteCopy *,
+    .aiSection:has(:focus-visible) .websiteCopy *,
+    .aiSection:focus .websiteOfferings::before,
+    .aiSection:has(:focus-visible) .websiteOfferings::before { animation: none; }
+  }
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .aiLayout .websiteCopy h2, .aiLayout .websiteCopy h2 span,
+    .aiLayout .websiteKicker, .aiLayout .websiteDescription { animation: none; }
+    .aiLayout .websiteOfferings li:nth-child(n) {
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+.aiLayout .websiteButton:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .aiLayout .websiteOfferings li span { transition: color 220ms ease, transform 260ms cubic-bezier(.22,1,.36,1); }
+  .aiLayout .websiteOfferings li:hover span { color: #ff6b24; transform: translate(2px,-2px); }
+}
+@media (forced-colors: active) {
+  .aiLayout .websiteButton:focus-visible { outline-color: Highlight; }
+}
