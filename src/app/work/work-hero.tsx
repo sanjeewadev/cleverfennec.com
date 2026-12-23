@@ -2,31 +2,96 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { PointerEvent } from "react";
+import { useEffect, useRef } from "react";
 import { Arrow } from "@/components/ui/arrow";
 import { selectedProjects } from "@/lib/home-content";
 import { projectPath, routes } from "@/lib/site";
 import styles from "./work.module.css";
 
 export function WorkHero() {
-  function move(event: PointerEvent<HTMLDivElement>) {
-    if (
-      event.pointerType !== "mouse" ||
-      !window.matchMedia("(min-width: 901px) and (prefers-reduced-motion: no-preference)").matches
-    ) return;
-
-    const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty("--work-x", `${((event.clientX - rect.left) / rect.width - .5) * 14}px`);
-    event.currentTarget.style.setProperty("--work-y", `${((event.clientY - rect.top) / rect.height - .5) * 14}px`);
-  }
-
-  function reset(event: PointerEvent<HTMLDivElement>) {
-    event.currentTarget.style.removeProperty("--work-x");
-    event.currentTarget.style.removeProperty("--work-y");
-  }
+  const heroRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const hero = heroRef.current;
+    const stage = hero?.querySelector<HTMLElement>(`.${styles.workStage}`);
+    const button = hero?.querySelector<HTMLAnchorElement>(`.${styles.workHeroButton}`);
+    if (!hero || !stage || !button) return;
+    const media = window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
+    let frame = 0, x = 0, y = 0;
+    let lit = false, magnetic = false;
+    const clearStage = () => {
+      if (!lit) return;
+      lit = false;
+      stage.removeAttribute("data-lit");
+      for (const name of ["--work-x", "--work-y", "--work-rx", "--work-ry", "--light-x", "--light-y"]) stage.style.removeProperty(name);
+    };
+    const clearButton = () => {
+      if (!magnetic) return;
+      magnetic = false;
+      button.style.removeProperty("--magnet-x");
+      button.style.removeProperty("--magnet-y");
+    };
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      clearStage();
+      clearButton();
+    };
+    const move = (event: PointerEvent) => {
+      if (!media.matches || event.pointerType !== "mouse") { reset(); return; }
+      x = event.clientX; y = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (!media.matches || document.hidden) { reset(); return; }
+        const rect = stage.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0 && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) {
+          const nx = (x - rect.left) / rect.width - .5;
+          const ny = (y - rect.top) / rect.height - .5;
+          stage.style.setProperty("--work-x", `${nx * 12}px`);
+          stage.style.setProperty("--work-y", `${ny * 10}px`);
+          stage.style.setProperty("--work-rx", `${-ny * 2}deg`);
+          stage.style.setProperty("--work-ry", `${nx * 3}deg`);
+          stage.style.setProperty("--light-x", `${x - rect.left}px`);
+          stage.style.setProperty("--light-y", `${y - rect.top}px`);
+          if (!lit) { lit = true; stage.setAttribute("data-lit", "true"); }
+        } else clearStage();
+        const target = button.getBoundingClientRect();
+        const transform = magnetic ? getComputedStyle(button).transform : "none";
+        const matrix = transform === "none" ? null : new DOMMatrixReadOnly(transform);
+        const dx = x - (target.left - (matrix?.m41 ?? 0) + target.width / 2);
+        const dy = y - (target.top - (matrix?.m42 ?? 0) + target.height / 2);
+        if (Math.abs(dx) < target.width / 2 + 16 && Math.abs(dy) < target.height / 2 + 16 && !button.matches(":focus-visible")) {
+          magnetic = true;
+          button.style.setProperty("--magnet-x", `${Math.max(-4, Math.min(4, dx * .07))}px`);
+          button.style.setProperty("--magnet-y", `${Math.max(-3, Math.min(3, dy * .07))}px`);
+        } else clearButton();
+      });
+    };
+    hero.addEventListener("pointermove", move);
+    hero.addEventListener("pointerleave", reset);
+    hero.addEventListener("pointercancel", reset);
+    hero.addEventListener("focusin", reset);
+    media.addEventListener("change", reset);
+    window.addEventListener("scroll", reset, { passive: true });
+    window.addEventListener("resize", reset);
+    window.addEventListener("blur", reset);
+    document.addEventListener("visibilitychange", reset);
+    return () => {
+      reset();
+      hero.removeEventListener("pointermove", move);
+      hero.removeEventListener("pointerleave", reset);
+      hero.removeEventListener("pointercancel", reset);
+      hero.removeEventListener("focusin", reset);
+      media.removeEventListener("change", reset);
+      window.removeEventListener("scroll", reset);
+      window.removeEventListener("resize", reset);
+      window.removeEventListener("blur", reset);
+      document.removeEventListener("visibilitychange", reset);
+    };
+  }, []);
 
   return (
-    <header className={styles.workHero}>
+    <header ref={heroRef} className={styles.workHero}>
       <div className="container">
         <nav className={styles.workBreadcrumb} aria-label="Breadcrumb">
           <Link href={routes.home}>Home</Link>
@@ -47,9 +112,6 @@ export function WorkHero() {
 
         <div
           className={styles.workStage}
-          onPointerMove={move}
-          onPointerLeave={reset}
-          onPointerCancel={reset}
         >
           <div className={styles.workPreviews}>
             {selectedProjects.map((project) => (
