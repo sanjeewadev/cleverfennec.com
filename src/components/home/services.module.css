@@ -72,3 +72,71 @@
 @media (hover:hover) { .contact:hover { text-decoration: underline; } .trigger:hover .name { color: #171717; } }
 @media (max-width: 760px) { .intro, .layout { grid-template-columns: minmax(0,1fr); gap: 1.25rem; } .trigger { padding-block: 1rem; } .visual { aspect-ratio: 1.2; } }
 @media (prefers-reduced-motion: reduce) { .visual { animation: none; } }
+
+/* Editorial entrance: native view timelines, with a fully visible fallback.
+   Animate stable wrappers, not the keyed service artwork or accordion rows. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 30%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .intro {
+      view-timeline-name: --services-intro;
+      view-timeline-axis: block;
+    }
+    .intro h2 {
+      animation: services-type-aperture linear both;
+      animation-timeline: --services-intro;
+      animation-range: entry 0% cover 25%;
+    }
+    .intro h2 span {
+      animation: services-second-line linear both;
+      animation-timeline: --services-intro;
+      animation-range: entry 15% cover 30%;
+    }
+    .intro p {
+      animation: services-support linear both;
+      animation-timeline: --services-intro;
+      animation-range: entry 10% cover 30%;
+    }
+    .layout {
+      view-timeline-name: --services-layout;
+      view-timeline-axis: block;
+    }
+    .list {
+      animation: services-list-rule linear both;
+      animation-timeline: --services-layout;
+      animation-range: entry 0% cover 22%;
+    }
+    .figure {
+      animation: services-preview-aperture linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    .section:focus-within .intro h2,
+    .section:focus-within .intro h2 span,
+    .section:focus-within .intro p,
+    .section:focus-within .list,
+    .section:focus-within .figure { animation: none; }
+  }
+}
+@keyframes services-type-aperture {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(14px); }
+  to { clip-path: inset(-8% -2% -12% -2%); transform: translateY(0); }
+}
+@keyframes services-second-line {
+  from { clip-path: inset(100% -2% -12% -2%); transform: translateY(12px); }
+  to { clip-path: inset(-8% -2% -12% -2%); transform: translateY(0); }
+}
+@keyframes services-support {
+  from { transform: translateY(12px); }
+  to { transform: translateY(0); }
+}
+@keyframes services-list-rule {
+  from { border-top-color: transparent; transform: translateY(10px); }
+  to { border-top-color: #d2d5d2; transform: translateY(0); }
+}
+@keyframes services-preview-aperture {
+  from { clip-path: inset(7% 9% 7% 9% round 4px); transform: scale(.98); }
+  to { clip-path: inset(-2% -2% -2% -2% round 4px); transform: scale(1); }
+}
+@media (max-width: 760px) {
+  .intro h2, .intro h2 span, .intro p, .list { animation: none; }
+}
