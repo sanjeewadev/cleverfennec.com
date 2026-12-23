@@ -6,10 +6,10 @@ import styles from "./services.module.css";
 export function WebsiteFeatureMotion() {
   const marker = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    const hero = marker.current?.closest<HTMLElement>("section");
-    const artwork = hero?.querySelector<HTMLElement>(`.${styles.websiteShowcase}`);
-    const button = hero?.querySelector<HTMLAnchorElement>(`.${styles.websiteButton}`);
-    if (!hero || !artwork || !button) return;
+    const section = marker.current?.closest<HTMLElement>("section");
+    const artwork = section?.querySelector<HTMLElement>(`.${styles.websiteShowcase}`);
+    const button = section?.querySelector<HTMLAnchorElement>(`.${styles.websiteButton}`);
+    if (!section || !artwork || !button) return;
     const media = window.matchMedia("(min-width: 901px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
     let frame = 0;
     let magnetic = false;
@@ -46,11 +46,11 @@ export function WebsiteFeatureMotion() {
           const ny = (y - rect.top) / rect.height * 2 - 1;
           artwork.style.setProperty("--light-x", `${x - rect.left}px`);
           artwork.style.setProperty("--light-y", `${y - rect.top}px`);
-          artwork.style.setProperty("--art-x", `${nx * 5}px`);
-          artwork.style.setProperty("--art-y", `${ny * 3}px`);
-          artwork.style.setProperty("--art-rx", `${-ny * .8}deg`);
-          artwork.style.setProperty("--art-ry", `${nx * 1.2}deg`);
-          artwork.setAttribute("data-lit", "true");
+          artwork.style.setProperty("--art-x", `${nx * 4}px`);
+          artwork.style.setProperty("--art-y", `${ny * 2.5}px`);
+          artwork.style.setProperty("--art-rx", `${-ny * .5}deg`);
+          artwork.style.setProperty("--art-ry", `${nx * .8}deg`);
+          if (!artwork.hasAttribute("data-lit")) artwork.setAttribute("data-lit", "true");
         } else if (artwork.hasAttribute("data-lit")) {
           artwork.removeAttribute("data-lit");
           for (const name of ["--art-x", "--art-y", "--art-rx", "--art-ry"]) artwork.style.removeProperty(name);
@@ -69,9 +69,10 @@ export function WebsiteFeatureMotion() {
         }
       });
     };
-    hero.addEventListener("pointermove", move);
-    hero.addEventListener("pointerleave", reset);
-    hero.addEventListener("pointercancel", reset);
+    button.addEventListener("focus", reset);
+    section.addEventListener("pointermove", move);
+    section.addEventListener("pointerleave", reset);
+    section.addEventListener("pointercancel", reset);
     media.addEventListener("change", reset);
     window.addEventListener("blur", reset);
     window.addEventListener("scroll", reset, { passive: true });
@@ -81,9 +82,10 @@ export function WebsiteFeatureMotion() {
       reset();
       artwork.style.removeProperty("--light-x");
       artwork.style.removeProperty("--light-y");
-      hero.removeEventListener("pointermove", move);
-      hero.removeEventListener("pointerleave", reset);
-      hero.removeEventListener("pointercancel", reset);
+      button.removeEventListener("focus", reset);
+      section.removeEventListener("pointermove", move);
+      section.removeEventListener("pointerleave", reset);
+      section.removeEventListener("pointercancel", reset);
       media.removeEventListener("change", reset);
       window.removeEventListener("blur", reset);
       window.removeEventListener("scroll", reset);
