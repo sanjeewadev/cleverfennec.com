@@ -393,8 +393,8 @@
 
 /* About hero / stage 2: sculpture aperture and independent shape depth. */
 @keyframes aboutStageAperture {
-  from { clip-path: inset(12% 18% 12% 18% round 3px); opacity: .7; }
-  to { clip-path: inset(0 round 3px); opacity: 1; }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @keyframes aboutFormSettle {
   from { opacity: 0; transform: translate(var(--form-entry-x,0px),var(--form-entry-y,12px)) rotate(var(--form-entry-angle,0deg)) scale(.96); }
@@ -582,8 +582,8 @@
 
 /* Behind the studio / stage 2: cinematic portrait aperture and natural depth. */
 @keyframes aboutPortraitAperture {
-  from { clip-path: inset(9% 12% 9% 12%); }
-  to { clip-path: inset(0); }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @keyframes aboutPortraitSettle {
   from { scale: 1.065; }
@@ -965,8 +965,8 @@
 
 /* Why work with us / stage 2: sculptural aperture and layered depth. */
 @keyframes aboutCollabAperture {
-  from { clip-path: inset(10% 14% 10% 14%); }
-  to { clip-path: inset(0); }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @keyframes aboutCollabIvoryEntry {
   from { translate: -4px 2px; opacity: .65; }
