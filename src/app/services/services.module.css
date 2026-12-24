@@ -991,7 +991,7 @@
   to { translate: 0 0; opacity: 1; }
 }
 @keyframes servicesArtworkDepth {
-  from { translate: 0 1.5%; scale: 1.045; }
+  from { translate: 0 1.5%; scale: 1.035; }
   to { translate: 0 -1.5%; scale: 1.035; }
 }
 @keyframes servicesFormsDepth {
