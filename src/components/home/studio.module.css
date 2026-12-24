@@ -182,9 +182,9 @@
   }
 }
 @keyframes studio-portrait-depth {
-  from { scale: 1.07; translate: 0 1.5%; }
+  from { scale: 1.055; translate: 0 1.5%; }
   50% { scale: 1.055; translate: 0 0; }
-  to { scale: 1.07; translate: 0 -1.5%; }
+  to { scale: 1.055; translate: 0 -1.5%; }
 }
 @keyframes studio-caption-depth {
   from { translate: 0 8px; }
