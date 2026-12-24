@@ -126,8 +126,8 @@
   to { translate: 0 0; }
 }
 @keyframes work-aperture {
-  from { clip-path: inset(7% 12% 7% 12% round 3px); scale: .985; }
-  to { clip-path: inset(0 round 3px); scale: 1; }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @media (max-width: 760px) {
   .intro h2, .intro h2 span, .intro p, .details, .caption { animation: none; }
