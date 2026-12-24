@@ -983,8 +983,8 @@
 /* Services hero / stage 2: aperture and independent architectural depth.
    The frame keeps its original dimensions throughout the animation. */
 @keyframes servicesArtworkAperture {
-  from { clip-path: inset(8% 19% 8% 19%); scale: .985; }
-  to { clip-path: inset(0); scale: 1; }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @keyframes servicesArtworkSettle {
   from { translate: 0 9px; opacity: .75; }
@@ -1170,12 +1170,12 @@
 /* Website feature / stage 2: independent device entrances and scroll depth.
    Individual translate leaves the existing hover transform available. */
 @keyframes websiteDeviceAperture {
-  from { clip-path: inset(7% 12% 7% 12% round 5px); scale: .98; }
-  to { clip-path: inset(0); scale: 1; }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @keyframes websitePhoneAperture {
-  from { clip-path: inset(12% 0 12% 0 round 8px); scale: .97; }
-  to { clip-path: inset(0); scale: 1; }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @keyframes websiteDesktopDepth {
   from { translate: 0 5px; }
@@ -1186,8 +1186,8 @@
   to { translate: 0 -8px; }
 }
 @keyframes websiteShowcaseAperture {
-  from { clip-path: inset(3% 8% 3% 8%); }
-  to { clip-path: inset(0); }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
   @media (prefers-reduced-motion: no-preference) {
@@ -1375,8 +1375,8 @@
 
 /* SEO feature / stage 2: coordinated illustrative data storytelling. */
 @keyframes seoPanelAperture {
-  from { clip-path: inset(5% 9% 5% 9%); }
-  to { clip-path: inset(0); }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @keyframes seoAreaReveal {
   from { clip-path: inset(0 100% 0 0); }
@@ -1615,8 +1615,8 @@
 
 /* AI feature / stage 2: scroll-controlled illustrative conversation and workflow. */
 @keyframes aiChatAperture {
-  from { clip-path: inset(5% 10% 5% 10%); }
-  to { clip-path: inset(0); }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @keyframes aiBubbleReveal {
   from { opacity: 0; translate: var(--bubble-offset, -6px) 6px; }
