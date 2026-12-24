@@ -164,8 +164,8 @@
 }
 /* Entrance uses individual transform properties so existing hover transforms remain independent. */
 @keyframes portfolio-aperture {
-  from { clip-path: inset(14% 19% 14% 19% round 4px); scale: .97; }
-  to { clip-path: inset(0 round 4px); scale: 1; }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @keyframes portfolio-layer {
   from { translate: var(--entrance-x, 0px) var(--entrance-y, 0px); scale: var(--entrance-scale, .98); }
