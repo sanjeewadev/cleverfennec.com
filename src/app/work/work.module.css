@@ -424,12 +424,12 @@
 
 /* Work hero / stage 2: layered portfolio aperture and independent scroll depth. */
 @keyframes workStageAperture {
-  from { clip-path: inset(9% 22% 9% 22% round 3px); }
-  to { clip-path: inset(0 round 3px); }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @keyframes workPreviewArrival {
-  from { clip-path: inset(0 0 100% 0); scale: .965; }
-  to { clip-path: inset(0); scale: 1; }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @keyframes workTerrainDepth {
   from { translate: 0 5px; }
@@ -621,16 +621,16 @@
 
 /* Work selected projects / stage 2: cinematic aperture and layered device depth. */
 @keyframes workProjectAperture {
-  from { clip-path: inset(8% 16% 8% 16% round 3px); }
-  to { clip-path: inset(0 round 3px); }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @keyframes workDesktopReveal {
-  from { clip-path: inset(0 0 100% 0 round 4px); scale: .97; }
-  to { clip-path: inset(-18% round 4px); scale: 1; }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @keyframes workMobileReveal {
-  from { clip-path: inset(100% 0 0 0 round 12px); scale: .96; }
-  to { clip-path: inset(-18% round 12px); scale: 1; }
+  from { opacity: .85; }
+  to { opacity: 1; }
 }
 @keyframes workDesktopScroll {
   from { translate: 0 5px; }
