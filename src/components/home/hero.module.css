@@ -246,7 +246,7 @@
   to { transform: scale(.97); }
 }
 @keyframes portfolio-scroll-frame {
-  from { transform: scale(.975); }
+  from { transform: scale(1); }
   to { transform: scale(1); }
 }
 @keyframes portfolio-scroll-depth {
