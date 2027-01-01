@@ -9,6 +9,8 @@ The requested portfolio update is implemented on dev: J.GLOW replaces Forma in t
 
 Chat 3: full repository checkout, locked dependency install, whole-repository ESLint and Next.js production build passed (TypeScript and static generation included). Rendered production build reviewed in Chromium at 1440, 1024, 768, 390 and 320 CSS px. Both affected pages returned 200, project order and image loading passed, no horizontal overflow, external destination/target/rel and keyboard focus outlines verified; both existing case-study routes returned 200 and the Work hover interaction responded without JavaScript errors. Desktop and 390 px screenshots reviewed. The public J.GLOW Lessons mobile capture returned a verification screen, including after waiting; no usable mobile asset captured. Preserve the existing authentic landscape inset, never label it a phone screenshot. A genuine mobile screenshot can be supplied separately. Await owner review and client image permission before publication. No production deployment, route/dependency changes or main/deploy writes.
 
+Owner review follow-up: align the two Home Selected Work cards horizontally at desktop/tablet widths (no staggered margin or vertical scroll-depth motion). Keep previews, captions and arrow buttons level during scrolling and preserve hover effects and the mobile single-column layout. Work page unchanged. Full lint/build and Chromium alignment checks at 761–1920 CSS px, mobile stacking checks at 320, 390 and 760 CSS px passed.
+
 ## Executive summary
 
 Clever Fennec Studio has a developed brand and a launch-near marketing website, but the commercial model is not yet validated.
