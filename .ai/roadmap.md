@@ -108,3 +108,12 @@ Concept C lower signature refinement trial: upper footer unchanged; extracted or
 - Chat 3 — pending: all-route and viewport runtime checks, keyboard/accessibility, reduced motion, layout shifts, performance, lint/build and final memory review.
 
 No automatic launch or production changes.
+
+
+## J.GLOW Makeup portfolio addition — current priority
+
+- Chat 1: staged centralized client-project data and genuine desktop homepage and Lessons preview WebPs. Mobile Lessons capture remains pending.
+- Chat 2: integrate J.GLOW as homepage slot two and Work project three; retain concept routes, use a live-site destination and correct mixed-project copy. Do not create an individual project page.
+- Chat 3: review imagery, spacing, responsiveness, accessibility, links, lint/build, and owner approval before any production action.
+
+Individual J.GLOW case study remains a separate scope. No main/deploy writes.

@@ -35,7 +35,7 @@ Unknown routes currently use the default Next.js 404.
 
 ## Data/content
 
-`src/lib/site.ts` holds routes/navigation. `src/lib/home-content.ts` holds projects/services/industries/process. Dedicated `src/lib/` modules hold service/project/industry details. Prefer changing structured sources over duplicating content.
+`src/lib/site.ts` holds routes/navigation. `src/lib/home-content.ts` holds projects/services/industries/process. Dedicated `src/lib/` modules hold service/project/industry details. Prefer changing structured sources over duplicating content. J.GLOW client-project details and its two local desktop previews are staged as the separate `jglowProject` export in `src/lib/home-content.ts`; existing selectedProjects is intentionally unchanged until the views support mixed links and statuses. No case-study route exists for J.GLOW.
 
 ## Assets/rendering
 

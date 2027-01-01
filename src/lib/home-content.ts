@@ -1,4 +1,4 @@
-// Self-initiated concepts, not commissioned client work.
+// Currently displayed self-initiated concepts, not commissioned client work.
 export const selectedProjects = [
   {
     id: "terrain-outdoor-co",
@@ -29,6 +29,32 @@ export const selectedProjects = [
     focus: ["Clear treatment information", "Practice introduction", "Appointment enquiry journey"],
   },
 ] as const;
+
+// Staged client project: activate in the homepage/Work views in Chat 2.
+// No case-study route exists yet; the public website is the only destination.
+export const jglowProject = {
+  id: "jglow-makeup",
+  name: "J.GLOW Makeup",
+  category: "Beauty & online education",
+  description:
+    "A premium digital learning experience bringing professional makeup artistry, online course purchases and protected video lessons together in one platform.",
+  image: "/images/work/jglow-makeup.webp",
+  imageAlt: "J.GLOW Makeup homepage with Janna holding a makeup brush, blush tones and editorial typography.",
+  lessonsPreview: {
+    src: "/images/work/jglow-lessons-desktop.webp",
+    alt: "J.GLOW Makeup lessons catalogue with editorial typography and close-up makeup photography.",
+    width: 1200,
+    height: 750,
+  },
+  href: "https://jglowmakeup.com/",
+  linkLabel: "Visit live website",
+  tone: "beauty",
+  previewBackground: "#F1DED8",
+  kind: "Client project",
+  serviceLabel: "Website Design & Development",
+  focus: ["E-commerce", "Online learning", "Protected video delivery"],
+  caseStudy: null,
+} as const;
 
 export const services = [
   {

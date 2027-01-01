@@ -16,7 +16,7 @@ A fresh AI must be able to establish all of the following:
 2. **Business stage** — the business is in validation/pre-launch and is not yet commercially validated.
 3. **Current public offer** — website design/development (including redesign and e-commerce), SEO, and AI/business automation (including WhatsApp AI/chatbots); website maintenance is parked as a standalone offer. Legacy website and enquiry content is being migrated in stages.
 4. **Market focus** — landscaping/outdoor services and dental/healthcare are initial experiments, not permanent exclusive niches.
-5. **Portfolio truth** — Terrain Outdoor Co. and Forma Dental Studio are independent concepts, not commissioned client work.
+5. **Portfolio truth** — Terrain Outdoor Co. and Forma Dental Studio are independent concepts, not commissioned client work; J.GLOW Makeup is a distinct real client project, staged for future portfolio display.
 6. **Git policy** — normal active work happens on `dev`; `main` is stable/production and requires explicit approval to modify/merge.
 7. **Website state** — website development is paused after phase 8/10; phases 9–10 are unfinished but must not be resumed automatically.
 8. **Contact/data state** — canonical contact is `contact@cleverfennec.com`; the contact experience prepares email drafts and has no backend/database/mail API.

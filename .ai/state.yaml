@@ -1,5 +1,5 @@
 schema_version: 1
-last_updated: "2026-12-23"
+last_updated: "2027-01-01"
 
 project:
   name: "Clever Fennec Studio"
@@ -44,6 +44,10 @@ portfolio:
   - id: "forma-dental-studio"
     status: "independent concept"
     live_demo: false
+  - id: "jglow-makeup"
+    status: "client project"
+    live_demo: true
+    portfolio_visibility: "staged"
 
 website:
   development_status: "paused"
@@ -66,8 +70,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "smart_floating_navigation"
-  summary: "Owner-approved Option A Chat 1 foundation implemented on dev: original top header, hide on downward scroll, light floating header on upward scroll. Next: owner visual review and Chat 2 motion/spacing refinement; browser QA remains pending. Existing contact backend, launch work, case-study/hero refinements and offer consistency remain parked/pending."
+  type: "jglow_portfolio"
+  summary: "Chat 1: staged J.GLOW client-project data and two authentic desktop WebP captures without changing visible pages. Chat 2: add as third Work entry and replace Forma on Home; capture a genuine mobile Lessons preview, update mixed portfolio copy and use live link until the case study exists. Chat 3: polish and QA. No main/deploy changes."
 
 guardrails:
   modify_main_without_explicit_approval: false

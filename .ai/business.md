@@ -2,7 +2,7 @@
 
 ## Current stage
 
-**Validation / pre-launch.** The brand and website are substantially built, but the business model is not yet validated by customer demand. Development progress is not commercial validation.
+**Validation / pre-launch.** The brand and website are substantially built, but the business model is not yet validated by customer demand. Development progress is not commercial validation. The owner identified J.GLOW Makeup as a real client project demonstrating website, e-commerce and online education delivery; this does not establish repeatable demand or measured results.
 
 ## Current business model
 

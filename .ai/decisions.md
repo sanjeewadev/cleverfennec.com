@@ -116,3 +116,10 @@ Owner decision: Industries is parked, not deleted. Removed from shared header/mo
 **Date:** 2026-12-23
 **Decision:** Keep the existing navbar design at the top of each page. On meaningful downward scrolling, hide it; on upward scrolling, reveal a light rounded floating version using the same brand, links and CTA. Restore the existing header near the page top. Keep the existing responsive mobile menu usable while open.
 **Implication:** Three scoped steps: foundation, premium motion/spacing refinement, then end-to-end QA. Preserve the original top design, accessibility, routes, no-JavaScript fallback and document flow. Do not add dependencies or modify `main`, `deploy`, or launch status.
+
+
+## D-021 — Add J.GLOW Makeup to portfolio
+**Status:** active
+**Date:** 2027-01-01
+**Decision:** J.GLOW Makeup is a real client project. Replace only the homepage Forma slot; append J.GLOW as project three on Work. Retain both independent concepts on Work. No dedicated J.GLOW case-study route in this sequence.
+**Implication:** Stage content/assets first; then wire homepage and Work with a live website destination (no broken detail link), truthful mixed-status wording, and genuine screenshots. No main/deploy changes.
