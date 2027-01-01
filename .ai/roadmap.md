@@ -110,10 +110,10 @@ Concept C lower signature refinement trial: upper footer unchanged; extracted or
 No automatic launch or production changes.
 
 
-## J.GLOW Makeup portfolio addition — current priority
+## J.GLOW Makeup portfolio addition — verified on dev
 
 - Chat 1: staged centralized client-project data and genuine desktop homepage and Lessons preview WebPs. Mobile Lessons capture remains pending.
 - Chat 2: implemented J.GLOW as homepage slot two and Work project three on dev; retained concept routes, live-site destination and mixed-project copy. Work uses two authentic desktop previews pending a genuine mobile asset. No individual project page.
-- Chat 3: obtain a genuine mobile Lessons preview, review imagery, spacing, responsiveness, accessibility, links, lint/build, and owner approval before any production action.
+- Chat 3: full lint/build and rendered responsive/interaction checks passed; genuine mobile capture blocked by verification screen, so the authentic desktop Lessons inset remains. Owner review and client permission needed before production publication.
 
 Individual J.GLOW case study remains a separate scope. No main/deploy writes.

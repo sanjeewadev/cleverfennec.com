@@ -3,9 +3,11 @@
 **Last updated:** 2027-01-01
 **Repository branch for active work:** `dev`
 
-## Current portfolio priority — J.GLOW Makeup Chat 2
+## Current portfolio priority — J.GLOW Makeup Chat 3
 
-Chat 1 staged J.GLOW client-project data and two authentic public desktop WebP captures. Chat 2 integrates J.GLOW as the second Home project and third Work project on dev; Terrain and Forma stay on Work with their existing case studies. J.GLOW is labeled Client project and links to its public live site in a new tab. Mixed portfolio wording is accurate; the Work hero retains the two-concept collage with a concept-highlights label. Work uses a blush canvas with the genuine landscape Lessons preview as an inset, not a mobile mockup. No case-study route, dependency changes, or deployment changes. Genuine mobile capture, full build/lint and browser QA remain pending for Chat 3. Owner reports Cloudflare Workers and domain working on the deploy branch; no independent production acceptance performed here.
+The requested portfolio update is implemented on dev: J.GLOW replaces Forma in the second Home slot and is third on Work, with Terrain and Forma still present on Work and their case-study routes unchanged. J.GLOW is correctly labeled Client project, uses authentic public desktop WebP previews and links to its live website in a new tab. The Work hero intentionally remains the two-concept collage.
+
+Chat 3: full repository checkout, locked dependency install, whole-repository ESLint and Next.js production build passed (TypeScript and static generation included). Rendered production build reviewed in Chromium at 1440, 1024, 768, 390 and 320 CSS px. Both affected pages returned 200, project order and image loading passed, no horizontal overflow, external destination/target/rel and keyboard focus outlines verified; both existing case-study routes returned 200 and the Work hover interaction responded without JavaScript errors. Desktop and 390 px screenshots reviewed. The public J.GLOW Lessons mobile capture returned a verification screen, including after waiting; no usable mobile asset captured. Preserve the existing authentic landscape inset, never label it a phone screenshot. A genuine mobile screenshot can be supplied separately. Await owner review and client image permission before publication. No production deployment, route/dependency changes or main/deploy writes.
 
 ## Executive summary
 

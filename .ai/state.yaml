@@ -71,7 +71,7 @@ ai_memory:
 
 current_priority:
   type: "jglow_portfolio"
-  summary: "Chat 2: J.GLOW in homepage slot two and Work project three on dev, authentic desktop previews, live links, correct client/concept labels. Chat 3: genuine mobile capture, visual and responsive QA, lint/build, and owner review before any deployment. No main/deploy changes."
+  summary: "Chat 3: J.GLOW portfolio integration verified on dev with full lint/build, rendered layouts at five viewport widths, link/focus/hover and existing case-study checks. Authentic landscape Lessons inset retained because the public mobile capture met a verification screen. Await owner review and client image permission before deployment; genuine mobile screenshot and individual case study remain optional separate follow-ups. No main/deploy changes."
 
 guardrails:
   modify_main_without_explicit_approval: false
