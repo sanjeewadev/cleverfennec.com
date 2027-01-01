@@ -11,6 +11,8 @@ Chat 3: full repository checkout, locked dependency install, whole-repository ES
 
 Owner review follow-up: align the two Home Selected Work cards horizontally at desktop/tablet widths (no staggered margin or vertical scroll-depth motion). Keep previews, captions and arrow buttons level during scrolling and preserve hover effects and the mobile single-column layout. Work page unchanged. Full lint/build and Chromium alignment checks at 761–1920 CSS px, mobile stacking checks at 320, 390 and 760 CSS px passed.
 
+Owner-approved Concept B follow-up: Home J.GLOW card now uses two genuine signed-out desktop-page portrait excerpts (homepage and Lessons) on a shorter 4:3 blush canvas, with equal 3:5 previews, subtle shadows and the existing hover/link behavior. Terrain intentionally retains its previous canvas until owner approves its redesign; card tops remain level but captions temporarily differ in height. Work page and original landscape assets unchanged. Chromium checks at 320, 390, 760, 768, 1024, 1440 and 1920 CSS px passed; desktop and mobile rendering reviewed.
+
 ## Executive summary
 
 Clever Fennec Studio has a developed brand and a launch-near marketing website, but the commercial model is not yet validated.

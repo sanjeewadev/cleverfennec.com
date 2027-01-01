@@ -36,3 +36,15 @@ Chat 2 implementation: `homepageProjects` contains Terrain and J.GLOW; `workProj
 - J.GLOW card and CTA use the live-site destination, new-tab target and noreferrer/noopener attributes; keyboard focus outlines verified. Existing Terrain and Forma case-study routes returned HTTP 200. Desktop Work hover responded; no JavaScript errors observed.
 - Desktop and 390 px screenshots reviewed; the existing two-landscape composition is visually consistent and remains intentionally unchanged. No synthetic phone screenshot was introduced.
 - No production publication was performed. The site verification screen prevented a fresh mobile Lessons capture; this is the remaining optional visual asset follow-up.
+
+
+## Owner-approved Concept B homepage cover (2027-01-01)
+
+Two new authentic signed-out desktop-page excerpts were captured at 1348 × 2246 CSS pixels and converted to optimized 810 × 1350 WebP files. They show the top of the real pages and their lesson sections; they are not mobile screenshots, full-page screenshots or synthetic mockups.
+
+| File | Source | Dimensions |
+| --- | --- | --- |
+| public/images/work/jglow-home-portrait.webp | https://jglowmakeup.com/ | 810 × 1350 |
+| public/images/work/jglow-lessons-portrait.webp | https://jglowmakeup.com/lessons/ | 810 × 1350 |
+
+Only the Home J.GLOW preview uses these two images side by side on a 4:3 blush canvas, with equal image sizes and matching shadows. Terrain retains its existing single landscape cover; temporary caption-height inequality is intentional until a separate Terrain redesign is approved. Original landscape images are retained for the untouched Work page. Existing card links, keyboard focus and hover remain intact. No publication or branch changes outside dev.

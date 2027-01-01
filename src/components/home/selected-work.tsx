@@ -86,8 +86,16 @@ export function SelectedWork() {
           return (
             <article key={project.id} id={project.id} tabIndex={-1} className={styles.project}>
               <Link href={client ? project.href : projectPath(project.id)} target={client ? "_blank" : undefined} rel={client ? "noopener noreferrer" : undefined} className={styles.projectLink} aria-label={client ? `Visit ${project.name} website (opens in a new tab)` : `View project: ${project.name} — independent concept`}>
-                <div className={`${styles.preview} ${styles[project.tone]}`}>
-                  <Image src={project.image} alt={project.imageAlt} width={1200} height={750} sizes="(max-width: 760px) 90vw, (max-width: 1440px) 42vw, 600px" className={styles.image} />
+                <div className={`${styles.preview} ${styles[project.tone]}${client ? ` ${styles.portraitPreview}` : ""}`}>
+                  {client ? (
+                    <div className={styles.portraitPair}>
+                      {project.homePortraitPreviews.map((preview) => (
+                        <Image key={preview.src} src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} sizes="(max-width: 760px) 38vw, (max-width: 1600px) 19vw, 340px" className={styles.image} />
+                      ))}
+                    </div>
+                  ) : (
+                    <Image src={project.image} alt={project.imageAlt} width={1200} height={750} sizes="(max-width: 760px) 90vw, (max-width: 1440px) 42vw, 600px" className={styles.image} />
+                  )}
                   <span className={styles.projectCursor} aria-hidden="true">{client ? "Visit" : "Explore"}<br />{client ? "website" : "project"}</span>
                 </div>
                 <div className={styles.details}>

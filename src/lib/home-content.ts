@@ -46,6 +46,20 @@ export const jglowProject = {
     width: 1200,
     height: 750,
   },
+  homePortraitPreviews: [
+    {
+      src: "/images/work/jglow-home-portrait.webp",
+      alt: "J.GLOW Makeup homepage preview with Janna and the three makeup lesson introductions.",
+      width: 810,
+      height: 1350,
+    },
+    {
+      src: "/images/work/jglow-lessons-portrait.webp",
+      alt: "J.GLOW Makeup Lessons page preview with the hero, course catalogue and collection introduction.",
+      width: 810,
+      height: 1350,
+    },
+  ],
   href: "https://jglowmakeup.com/",
   linkLabel: "Visit live website",
   tone: "beauty",
