@@ -15,6 +15,8 @@ Owner-approved Concept B follow-up: Home J.GLOW card now uses two genuine signed
 
 Owner-approved Terrain follow-up: the Home Terrain card now uses two genuine desktop-page portrait excerpts (homepage and Projects) on the matching 4:3 sage canvas. The Projects excerpt combines two browser captures; its lower gallery is lower-resolution and the live Netlify badges remain visible. Both covers use equal 3:5 WebP previews, with desktop captions and arrow buttons level and single-column mobile stacking. Lint and production build passed. Chromium verified widths 320, 390, 760, 768, 1024, 1440 and 1920; image loading, hover, Work listing and both case-study routes passed. Work and existing landscape assets remain unchanged. No main/deploy changes.
 
+Owner-approved Home services visual polish: replaced the repeated Terrain screenshot in Website Design & Development with a responsive desktop-and-mobile vector illustration on the existing warm-stone canvas. The SEO and AI illustrations, service content, selection behavior and transitions remain unchanged. Lint, production build and Chromium checks at 320, 390, 760, 768, 1024, 1440 and 1920 CSS px passed, including keyboard selection, hover, reduced motion and overflow checks. No new dependency or production branch change.
+
 ## Executive summary
 
 Clever Fennec Studio has a developed brand and a launch-near marketing website, but the commercial model is not yet validated.
