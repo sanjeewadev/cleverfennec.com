@@ -44,7 +44,7 @@ This was a targeted exception to the completed refinement cycle at the time; the
 - Homepage: redesigned through the final CTA; footer parked.
 - Services: all seven sections implemented on dev; screenshot-led refinements complete. Full responsive and interaction QA remains pending.
 - Work: all four sections implemented and six-chat source refinements completed; live responsive/interaction QA, lint and production build pending. Future hero redesign parked.
-- Next: complete outstanding Work verification before final approval. Individual case-study redesigns are explicitly parked until the owner is prepared; do not start implementation. See `docs/case-study-redesign-plan.md`.
+- Next: owner review of the verified portfolio listing. Individual case-study redesigns are superseded by D-022, which removes the pages and uses direct live links.
 - Before launch: synchronize legacy service content, enquiry options, and other page messaging with the three approved offers, and complete final responsive/consistency QA.
 
 ## Website completion
@@ -116,4 +116,4 @@ No automatic launch or production changes.
 - Chat 2: implemented J.GLOW as homepage slot two and Work project three on dev; retained concept routes, live-site destination and mixed-project copy. Work uses two authentic desktop previews pending a genuine mobile asset. No individual project page.
 - Chat 3: full lint/build and rendered responsive/interaction checks passed; genuine mobile capture blocked by verification screen, so the authentic desktop Lessons inset remains. Owner review and client permission needed before production publication.
 
-Individual J.GLOW case study remains a separate scope. No main/deploy writes.
+Follow-up D-022: all three projects now link directly to live sites. Both old case-study pages were removed and redirected; no individual project pages are planned unless the owner requests them. Lint/build and responsive QA passed. No main/deploy writes.

@@ -39,7 +39,7 @@ These are starting points for focused acquisition experiments, not permanent res
 - **Terrain Outdoor Co.** — independent landscaping/outdoor-services concept.
 - **Forma Dental Studio** — independent dental/healthcare concept.
 
-These two are not commissioned client projects. **J.GLOW Makeup** is a separate real client project (online beauty education and e-commerce); the owner approved its portfolio addition. Chat 2 features it on Home and Work on dev, linking to the live website; no case study exists yet. Never imply commercial outcomes or invent metrics.
+These two are not commissioned client projects. **J.GLOW Makeup** is a separate real client project (online beauty education and e-commerce); the owner approved its portfolio addition. It is featured on Home and Work on dev. All three projects link directly to live sites, and the former concept case-study URLs redirect to their demos (D-022). Never imply commercial outcomes or invent metrics.
 
 ## Relationship to the founder's personal site
 

@@ -8,7 +8,6 @@ export const routes = {
   process: "/#process",
 } as const;
 
-export const projectPath = (id: string) => `${routes.work}/${id}`;
 export const industryPath = (slug: string) => `${routes.industries}/${slug}`;
 
 export const site = {

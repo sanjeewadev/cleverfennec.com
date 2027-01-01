@@ -2,8 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/ui/arrow";
 import { contactEmail, contactHref } from "@/lib/contact";
-import { selectedProjects } from "@/lib/home-content";
-import { projectDetails } from "@/lib/project-details";
+import { conceptProjects } from "@/lib/home-content";
 import { pageMetadata } from "@/lib/page-metadata";
 import { serviceQuestions } from "@/lib/service-details";
 import { routes } from "@/lib/site";
@@ -76,8 +75,8 @@ export default function ServicesPage() {
           </div>
           <figure className={styles.websiteFigure}>
             <div className={styles.websiteShowcase}>
-              {selectedProjects.map((project) => {
-                const mobile = projectDetails[project.id].journey.mobile;
+              {conceptProjects.map((project) => {
+                const mobile = project.secondaryPreview;
                 return (
                   <div className={styles.websiteExample} key={project.id}>
                     <div className={styles.websiteDesktop}>

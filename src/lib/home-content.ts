@@ -1,13 +1,19 @@
-// Independent concepts with existing case-study routes.
-export const selectedProjects = [
+// All portfolio entries link directly to their live website.
+export const workProjects = [
   {
     id: "terrain-outdoor-co",
     name: "Terrain Outdoor Co.",
     category: "Landscaping & outdoor services",
     description:
-      "A multi-page concept built around project-led storytelling, clear service information and a straightforward route to an estimate enquiry.",
+      "A project-led digital experience designed around outdoor spaces and clear customer journeys.",
     image: "/images/work/terrain-outdoor-co.webp",
     imageAlt: "Terrain Outdoor Co. homepage with an outdoor living photograph, serif headline and estimate enquiry button.",
+    secondaryPreview: {
+      src: "/images/work/terrain-enquiry-mobile.webp",
+      alt: "Terrain mobile contact page excerpt showing the enquiry form fields arranged in a single column.",
+      width: 390,
+      height: 844,
+    },
     homePortraitPreviews: [
       {
         src: "/images/work/terrain-home-portrait.webp",
@@ -33,60 +39,60 @@ export const selectedProjects = [
     name: "Forma Dental Studio",
     category: "Dental & healthcare practices",
     description:
-      "A contemporary dental practice concept built around clearer treatment information, a welcoming practice introduction and an understandable next step.",
+      "A welcoming digital experience focused on clarity, treatment information and patient enquiries.",
     image: "/images/work/forma-dental-studio.webp",
     imageAlt: "Forma Dental Studio homepage with an ivory and forest-green editorial layout and a smiling portrait.",
-    href: "https://github.com/templates-sanjeewa-dev/template-dental-forma-dental-studio/tree/dev",
-    linkLabel: "View project source",
+    secondaryPreview: {
+      src: "/images/work/forma-visit-mobile.webp",
+      alt: "Forma mobile visit planner excerpt showing the first step and patient type choices.",
+      width: 390,
+      height: 844,
+    },
+    href: "https://template-dental-forma-dental-studio.netlify.app/",
+    linkLabel: "View live demo",
     tone: "dental",
     kind: "Independent concept",
     focus: ["Clear treatment information", "Practice introduction", "Appointment enquiry journey"],
   },
+  {
+    id: "jglow-makeup",
+    name: "J.GLOW Makeup",
+    category: "Beauty & online education",
+    description:
+      "A premium digital learning experience bringing professional makeup artistry, online course purchases and protected video lessons together in one platform.",
+    image: "/images/work/jglow-makeup.webp",
+    imageAlt: "J.GLOW Makeup homepage with Janna holding a makeup brush, blush tones and editorial typography.",
+    secondaryPreview: {
+      src: "/images/work/jglow-lessons-desktop.webp",
+      alt: "J.GLOW Makeup lessons catalogue with editorial typography and close-up makeup photography.",
+      width: 1200,
+      height: 750,
+    },
+    homePortraitPreviews: [
+      {
+        src: "/images/work/jglow-home-portrait.webp",
+        alt: "J.GLOW Makeup homepage preview with Janna and the three makeup lesson introductions.",
+        width: 810,
+        height: 1350,
+      },
+      {
+        src: "/images/work/jglow-lessons-portrait.webp",
+        alt: "J.GLOW Makeup Lessons page preview with the hero, course catalogue and collection introduction.",
+        width: 810,
+        height: 1350,
+      },
+    ],
+    href: "https://jglowmakeup.com/",
+    linkLabel: "Visit live website",
+    tone: "beauty",
+    kind: "Client project",
+    focus: ["E-commerce", "Online learning", "Protected video delivery"],
+  },
 ] as const;
 
-// Real client project featured on Home and Work.
-// No case-study route exists yet; the public website is the only destination.
-export const jglowProject = {
-  id: "jglow-makeup",
-  name: "J.GLOW Makeup",
-  category: "Beauty & online education",
-  description:
-    "A premium digital learning experience bringing professional makeup artistry, online course purchases and protected video lessons together in one platform.",
-  image: "/images/work/jglow-makeup.webp",
-  imageAlt: "J.GLOW Makeup homepage with Janna holding a makeup brush, blush tones and editorial typography.",
-  lessonsPreview: {
-    src: "/images/work/jglow-lessons-desktop.webp",
-    alt: "J.GLOW Makeup lessons catalogue with editorial typography and close-up makeup photography.",
-    width: 1200,
-    height: 750,
-  },
-  homePortraitPreviews: [
-    {
-      src: "/images/work/jglow-home-portrait.webp",
-      alt: "J.GLOW Makeup homepage preview with Janna and the three makeup lesson introductions.",
-      width: 810,
-      height: 1350,
-    },
-    {
-      src: "/images/work/jglow-lessons-portrait.webp",
-      alt: "J.GLOW Makeup Lessons page preview with the hero, course catalogue and collection introduction.",
-      width: 810,
-      height: 1350,
-    },
-  ],
-  href: "https://jglowmakeup.com/",
-  linkLabel: "Visit live website",
-  tone: "beauty",
-  previewBackground: "#F1DED8",
-  kind: "Client project",
-  serviceLabel: "Website Design & Development",
-  focus: ["E-commerce", "Online learning", "Protected video delivery"],
-  caseStudy: null,
-} as const;
-
-// Keep concept-only lookup and case-study routes unchanged.
-export const homepageProjects = [selectedProjects[0], jglowProject] as const;
-export const workProjects = [...selectedProjects, jglowProject] as const;
+// Keep the existing display order and concept-only showcases.
+export const conceptProjects = [workProjects[0], workProjects[1]] as const;
+export const homepageProjects = [workProjects[0], workProjects[2]] as const;
 
 export const services = [
   {
@@ -156,11 +162,11 @@ export const approach = [
   },
 ] as const;
 
-export type Project = (typeof selectedProjects)[number];
+export type Project = (typeof workProjects)[number];
 export type Industry = (typeof industries)[number];
 
 export function getProject(id: Project["id"]): Project {
-  const project = selectedProjects.find((item) => item.id === id);
+  const project = workProjects.find((item) => item.id === id);
   if (!project) throw new Error(`Unknown project: ${id}`);
   return project;
 }

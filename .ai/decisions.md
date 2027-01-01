@@ -123,3 +123,10 @@ Owner decision: Industries is parked, not deleted. Removed from shared header/mo
 **Date:** 2027-01-01
 **Decision:** J.GLOW Makeup is a real client project. Replace only the homepage Forma slot; append J.GLOW as project three on Work. Retain both independent concepts on Work. No dedicated J.GLOW case-study route in this sequence.
 **Implication:** Stage content/assets first; then wire homepage and Work with a live website destination (no broken detail link), truthful mixed-status wording, and genuine screenshots. No main/deploy changes.
+
+## D-022 — Direct live portfolio links only
+
+**Status:** active
+**Date:** 2027-01-01
+**Decision:** All three projects link directly to their live sites, in new tabs, with no individual project pages. Terrain and Forma retain independent-concept status; J.GLOW remains a client project. Forma uses the owner-provided public demo URL.
+**Implication:** Centralize shared project metadata and remove obsolete case-study routes and components. Redirect both former URLs to their live demos with reversible 307 redirects. Preserve approved imagery, listing layouts and order, and unrelated pages. Do not restore case studies without explicit approval. Dev only.

@@ -59,8 +59,8 @@ All routes use the existing root layout, brand tokens, header and footer.
 | `/` | Homepage |
 | `/services` | Service overview |
 | `/work` | Studio concept gallery |
-| `/work/terrain-outdoor-co` | Terrain concept |
-| `/work/forma-dental-studio` | Forma concept |
+| `/work/terrain-outdoor-co` | 307 redirect to Terrain demo |
+| `/work/forma-dental-studio` | 307 redirect to Forma demo |
 | `/industries` | Industry overview |
 | `/industries/landscaping` | Landscaping & outdoor services |
 | `/industries/dental` | Dental & healthcare practices |
@@ -90,40 +90,21 @@ content management and support are agreed project by project; the page makes
 no fixed-price or ranking guarantees. No client-side scripting, external asset
 or new dependency is needed for the service index or FAQs.
 
-## Work gallery (full site / chat 3)
+## Work gallery
 
-The dedicated `/work` page displays reusable editorial portfolio projects
-using the existing, locally hosted homepage captures. Each project includes
-its industry, concept status, design focus, detail-page link and distinct
-live-demo or source link. The list and count are data-driven from
-`src/lib/home-content.ts`; the homepage retains its smaller project grid.
-The entries are independent studio concepts, not commissioned client work.
-The detail pages were expanded in chat 4. No new external assets, filtering
-scripts or dependencies were introduced for the gallery.
-
-## Project case studies (full site / chat 4)
-
-Both project detail routes share `src/components/pages/project-page.tsx` and
-typed project-specific content in `src/lib/project-details.ts`. The cases
-explain the design brief, intended audience, scope, design decisions and
-enquiry or visit-planning experience. They identify these as independent
-concepts and distinguish prototypes from live services, without claiming
-client outcomes or measured performance.
-
-The four new WebP images are browser viewport captures from the original,
-locally run concept source repositories (Terrain contact page at
-`8b5faf2`; Forma appointment page at `dfd8b72`). They show the actual empty
-interfaces without entering personal information. Desktop captures are
-1440 × 1100 resized to 1200 × 917; mobile excerpts are 390 × 844, scrolled
-to the interaction. Only generated Next development indicators were hidden
-for capture. There is no simulated or generated project artwork. The original
-homepage previews are unchanged. Existing links are retained: Terrain live
-demo and Forma project source, pending an approved Forma live demo.
+The dedicated `/work` page showcases Terrain Outdoor Co. and Forma Dental
+Studio (independent concepts), followed by J.GLOW Makeup (client project).
+Home features Terrain and J.GLOW. Project data and destinations are centralized
+in `src/lib/home-content.ts`; all three projects link directly to their live
+sites in new tabs. The former Terrain and Forma case-study routes redirect to
+their live demos (307). The approved page layouts and authentic local previews
+are preserved. The former individual case-study components and data have been
+removed.
 
 ## Industries overview (full site / chat 5)
 
 `/industries` explains the studio's initial market focus and links each
-industry to its detail page and relevant independent concept case study.
+industry to its detail page and relevant independent concept demo.
 The reusable overview card renders data from `src/lib/home-content.ts` and
 typed industry-specific copy in `src/lib/industry-details.ts`. Both industry
 entries show audience examples and three website needs. The overview makes
@@ -139,7 +120,7 @@ The landscaping and dental landing pages share a responsive component in
 examples, an independent concept preview, possible website features, a visitor
 journey, new-site and redesign starting points, native FAQ disclosures, and
 a contact CTA. Titles and descriptions are unique to each industry. Existing
-concept images and case-study links are reused; no additional assets or
+concept images and live demo links are reused; no additional assets or
 dependencies are needed. Scope is agreed per project. The dental page does not
 offer medical advice, clinical data collection, or live booking; any integration
 must be assessed and approved by the practice. Indexing remains disabled.
@@ -235,8 +216,8 @@ Before changing the design, check the following against the production build
   to its button. Selecting a page closes the menu and navigates to the destination.
 - Check enlarged text, reduced-motion preference, link contrast and focus
   indicators. Automated accessibility tests supplement, not replace, manual review.
-- Follow the industry and project detail links, then verify that the live Terrain demo
-  and the Forma source link have the expected destinations. Test enquiry
+- Follow the project live links and verify that the former case-study URLs
+  redirect to the matching live demos. Test enquiry
   links without sending a message.
 - Confirm the optimized image responses, metadata and absence of browser
   runtime errors. Measure real-world performance again on the deployed host.
@@ -267,7 +248,6 @@ This development version is intentionally not a public-launch configuration.
 - Verify rights to the source photographs in both project previews.
 - Confirm `contact@cleverfennec.com` is working on the final host; configure
   `CONTACT_EMAIL` only if another verified studio inbox is intentionally used.
-- Replace Forma's source link with its approved public demo URL when available.
 - Add final canonical URL, social sharing image and sitemap for the verified
   domain. Remove the `robots: { index: false, follow: false }` setting from
   `src/app/layout.tsx` only when the public site is ready to be indexed.

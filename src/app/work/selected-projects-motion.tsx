@@ -21,7 +21,7 @@ export function SelectedProjectsMotion() {
     };
     const move = (event: PointerEvent) => {
       if (!media.matches || event.pointerType !== "mouse" || gallery.querySelector(":focus-visible")) { reset(); return; }
-      const target = event.target instanceof Element ? event.target.closest<HTMLElement>(`.${styles.projectVisual}, .${styles.caseLink}`) : null;
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>(`.${styles.projectVisual}, .${styles.projectButton}`) : null;
       if (!target || !gallery.contains(target)) { reset(); return; }
       if (target !== active) { reset(); active = target; }
       x = event.clientX; y = event.clientY;

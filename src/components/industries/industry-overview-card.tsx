@@ -1,10 +1,9 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Arrow } from "@/components/ui/arrow";
 import { ButtonLink } from "@/components/ui/button-link";
 import { getProject, type Industry } from "@/lib/home-content";
 import { industryDetails } from "@/lib/industry-details";
-import { industryPath, projectPath } from "@/lib/site";
+import { industryPath } from "@/lib/site";
 import styles from "./industry-overview-card.module.css";
 
 export function IndustryOverviewCard({ industry, index }: { industry: Industry; index: number }) {
@@ -50,10 +49,12 @@ export function IndustryOverviewCard({ industry, index }: { industry: Industry; 
           <span>Independent concept</span>
         </div>
 
-        <Link
-          href={projectPath(project.id)}
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
           className={styles.projectLink}
-          aria-label={`Explore case study: ${project.name}`}
+          aria-label={`View live demo: ${project.name} (opens in a new tab)`}
         >
           <div className={styles.imageFrame}>
             <Image
@@ -66,10 +67,10 @@ export function IndustryOverviewCard({ industry, index }: { industry: Industry; 
             />
           </div>
           <span className={styles.projectCaption}>
-            <span><strong>{project.name}</strong><small>Explore the case study</small></span>
+            <span><strong>{project.name}</strong><small>View live demo</small></span>
             <span className={styles.arrow}><Arrow diagonal /></span>
           </span>
-        </Link>
+        </a>
       </div>
     </article>
   );

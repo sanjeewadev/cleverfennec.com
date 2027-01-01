@@ -55,7 +55,7 @@ Current contact behavior is email-draft based: no backend, database or automatic
 
 ## Launch
 
-Until launch prep is complete, keep indexing disabled. Final canonical/social metadata, production verification, image rights and the Forma demo destination remain launch concerns.
+Until launch prep is complete, keep indexing disabled. Final canonical/social metadata, production verification and image rights remain launch concerns.
 
 ## Quality
 

@@ -57,3 +57,5 @@ Owner approved the same Concept B layout for Terrain. The Home cards now share t
 | --- | --- | --- |
 | public/images/work/terrain-home-portrait.webp | https://landscaping-hardscaping-pool-maintena.netlify.app/ | 810 × 1350 |
 | public/images/work/terrain-projects-portrait.webp | https://landscaping-hardscaping-pool-maintena.netlify.app/projects | 810 × 1350 |
+
+Owner-approved D-022 follow-up: all three projects now open their live sites. The former concept case-study pages and duplicated data are removed; old URLs redirect to the demos. Existing visual assets and project order/status are retained. Local lint/build and responsive QA passed.

@@ -1,4 +1,6 @@
-# Future case-study redesign — parked
+# Former case-study redesign — superseded
+
+Historical proposal only. D-022 (2027-01-01) removes the two individual case-study pages, redirects their URLs to the live demos, and leaves no active case-study redesign plan.
 
 Status: deferred by owner, 2026-12-22. Planning notes only; no implementation approval.
 

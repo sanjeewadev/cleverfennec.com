@@ -3,7 +3,13 @@
 **Last updated:** 2027-01-01
 **Repository branch for active work:** `dev`
 
-## Current portfolio priority — J.GLOW Makeup Chat 3
+## Current portfolio priority — direct live links
+
+Owner approved simplifying all three portfolio projects. Home and Work project cards, hero previews and retained industry project links now open the live sites in new tabs. Forma uses the owner-provided Netlify demo. The former Terrain and Forma individual pages and unused shared case-study/gallery code are removed; their old URLs redirect temporarily (307) to the corresponding demos. All three projects retain their order, truthful labels, original imagery and descriptions. The Work listing has one direct-live CTA per project. No new dependencies, unrelated redesign, or production changes.
+
+Full lint and Next.js production build passed. Chromium verified Home and Work links, images, order and overflow at 320, 390, 760, 768, 1024, 1440 and 1920 CSS px; popup destination, hover, service previews and retained routes passed. Both old project URLs returned the expected 307 redirects. External site uptime was not tested in this local QA. Owner review and client image permission remain pending before publication.
+
+## Historical portfolio work — J.GLOW Makeup Chat 3 and subsequent polish
 
 The requested portfolio update is implemented on dev: J.GLOW replaces Forma in the second Home slot and is third on Work, with Terrain and Forma still present on Work and their case-study routes unchanged. J.GLOW is correctly labeled Client project, uses authentic public desktop WebP previews and links to its live website in a new tab. The Work hero intentionally remains the two-concept collage.
 
@@ -67,13 +73,13 @@ Current public routes:
 - `/`
 - `/services`
 - `/work`
-- `/work/terrain-outdoor-co`
-- `/work/forma-dental-studio`
 - `/industries`
 - `/industries/landscaping`
 - `/industries/dental`
 - `/about`
 - `/contact`
+
+The two former case-study URLs now redirect directly to the live demos (307); Industries routes remain parked and redirect to Services.
 
 Still pending only if intentionally resumed:
 - final SEO/launch metadata work,
@@ -111,13 +117,13 @@ The Contact experience remains browser-side email-draft preparation only. There 
 
 The owner resumed targeted premium page design on dev. Homepage redesign is complete through its CTA; the global footer is parked. All seven Services sections are implemented: hero, website design/development, SEO, AI/business automation, approach, FAQ and final contact CTA. The owner reviewed the desktop screenshot; final source-level refinements address heading wrapping and section spacing. Portfolio and illustrative visuals remain honestly labelled. No new dependencies.
 
-The owner selected Work as the next page. The centered editorial hero, alternating Selected Projects showcase, charcoal Design Philosophy and orange final CTA are implemented. The six-chat refinement sequence standardized the near-white canvas and spacing, improved project descriptions and focus tags, adjusted previews and concept disclosure, refined philosophy and CTA typography, and added source-level keyboard-focus and narrow-screen safeguards. Unused legacy Work styles were removed. Both concepts remain independent, with existing routes and assets preserved. The owner parked a future hero redesign. Live browser QA, lint and production build remain unverified; do not mark the page release-ready until those checks pass.
+The owner selected Work as the next page. The centered editorial hero, alternating Selected Projects showcase, charcoal Design Philosophy and orange final CTA are implemented. The six-chat refinement sequence standardized the near-white canvas and spacing, improved project descriptions and focus tags, adjusted previews and concept disclosure, refined philosophy and CTA typography, and added source-level keyboard-focus and narrow-screen safeguards. Unused legacy Work styles were removed. Both concepts remain independent. The later D-022 decision supersedes the former case-study route preservation; assets are retained. The owner parked a future hero redesign. Live browser QA, lint and production build remain unverified; do not mark the page release-ready until those checks pass.
 
 Full Services responsive/interaction QA remains pending; the earlier service FAQ changes have been reviewed against the approved offer. Legacy structured service content, enquiry options and other pages still require staged consistency updates. No production changes or automatic launch work.
 
-## Parked case-study redesign
+## Superseded case-study redesign
 
-The owner deferred Terrain and Forma individual project pages until prepared. A preliminary reusable case-study direction is recorded in `docs/case-study-redesign-plan.md`; no design or implementation is approved yet. The Work philosophy and final CTA now use full-width backgrounds with contained inner content and no intervening white gap. Runtime verification remains pending.
+The former redesign proposal in `docs/case-study-redesign-plan.md` is historical only. D-022 removes individual project pages; do not restore them without explicit owner approval. The Work philosophy and final CTA now use full-width backgrounds with contained inner content and no intervening white gap. Runtime verification remains pending.
 
 ## About redesign
 

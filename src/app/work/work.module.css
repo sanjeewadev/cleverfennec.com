@@ -1,24 +1,5 @@
 .gallery { min-width: 0; }
 
-.textLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-height: 44px;
-  font-size: var(--text-control);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--color-control-border);
-  text-underline-offset: 0.3em;
-}
-.textLink svg { flex-shrink: 0; }
-
-.textLink {
-  overflow-wrap: anywhere;
-}
-
-@media (hover: hover) { .textLink:hover { text-decoration-color: var(--color-orange); } }
-
 /* Work hero — shared editorial scale, original project gallery */
 .workHero {
   background: #f8f9f9;
@@ -238,7 +219,7 @@
   .workHeroButton:hover span { transform: none; }
 }
 
-/* Selected projects — editorial case-study showcase */
+/* Selected projects — editorial project showcase */
 .selectedTop, .projectTop { display:flex; justify-content:space-between; align-items:center; gap:1rem; border-bottom:1px solid #d2d5d2; padding-bottom: .85rem; color:#555957; font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.08em; }
 .selectedIntro { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); align-items:end; gap:clamp(1rem,4vw,4rem); padding-block:clamp(2rem,4vw,4rem); }
 .selectedIntro h2 { font-size:clamp(2.5rem,4.5vw,4rem); line-height:1.08; letter-spacing:-.05em; font-weight:600; }
@@ -259,13 +240,13 @@
 .projectCopy { display:grid; justify-items:start; gap:1rem; min-width:0; }
 .projectCategory { font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; font-weight:600; color:#555957; }
 .projectCopy h3 { font-size:clamp(2rem,3vw,2.625rem); line-height:1.12; letter-spacing:-.04em; font-weight:600; }
-.caseLink { display:inline-flex; align-items:center; gap:1rem; min-height:48px; padding:.7rem 1.1rem; background:#171717; color:#fff; border-radius:999px; font-size:.875rem; font-weight:600; }
-.caseLink svg { transition:transform 200ms ease; flex-shrink:0; }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) { .projectVisual:hover .projectDesktop { transform:scale(1.035); } .projectVisual:hover .projectMobile { transform:translateY(-5px); } .caseLink:hover svg { transform:translate(2px,-2px); } }
+.projectButton { display:inline-flex; align-items:center; gap:1rem; min-height:48px; padding:.7rem 1.1rem; background:#171717; color:#fff; border-radius:999px; font-size:.875rem; font-weight:600; }
+.projectButton svg { transition:transform 200ms ease; flex-shrink:0; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { .projectVisual:hover .projectDesktop { transform:scale(1.035); } .projectVisual:hover .projectMobile { transform:translateY(-5px); } .projectButton:hover svg { transform:translate(2px,-2px); } }
 @keyframes selectedReveal { from { opacity:.6; translate:0 12px; } to { opacity:1; translate:0 0; } }
 @supports (animation-timeline:view()) { @media (prefers-reduced-motion:no-preference) { .projectLayout { animation:selectedReveal linear both; animation-timeline:view(); animation-range:entry 0% entry 35%; } } }
 @media (max-width:800px) { .selectedIntro,.projectLayout,.projectReverse { grid-template-columns:minmax(0,1fr); } .projectReverse .projectVisual,.projectReverse .projectCopy { grid-column:auto; grid-row:auto; } }
-@media (prefers-reduced-motion:reduce) { .projectDesktop,.projectMobile,.caseLink svg { transition:none; } }
+@media (prefers-reduced-motion:reduce) { .projectDesktop,.projectMobile,.projectButton svg { transition:none; } }
 
 /* Design philosophy — compact charcoal editorial section */
 .philosophy { background:#171717; color:#fff; padding-block:clamp(2.5rem,5vw,4.5rem); min-width:0; }
@@ -349,7 +330,7 @@
   max-width: 100%;
 }
 .projectActions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .25rem; }
-.projectActions .caseLink { max-width: 100%; }
+.projectActions .projectButton { max-width: 100%; }
 .conceptNote {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -375,7 +356,7 @@
   translate: none;
 }
 .projectActions { min-width: 0; max-width: 100%; }
-.projectActions .caseLink { overflow-wrap: anywhere; }
+.projectActions .projectButton { overflow-wrap: anywhere; }
 @media (max-width: 480px) {
   .selectedIntro h2 { font-size: clamp(1.875rem, 7.5vw, 2.5rem); }
   .projectCopy h3 { font-size: clamp(1.75rem, 7vw, 2rem); }
@@ -711,14 +692,12 @@
     transition: opacity 180ms ease, transform 250ms cubic-bezier(.22,1,.36,1);
   }
   .gallery .projectVisual[data-lit="true"] .projectCursor { opacity: 1; transform: translate(-50%,-50%) scale(1); }
-  .gallery .caseLink { transform: translate(var(--magnet-x,0px),var(--magnet-y,0px)); transition: transform 280ms cubic-bezier(.22,1,.36,1), background 220ms ease; }
-  .gallery .caseLink:hover { background: #383838; }
-  .gallery .textLink svg { transition: transform 240ms ease; }
-  .gallery .textLink:hover svg { transform: translate(2px,-2px); }
+  .gallery .projectButton { transform: translate(var(--magnet-x,0px),var(--magnet-y,0px)); transition: transform 280ms cubic-bezier(.22,1,.36,1), background 220ms ease; }
+  .gallery .projectButton:hover { background: #383838; }
   .gallery .projectVisual:focus-visible .projectCursor { opacity: 0; }
-  .gallery .projectVisual:focus-visible .projectDesktop, .gallery .projectVisual:focus-visible .projectMobile, .gallery .caseLink:focus-visible { transform: none; }
+  .gallery .projectVisual:focus-visible .projectDesktop, .gallery .projectVisual:focus-visible .projectMobile, .gallery .projectButton:focus-visible { transform: none; }
 }
-.gallery .projectVisual:focus-visible, .gallery .caseLink:focus-visible, .gallery .textLink:focus-visible { outline: 2px solid #171717; outline-offset: 4px; }
+.gallery .projectVisual:focus-visible, .gallery .projectButton:focus-visible { outline: 2px solid #171717; outline-offset: 4px; }
 
 /* Work selected projects / stage 4: final motion and accessibility refinements. */
 @supports (animation-timeline: view()) {
@@ -736,16 +715,15 @@
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
   .gallery .projectVisual, .gallery .projectDesktop, .gallery .projectMobile,
-  .gallery .caseLink, .gallery .caseLink svg, .gallery .textLink svg { animation: none; transition: none; }
+  .gallery .projectButton, .gallery .projectButton svg { animation: none; transition: none; }
   .gallery .projectVisual:hover .projectDesktop,
   .gallery .projectVisual:hover .projectMobile,
-  .gallery .caseLink:hover svg { transform: none; }
+  .gallery .projectButton:hover svg { transform: none; }
   .gallery .projectCursor { display: none; }
 }
 @media (forced-colors: active) {
-  .gallery .projectVisual:focus-visible, .gallery .caseLink:focus-visible,
-  .gallery .textLink:focus-visible { outline-color: Highlight; }
-  .gallery .projectDesktop, .gallery .projectMobile, .gallery .caseLink { border: 1px solid CanvasText; box-shadow: none; }
+  .gallery .projectVisual:focus-visible, .gallery .projectButton:focus-visible { outline-color: Highlight; }
+  .gallery .projectDesktop, .gallery .projectMobile, .gallery .projectButton { border: 1px solid CanvasText; box-shadow: none; }
 }
 
 /* Behind the work / stage 1: cinematic charcoal entrance and kinetic type. */

@@ -19,8 +19,7 @@ Scripts: `dev`, `dev:clean`, `build`, `start`, `lint`.
 - `src/app/` — routes, metadata, page modules, global CSS, local fonts.
 - `src/components/layout/` — header/footer/navigation.
 - `src/components/home/` — homepage sections.
-- `src/components/pages/` — shared inner-page/case-study/industry structures.
-- `src/components/work/` — reusable project presentation.
+- `src/components/pages/` — shared inner-page and industry structures.
 - `src/components/contact/` — project enquiry UI.
 - `src/components/ui/` — brand/UI primitives.
 - `src/lib/` — site configuration and structured content.
@@ -29,13 +28,13 @@ Scripts: `dev`, `dev:clean`, `build`, `start`, `lint`.
 
 ## Routes
 
-`/`, `/services`, `/work`, `/work/terrain-outdoor-co`, `/work/forma-dental-studio`, `/industries`, `/industries/landscaping`, `/industries/dental`, `/about`, `/contact`.
+`/`, `/services`, `/work`, `/industries`, `/industries/landscaping`, `/industries/dental`, `/about`, `/contact`.
 
-Unknown routes currently use the default Next.js 404.
+The two former case-study URLs, `/work/terrain-outdoor-co` and `/work/forma-dental-studio`, are temporary (307) redirects to their live demos. Parked Industries routes still redirect to `/services`. Unknown routes currently use the default Next.js 404.
 
 ## Data/content
 
-`src/lib/site.ts` holds routes/navigation. `src/lib/home-content.ts` holds projects/services/industries/process. Dedicated `src/lib/` modules hold service/project/industry details. Prefer changing structured sources over duplicating content. J.GLOW client-project details and its two local desktop previews live in the separate `jglowProject` export in `src/lib/home-content.ts`. `homepageProjects` features Terrain and J.GLOW, while `workProjects` contains Terrain, Forma and J.GLOW. The existing `selectedProjects` and `Project` type stay concept-only for case-study routes and lookups. The Home and Work views distinguish client links from internal case studies; Work uses a landscape Lessons inset rather than a synthetic phone shot. No case-study route exists for J.GLOW.
+`src/lib/site.ts` holds routes/navigation. `src/lib/home-content.ts` centralizes project data in `workProjects`, with `homepageProjects` and `conceptProjects` reusing the same entries. Each project has one live URL and existing preview metadata; Home, Work and preserved industry components use the same destination. Work displays the authentic landscape Lessons inset for J.GLOW. No individual case-study pages or project-detail module remain. Dedicated service and industry detail modules remain. Prefer structured sources over duplicate content.
 
 ## Assets/rendering
 

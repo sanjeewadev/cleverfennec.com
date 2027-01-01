@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Arrow } from "@/components/ui/arrow";
-import { selectedProjects } from "@/lib/home-content";
-import { projectPath, routes } from "@/lib/site";
+import { conceptProjects } from "@/lib/home-content";
+import { routes } from "@/lib/site";
 import styles from "./work.module.css";
 
 export function WorkHero() {
@@ -112,12 +112,14 @@ export function WorkHero() {
 
         <div className={styles.workStage}>
           <div className={styles.workPreviews}>
-            {selectedProjects.map((project) => (
-              <Link
+            {conceptProjects.map((project) => (
+              <a
                 key={project.id}
-                href={projectPath(project.id)}
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={styles.workPreview}
-                aria-label={`Explore ${project.name} independent concept`}
+                aria-label={`View live demo: ${project.name} (opens in a new tab)`}
               >
                 <div className={styles.workPreviewLabel}>
                   <span>{project.name}</span><Arrow diagonal />
@@ -130,7 +132,7 @@ export function WorkHero() {
                   sizes="(max-width: 600px) 82vw, (max-width: 900px) 40vw, (max-width: 1440px) 38vw, 510px"
                   loading="eager"
                 />
-              </Link>
+              </a>
             ))}
           </div>
           <span className={styles.workAccent} aria-hidden="true" />

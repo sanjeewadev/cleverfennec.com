@@ -43,7 +43,7 @@ portfolio:
     live_demo: true
   - id: "forma-dental-studio"
     status: "independent concept"
-    live_demo: false
+    live_demo: true
   - id: "jglow-makeup"
     status: "client project"
     live_demo: true
@@ -70,8 +70,8 @@ ai_memory:
   next_phase: null
 
 current_priority:
-  type: "jglow_portfolio"
-  summary: "Chat 3: J.GLOW portfolio integration verified on dev with full lint/build, rendered layouts at five viewport widths, link/focus/hover and existing case-study checks. Authentic landscape Lessons inset retained because the public mobile capture met a verification screen. Owner-approved Concept B now applies to both Home cards: each uses two authentic portrait desktop-page excerpts, equal 4:3 canvases and horizontally aligned captions. Work remains unchanged; responsive verification at seven widths passed. Await owner review and client image permission before deployment; genuine mobile screenshot and individual case study remain optional separate follow-ups. No main/deploy changes."
+  type: "portfolio_live_links"
+  summary: "All three projects now link directly to their live sites in new tabs on dev. Home features Terrain and J.GLOW; Work retains Terrain, Forma and J.GLOW with truthful status labels and original previews. Removed old concept case-study pages and unused shared code; their URLs temporarily redirect (307) to the live demos. Lint, production build and seven-width Chromium QA passed. Await owner review and client image permission before publication. No main/deploy changes."
 
 guardrails:
   modify_main_without_explicit_approval: false

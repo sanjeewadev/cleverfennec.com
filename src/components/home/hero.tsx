@@ -3,9 +3,8 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { routes, projectPath } from "@/lib/site";
+import { routes } from "@/lib/site";
 import { getProject } from "@/lib/home-content";
-import { projectDetails } from "@/lib/project-details";
 import { Arrow } from "@/components/ui/arrow";
 import styles from "./hero.module.css";
 
@@ -81,7 +80,7 @@ export function Hero() {
   }, []);
   const terrain = getProject("terrain-outdoor-co");
   const forma = getProject("forma-dental-studio");
-  const mobile = projectDetails["terrain-outdoor-co"].journey.mobile;
+  const mobile = terrain.secondaryPreview;
 
   return (
     <section ref={heroRef} className={styles.hero} aria-labelledby="hero-heading">
@@ -102,18 +101,18 @@ export function Hero() {
       <figure className={styles.showcase}>
         <div data-hero-stage className={styles.stage}>
           <div className={styles.sculpture} aria-hidden="true" />
-          <Link className={styles.backScreen} href={projectPath(forma.id)} aria-label="Explore Forma Dental Studio concept">
+          <a className={styles.backScreen} href={forma.href} target="_blank" rel="noopener noreferrer" aria-label="Explore Forma Dental Studio concept (opens in a new tab)">
             <Image src={forma.image} alt={forma.imageAlt} fill sizes="(max-width: 600px) 35vw, 36vw" />
-          </Link>
-          <Link className={styles.desktop} href={projectPath(terrain.id)} aria-label="Explore Terrain Outdoor Co. concept">
+          </a>
+          <a className={styles.desktop} href={terrain.href} target="_blank" rel="noopener noreferrer" aria-label="Explore Terrain Outdoor Co. concept (opens in a new tab)">
             <div className={styles.browserBar} aria-hidden="true"><i/><i/><i/><span>Terrain Outdoor Co.</span></div>
             <div className={styles.screen}>
               <Image src={terrain.image} alt={terrain.imageAlt} fill sizes="(max-width: 600px) 72vw, 60vw" />
             </div>
-          </Link>
-          <Link className={styles.phone} href={projectPath(terrain.id)} aria-label="Explore Terrain responsive design">
+          </a>
+          <a className={styles.phone} href={terrain.href} target="_blank" rel="noopener noreferrer" aria-label="Explore Terrain responsive design (opens in a new tab)">
             <Image src={mobile.src} alt={mobile.alt} fill sizes="(max-width: 600px) 19vw, 14vw" />
-          </Link>
+          </a>
         </div>
         <figcaption className={styles.caption}><span>Selected work / Independent studio concepts</span><span>Desktop &amp; mobile experiences</span></figcaption>
       </figure>

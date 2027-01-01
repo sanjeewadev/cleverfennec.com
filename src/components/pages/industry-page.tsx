@@ -5,7 +5,7 @@ import { Arrow } from "@/components/ui/arrow";
 import { ButtonLink } from "@/components/ui/button-link";
 import { getProject, type Industry } from "@/lib/home-content";
 import { industryLandings } from "@/lib/industry-landing";
-import { projectPath, routes } from "@/lib/site";
+import { routes } from "@/lib/site";
 import styles from "./industry-page.module.css";
 
 export function IndustryPage({ industry }: { industry: Industry }) {
@@ -30,13 +30,15 @@ export function IndustryPage({ industry }: { industry: Industry }) {
           <p className="eyebrow">Independent concept / Example</p>
           <h2 id="industry-example">{landing.exampleHeading}</h2>
           <p>{landing.exampleText}</p>
-          <Link
+          <a
             className={styles.textLink}
-            href={projectPath(project.id)}
-            aria-label={`Explore case study: ${project.name}`}
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View live demo: ${project.name} (opens in a new tab)`}
           >
-            Explore the case study <Arrow diagonal />
-          </Link>
+            View live demo <Arrow diagonal />
+          </a>
         </div>
 
         <figure className={styles.conceptFigure}>
