@@ -40,7 +40,7 @@
 .outdoor { background: #e0e4d9; }
 .dental { background: #e9dfd4; }
 .beauty { background: #f1ded8; }
-/* The J.GLOW cover uses two genuine portrait page excerpts, not phone mockups. */
+/* Both homepage covers use two genuine portrait page excerpts, not phone mockups. */
 .preview.portraitPreview {
   aspect-ratio: 4 / 3;
   padding: 0;
@@ -56,6 +56,8 @@
   border-radius: 2px;
   box-shadow: 0 5px 18px rgb(78 41 45 / 13%);
 }
+
+.outdoor .portraitPair .image { box-shadow: 0 5px 18px rgb(23 40 24 / 13%); }
 
 .image { width: 100%; height: auto; object-fit: contain; transition: transform 650ms cubic-bezier(.2,.7,.2,1); }
 .details { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.15rem; }

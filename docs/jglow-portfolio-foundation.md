@@ -48,3 +48,12 @@ Two new authentic signed-out desktop-page excerpts were captured at 1348 × 2246
 | public/images/work/jglow-lessons-portrait.webp | https://jglowmakeup.com/lessons/ | 810 × 1350 |
 
 Only the Home J.GLOW preview uses these two images side by side on a 4:3 blush canvas, with equal image sizes and matching shadows. Terrain retains its existing single landscape cover; temporary caption-height inequality is intentional until a separate Terrain redesign is approved. Original landscape images are retained for the untouched Work page. Existing card links, keyboard focus and hover remain intact. No publication or branch changes outside dev.
+
+## Matching Terrain homepage cover (2027-01-01)
+
+Owner approved the same Concept B layout for Terrain. The Home cards now share the 4:3 canvas and paired 3:5 portrait previews, preserving their respective sage and blush palettes. The Terrain images show the actual homepage and Projects page; the latter joins two captures with a lower-resolution gallery section and retains visible Netlify badges. The original landscape assets and Work page are unchanged.
+
+| File | Source | Dimensions |
+| --- | --- | --- |
+| public/images/work/terrain-home-portrait.webp | https://landscaping-hardscaping-pool-maintena.netlify.app/ | 810 × 1350 |
+| public/images/work/terrain-projects-portrait.webp | https://landscaping-hardscaping-pool-maintena.netlify.app/projects | 810 × 1350 |

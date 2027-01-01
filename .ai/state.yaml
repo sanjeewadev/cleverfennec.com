@@ -71,7 +71,7 @@ ai_memory:
 
 current_priority:
   type: "jglow_portfolio"
-  summary: "Chat 3: J.GLOW portfolio integration verified on dev with full lint/build, rendered layouts at five viewport widths, link/focus/hover and existing case-study checks. Authentic landscape Lessons inset retained because the public mobile capture met a verification screen. Owner-approved Concept B Home J.GLOW card uses two authentic portrait desktop-page excerpts and a shorter 4:3 canvas; Terrain and Work remain unchanged. Await owner review and client image permission before deployment; genuine mobile screenshot and individual case study remain optional separate follow-ups. No main/deploy changes."
+  summary: "Chat 3: J.GLOW portfolio integration verified on dev with full lint/build, rendered layouts at five viewport widths, link/focus/hover and existing case-study checks. Authentic landscape Lessons inset retained because the public mobile capture met a verification screen. Owner-approved Concept B now applies to both Home cards: each uses two authentic portrait desktop-page excerpts, equal 4:3 canvases and horizontally aligned captions. Work remains unchanged; responsive verification at seven widths passed. Await owner review and client image permission before deployment; genuine mobile screenshot and individual case study remain optional separate follow-ups. No main/deploy changes."
 
 guardrails:
   modify_main_without_explicit_approval: false

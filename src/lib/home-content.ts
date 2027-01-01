@@ -8,6 +8,20 @@ export const selectedProjects = [
       "A multi-page concept built around project-led storytelling, clear service information and a straightforward route to an estimate enquiry.",
     image: "/images/work/terrain-outdoor-co.webp",
     imageAlt: "Terrain Outdoor Co. homepage with an outdoor living photograph, serif headline and estimate enquiry button.",
+    homePortraitPreviews: [
+      {
+        src: "/images/work/terrain-home-portrait.webp",
+        alt: "Terrain Outdoor Co. homepage preview with the outdoor living hero and four service introductions.",
+        width: 810,
+        height: 1350,
+      },
+      {
+        src: "/images/work/terrain-projects-portrait.webp",
+        alt: "Terrain Outdoor Co. Projects page preview with the pergola hero and landscape project gallery.",
+        width: 810,
+        height: 1350,
+      },
+    ],
     href: "https://landscaping-hardscaping-pool-maintena.netlify.app/",
     linkLabel: "View live demo",
     tone: "outdoor",

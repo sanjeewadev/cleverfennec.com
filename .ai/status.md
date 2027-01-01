@@ -13,6 +13,8 @@ Owner review follow-up: align the two Home Selected Work cards horizontally at d
 
 Owner-approved Concept B follow-up: Home J.GLOW card now uses two genuine signed-out desktop-page portrait excerpts (homepage and Lessons) on a shorter 4:3 blush canvas, with equal 3:5 previews, subtle shadows and the existing hover/link behavior. Terrain intentionally retains its previous canvas until owner approves its redesign; card tops remain level but captions temporarily differ in height. Work page and original landscape assets unchanged. Chromium checks at 320, 390, 760, 768, 1024, 1440 and 1920 CSS px passed; desktop and mobile rendering reviewed.
 
+Owner-approved Terrain follow-up: the Home Terrain card now uses two genuine desktop-page portrait excerpts (homepage and Projects) on the matching 4:3 sage canvas. The Projects excerpt combines two browser captures; its lower gallery is lower-resolution and the live Netlify badges remain visible. Both covers use equal 3:5 WebP previews, with desktop captions and arrow buttons level and single-column mobile stacking. Lint and production build passed. Chromium verified widths 320, 390, 760, 768, 1024, 1440 and 1920; image loading, hover, Work listing and both case-study routes passed. Work and existing landscape assets remain unchanged. No main/deploy changes.
+
 ## Executive summary
 
 Clever Fennec Studio has a developed brand and a launch-near marketing website, but the commercial model is not yet validated.
