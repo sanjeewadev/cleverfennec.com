@@ -6,12 +6,12 @@ import { SelectedProjectsMotion } from "./selected-projects-motion";
 import { Arrow } from "@/components/ui/arrow";
 import Image from "next/image";
 import { projectDetails } from "@/lib/project-details";
-import { selectedProjects } from "@/lib/home-content";
+import { workProjects } from "@/lib/home-content";
 import { pageMetadata } from "@/lib/page-metadata";
 import { projectPath, routes } from "@/lib/site";
 import styles from "./work.module.css";
 
-const description = "Selected independent website concepts showing how thoughtful design and development can respond to different businesses, audiences and customer journeys.";
+const description = "Selected client work and independent website concepts showing how thoughtful design and development can respond to different businesses, audiences and customer journeys.";
 
 export const metadata = pageMetadata("Work", description);
 
@@ -28,27 +28,29 @@ export default function WorkPage() {
           <p>Exploring how thoughtful design can respond to different businesses, audiences and digital needs.</p>
         </div>
         <div className={styles.editorialProjects}>
-          {selectedProjects.map((project, index) => {
-            const mobile = projectDetails[project.id].journey.mobile;
+          {workProjects.map((project, index) => {
+            const client = project.kind === "Client project";
+            const secondary = client ? project.lessonsPreview : projectDetails[project.id].journey.mobile;
+            const href = client ? project.href : projectPath(project.id);
             return (
               <article key={project.id} className={styles.editorialProject} aria-labelledby={`selected-${project.id}`}>
                 <div className={styles.projectTop}><span>{String(index + 1).padStart(2, "0")} / {project.kind}</span></div>
                 <div className={`${styles.projectLayout} ${index % 2 ? styles.projectReverse : ""}`}>
-                  <Link href={projectPath(project.id)} className={`${styles.projectVisual} ${index % 2 ? styles.projectIvory : styles.projectSage}`} aria-label={`Explore ${project.name} case study`}>
+                  <Link href={href} target={client ? "_blank" : undefined} rel={client ? "noopener noreferrer" : undefined} className={`${styles.projectVisual} ${client ? styles.projectBeauty : index % 2 ? styles.projectIvory : styles.projectSage}`} aria-label={client ? `Visit ${project.name} website (opens in a new tab)` : `Explore ${project.name} case study`}>
                     <div className={styles.projectDesktop}><Image src={project.image} alt={project.imageAlt} width={1200} height={750} sizes="(max-width: 800px) 80vw, 48vw" /></div>
-                    <div className={styles.projectMobile}><Image src={mobile.src} alt={mobile.alt} width={mobile.width} height={mobile.height} sizes="(max-width: 800px) 18vw, 11vw" /></div>
-                    <span className={styles.projectCursor} aria-hidden="true">View project</span>
+                    <div className={`${styles.projectMobile}${client ? ` ${styles.projectSecondary}` : ""}`}><Image src={secondary.src} alt={secondary.alt} width={secondary.width} height={secondary.height} sizes={client ? "(max-width: 800px) 38vw, 23vw" : "(max-width: 800px) 18vw, 11vw"} /></div>
+                    <span className={styles.projectCursor} aria-hidden="true">{client ? "Visit website" : "View project"}</span>
                   </Link>
                   <div className={styles.projectCopy}>
                     <p className={styles.projectCategory}>{project.category}</p>
                     <h3 id={`selected-${project.id}`}>{project.name}</h3>
-                    <p>{index === 0 ? "A project-led digital experience designed around outdoor spaces and clear customer journeys." : "A welcoming digital experience focused on clarity, treatment information and patient enquiries."}</p>
+                    <p>{client ? project.description : index === 0 ? "A project-led digital experience designed around outdoor spaces and clear customer journeys." : "A welcoming digital experience focused on clarity, treatment information and patient enquiries."}</p>
                     <ul className={styles.projectFocus} aria-label="Design focus">
                       {project.focus.map((focus) => <li key={focus}>{focus}</li>)}
                     </ul>
                     <div className={styles.projectActions}>
-                      <Link href={projectPath(project.id)} className={styles.caseLink} aria-label={`Explore case study: ${project.name}`}>Explore case study <Arrow diagonal /></Link>
-                      <a href={project.href} target="_blank" rel="noopener noreferrer" className={styles.textLink} aria-label={`${project.linkLabel}: ${project.name} (opens in a new tab)`}>{project.linkLabel} <Arrow diagonal /></a>
+                      {!client && <Link href={href} className={styles.caseLink} aria-label={`Explore case study: ${project.name}`}>Explore case study <Arrow diagonal /></Link>}
+                      <a href={project.href} target="_blank" rel="noopener noreferrer" className={client ? styles.caseLink : styles.textLink} aria-label={`${project.linkLabel}: ${project.name} (opens in a new tab)`}>{project.linkLabel} <Arrow diagonal /></a>
                     </div>
                   </div>
                 </div>
@@ -58,7 +60,7 @@ export default function WorkPage() {
         </div>
         <aside className={styles.conceptNote} aria-label="About these projects">
           <span>About these projects</span>
-          <p>Self-initiated studio concepts, not commissioned client projects. The case studies explain the thinking, interface decisions and prototype limitations behind each piece.</p>
+          <p>Terrain and Forma are self-initiated studio concepts, not commissioned client projects. Their case studies explain the design decisions and prototype limitations. J.GLOW Makeup is a client project with a live website.</p>
         </aside>
       </section>
       </div>

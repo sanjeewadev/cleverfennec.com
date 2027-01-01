@@ -47,7 +47,7 @@ portfolio:
   - id: "jglow-makeup"
     status: "client project"
     live_demo: true
-    portfolio_visibility: "staged"
+    portfolio_visibility: "home and work on dev"
 
 website:
   development_status: "paused"
@@ -71,7 +71,7 @@ ai_memory:
 
 current_priority:
   type: "jglow_portfolio"
-  summary: "Chat 1: staged J.GLOW client-project data and two authentic desktop WebP captures without changing visible pages. Chat 2: add as third Work entry and replace Forma on Home; capture a genuine mobile Lessons preview, update mixed portfolio copy and use live link until the case study exists. Chat 3: polish and QA. No main/deploy changes."
+  summary: "Chat 2: J.GLOW in homepage slot two and Work project three on dev, authentic desktop previews, live links, correct client/concept labels. Chat 3: genuine mobile capture, visual and responsive QA, lint/build, and owner review before any deployment. No main/deploy changes."
 
 guardrails:
   modify_main_without_explicit_approval: false

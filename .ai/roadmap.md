@@ -113,7 +113,7 @@ No automatic launch or production changes.
 ## J.GLOW Makeup portfolio addition — current priority
 
 - Chat 1: staged centralized client-project data and genuine desktop homepage and Lessons preview WebPs. Mobile Lessons capture remains pending.
-- Chat 2: integrate J.GLOW as homepage slot two and Work project three; retain concept routes, use a live-site destination and correct mixed-project copy. Do not create an individual project page.
-- Chat 3: review imagery, spacing, responsiveness, accessibility, links, lint/build, and owner approval before any production action.
+- Chat 2: implemented J.GLOW as homepage slot two and Work project three on dev; retained concept routes, live-site destination and mixed-project copy. Work uses two authentic desktop previews pending a genuine mobile asset. No individual project page.
+- Chat 3: obtain a genuine mobile Lessons preview, review imagery, spacing, responsiveness, accessibility, links, lint/build, and owner approval before any production action.
 
 Individual J.GLOW case study remains a separate scope. No main/deploy writes.

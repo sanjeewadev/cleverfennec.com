@@ -103,7 +103,7 @@ export function WorkHero() {
           <p className={styles.workKicker}>Independent thinking · Considered design</p>
           <h1 className={styles.workTitle}>Ideas made real.{" "}<span>Designed with purpose.</span></h1>
           <p className={styles.workDescription}>
-            A collection of independent projects exploring design, technology and meaningful digital experiences.
+            A collection of client work and independent concepts exploring design, technology and meaningful digital experiences.
           </p>
           <a href="#selected-work" className={styles.workHeroButton}>
             Explore our work <span aria-hidden="true">↓</span>
@@ -136,7 +136,7 @@ export function WorkHero() {
           <span className={styles.workAccent} aria-hidden="true" />
         </div>
         <div className={styles.workHeroFoot}>
-          <span>Selected work — 01–02</span>
+          <span>Concept highlights — 01–02</span>
           <span>Independent concepts</span>
         </div>
       </div>

@@ -3,9 +3,9 @@
 **Last updated:** 2027-01-01
 **Repository branch for active work:** `dev`
 
-## Current portfolio priority — J.GLOW Makeup Chat 1
+## Current portfolio priority — J.GLOW Makeup Chat 2
 
-Owner approved a three-chat update of the portfolio: J.GLOW is a real client project. Stage its central data and actual public homepage/Lessons imagery first, then replace Forma on the homepage and add J.GLOW third on Work (Terrain and Forma retained there). No individual case-study route until separately approved. The public site was observed from a signed-out browser; two optimized 1200 × 750 WebPs are staged. A genuine mobile Lessons capture remains pending (desktop-only browser viewport); do not present the alternate desktop image as mobile. Existing displayed project array, routes, pages, styling and dependencies are unchanged. Next: Chat 2 implementation with factual client/concept copy and safe external live link, then Chat 3 QA. Owner reports Cloudflare Workers deployment and domain working via the `deploy` branch; no deployment changes or independent production acceptance performed here.
+Chat 1 staged J.GLOW client-project data and two authentic public desktop WebP captures. Chat 2 integrates J.GLOW as the second Home project and third Work project on dev; Terrain and Forma stay on Work with their existing case studies. J.GLOW is labeled Client project and links to its public live site in a new tab. Mixed portfolio wording is accurate; the Work hero retains the two-concept collage with a concept-highlights label. Work uses a blush canvas with the genuine landscape Lessons preview as an inset, not a mobile mockup. No case-study route, dependency changes, or deployment changes. Genuine mobile capture, full build/lint and browser QA remain pending for Chat 3. Owner reports Cloudflare Workers and domain working on the deploy branch; no independent production acceptance performed here.
 
 ## Executive summary
 

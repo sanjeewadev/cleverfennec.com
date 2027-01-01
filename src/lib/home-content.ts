@@ -1,4 +1,4 @@
-// Currently displayed self-initiated concepts, not commissioned client work.
+// Independent concepts with existing case-study routes.
 export const selectedProjects = [
   {
     id: "terrain-outdoor-co",
@@ -30,7 +30,7 @@ export const selectedProjects = [
   },
 ] as const;
 
-// Staged client project: activate in the homepage/Work views in Chat 2.
+// Real client project featured on Home and Work.
 // No case-study route exists yet; the public website is the only destination.
 export const jglowProject = {
   id: "jglow-makeup",
@@ -55,6 +55,10 @@ export const jglowProject = {
   focus: ["E-commerce", "Online learning", "Protected video delivery"],
   caseStudy: null,
 } as const;
+
+// Keep concept-only lookup and case-study routes unchanged.
+export const homepageProjects = [selectedProjects[0], jglowProject] as const;
+export const workProjects = [...selectedProjects, jglowProject] as const;
 
 export const services = [
   {

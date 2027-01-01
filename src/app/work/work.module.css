@@ -1063,3 +1063,19 @@
   .finalCta .finalCtaLink:focus-visible { transform: none; }
   .finalCta .finalCtaLink:focus-visible .finalCtaArrow, .finalCta .finalCtaLink:focus-visible svg { transform: none; }
 }
+
+/* Client-project feature: two genuine landscape previews, not a phone mockup. */
+.projectVisual.projectBeauty {
+  background: #f1ded8;
+  padding: 0 15% 14% 7%;
+}
+.gallery .projectSecondary {
+  width: 44%;
+  right: 5%;
+  bottom: 7%;
+  border: 1px solid #d2d5d2;
+  border-radius: 4px;
+}
+@media (forced-colors: active) {
+  .gallery .projectSecondary { border-color: CanvasText; }
+}

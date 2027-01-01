@@ -40,6 +40,7 @@
 }
 .outdoor { background: #e0e4d9; }
 .dental { background: #e9dfd4; }
+.beauty { background: #f1ded8; }
 .image { width: 100%; height: auto; object-fit: contain; transition: transform 650ms cubic-bezier(.2,.7,.2,1); }
 .details { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.15rem; }
 .details h3 { font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
